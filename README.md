@@ -4,10 +4,16 @@
 > (`plasticity_update='continuous'`, default). The old per-epoch closed-form update erased slow
 > depression. With the fix, the inhibited branch weakens with learning time (Yang Fig. 7c; w 0.81 after
 > 300 s at 50 Hz). Single-context results are unchanged: gating, specificity, R3 and the readout window.
-> The A/B alternation result changed. With blocks of several epochs both contexts are kept up to 50%
-> input overlap (network S 0.93 / 0.82 at f = 0.5; single cells seed-dependent there), and the newest
-> context wins from 75% overlap. The 2026-11-19 claim "previous context lost at f = 0.5" is withdrawn.
-> Details: `docs/reports/PLAN_robustness.md` steps 8–9; old outputs in `results/pre_continuous/`.
+> The A/B alternation result changed. With Yang's calcium model and blocks of several epochs, both
+> contexts are kept up to 50% input overlap (network S 0.93 / 0.82 at f = 0.5; single cells
+> seed-dependent there), and the newest context wins from 75% overlap. The 2026-11-19 claim "previous
+> context lost at f = 0.5" fails with Yang's calcium but holds with a calcium-specific driving force (below).
+> Every result that uses plasticity has been re-run on the new update. Keeping both contexts when they share
+> inputs depends on the calcium model (steps 10–11): with Yang's NMDA-current calcium both are kept up to
+> f = 0.5, because a fully disinhibited branch sits near 0 mV and weak shared synapses lose driving force.
+> With a calcium-specific driving force (E_Ca = +120 mV) the previous context is half kept at f = 0.25 and
+> lost at f = 0.5. Gating, learning and retention with disjoint inputs hold under both.
+> Details: `docs/reports/PLAN_robustness.md` steps 8–11; old outputs in `results/pre_continuous/`.
 >
 > **Status 2026-11-19:** every reproducible Yang 2016 figure is reproduced from our model
 > (`notebooks/yang_replication.ipynb`, `docs/reports/Yang2016_replication.pdf`), including Figs. 3–6

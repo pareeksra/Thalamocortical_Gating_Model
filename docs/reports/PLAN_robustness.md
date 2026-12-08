@@ -692,12 +692,85 @@ by diffing every number in the old and new summaries (threshold 0.05).
 - **New claim:** with MD gating and blocks of several epochs, both contexts are kept while each
   has at least half of its afferents to itself (f ≤ 0.5). In single cells f = 0.5 is the edge (seed-dependent);
   in the network it holds. When most afferents are shared (f ≥ 0.75), the newest context wins.
-  Not yet re-run with the continuous update: the spiking network (`network_circuit`), specificity,
-  robustness_r3/r4.
+- **Second round (2026-12-08): every remaining per-epoch result re-run** (old outputs in
+  `results/pre_continuous/`, `figures/pre_continuous/`):
+  - R2 (`robustness_r2.py canonical`): gated 20/20; ρ free 0.917–0.918, inhibited 0.281–0.333 (was
+    0.927–0.928 / 0.331–0.333); dt check passes (max Δρ 0.003, was 0.0001); soma unchanged.
+  - Retention, A's inputs active during B (`retention_md_context.py canonical`): with A's branch
+    inhibited, 0.69 ± 0.26 → **0.59 ± 0.30** (7 of 10 seeds partly erased, was 6). Still bimodal; not
+    claimed. Silent inputs, or A's branch not inhibited: 1.000 as before.
+  - PV arm (`retention_pv_arm.py 5 0.6 0.1 canonical`): retention with active inputs 0.60–0.77 (was
+    0.76–0.87), about the same across MD→PV ×0–×3. MD→PV still changes gain, not what is stored.
+    Context mode 1.000.
+  - Network step 3a (`network_test.py`): unchanged below the stability limit (no gating or S_learn
+    change > 0.05 at gains ≤ 0.6); at gain 1 (already failing) S_learn 0.33 → 0.21.
+  - Network step 3b (`network_loop_test.py`): unchanged except the amp loop at 25% cross-talk, which now
+    gates in 100% of cells (was 87%).
+  - Yang Fig. 7 (`yang_figures.py`, 20 jobs): S before / after 0.05 / 0.94 (was 0.06 / 0.92); w of A
+    on its own / other branch 2.75 / 1.00 (was 2.78 / 1.00). Notebook re-executed, figures and
+    `Yang2016_replication.pdf` regenerated.
+  - Not re-run, as they don't use the plasticity default: the ketamine sweep (legacy `full_circuit`),
+    plasticity-free calibrations, and `epoch_length_check` (pinned to `'epoch'`).
+
+### Step 10 — why do single cells split by seed at 50% overlap? (2026-12-08)
+`experiments/split_cause.py`, `results/current/split_cause{,_test}.json`, `figures/split_cause.png`.
+- **Who splits:** at f = 0.5, L = 4, 8 of 10 seeds keep the previous context (S 0.85–1.0), seeds 43
+  and 45 do not (0.31, 0.33). In those two the shared afferents on the current branch end at
+  0.67 / 0.92 instead of ~0.11.
+- **Diagnostic (10 runs, same seeds, exact reproduction):** per-synapse calcium drive and pending state
+  per epoch. Prediction ("decided during inhibited blocks") **wrong**: every inhibited block brings
+  the shared synapses to the same point, ρ ≈ 0.33 (w ≈ 1). The split happens when the branch
+  re-opens. Open-block α_d is saturated (~3 s per 3 s), so they re-potentiate only if
+  α_p > γd·3/γp ≈ 0.67 s. At w = 1, α_p was 2.8 s in the first block but 0.03–2.9 s at re-opening,
+  lower where the open branch is more disinhibited (vs VIP: Spearman −0.74; vs residual SOM: +0.75;
+  p < 0.001). α_p at re-opening predicts the shared synapses' end state (+0.83, p < 0.001). Escape builds
+  up over several re-openings; the first alone misclassifies 7 of 20 branch × seed cases.
+- **Test (60 runs, one 3-s epoch from set weights, 10 seeds):** shared synapses at w = 1, α_p at MD
+  ×0.75 / ×1 / ×1.25: 1.46 / 2.83 / 2.88 with weak A-only synapses, **2.04 / 0.27 / 0.01** with strong
+  ones; median branch V −9.7 / −5.6 / −5.5 mV with strong ones (−10.8 at ×1 with weak). Prediction
+  holds.
+- **Mechanism:** NMDA calcium of a weak synapse is non-monotonic in branch voltage. Once a branch's
+  own synapses are strong and the branch is fully disinhibited, the plateau sits near E_NMDA (0 mV)
+  and a weak shared synapse lacks the driving force to reach θ_p. It is depressed in each re-opened
+  block, and weight feedback locks it low. The shared inputs leave both branches, and each context
+  is carried by its own inputs. With less complete disinhibition (residual SOM on the open branch,
+  set per seed by SOM/VIP noise) the plateau sits lower, the shared synapses re-potentiate, and the
+  newest context takes them (recency). This also explains step 9's parameter sweep: MD rate,
+  MD→VIP, VIP→SOM ×1.25 keep the previous context (0.94–0.96); MD rate and MD→VIP ×0.75 lose it.
+- **Caveat:** Yang's Eq. 13 drives calcium with the NMDA current (reversal 0 mV). A calcium flux with
+  its own reversal (~+120 mV, GHK) would not lose driving force at −5 mV. So the result depends on
+  this simplification. **Checked in step 11: it does not survive** a calcium-specific driving force.
+
+### Step 11 — does step 10 survive a calcium-specific driving force? (2026-12-08)
+`experiments/ca_driving_check.py`, `results/current/ca_driving_check.json`, `figures/ca_driving_check.png`;
+option `ca_drive=(rev_mV, ref_mV)` in `context_circuit.run_context_protocol` (default unchanged).
+- **Method:** the calcium term's driving force (0 mV − V) becomes (E_Ca − V), E_Ca = +120 mV, scaled to
+  equal the default at a reference voltage (Yang's thresholds were set for the default). Two references
+  bracket the calibration: −10 mV (open plateau in the first learning epoch) and −40 mV. The identity
+  setting (E = 0) reproduces the default exactly (α_p 2.8250 / 0.0967 in both).
+- **Prediction (before running):** no collapse of a weak synapse's calcium on a depolarised branch; shared
+  synapses re-potentiate; at f = 0.5 the previous context is lost. **Holds.**
+- **Test** (strong own synapses, shared at w = 1, α_p at MD ×0.75 / ×1 / ×1.25): Yang 2.04 / 0.27 / 0.01 s;
+  E_Ca, ref −10: 2.33 / 2.87 / 2.89; ref −40: 2.83 / 2.94 / 2.95.
+- **Alternation** (12-s blocks, 50 Hz, 10 seeds), S current / previous (previous kept, S > 0.5):
+
+| f | Yang (NMDA current) | E_Ca, ref −10 mV | E_Ca, ref −40 mV |
+|---|---|---|---|
+| 0 | 0.94 / 0.95 (10/10) | 0.94 / 0.95 (10/10) | 0.94 / 0.95 (10/10) |
+| 0.25 | 0.90 / 0.95 (10/10) | 0.46 / 0.48 (6/10) | 0.88 / 0.45 (5/10) |
+| 0.5 | 0.92 / 0.83 (8/10) | 0.23 / 0.13 (0/10) | 0.79 / 0.02 (0/10) |
+
+- **Conclusion:** gating, learning and retention with disjoint inputs do not depend on the calcium model.
+  Keeping both contexts when they share inputs does. With Yang's NMDA-current calcium, step 10's
+  driving-force collapse keeps both up to f = 0.5; with a calcium-specific driving force, shared synapses
+  re-potentiate on the open branch and are either taken by the newest context (ref −40: recency) or
+  stay strong on both branches (ref −10: neither context well recalled). The previous context is half
+  kept at f = 0.25 and lost at f = 0.5. The network results at f = 0.5 (step 9) rest on the same
+  mechanism and are not claimed either. Not yet run with E_Ca: the network, the ±25% sweep, and Yang
+  Fig. 7c weakening.
 
 ### Still to do
-- Read the re-runs on the continuous update (step 8b) and revise steps 4b–6 and the report where
-  they change.
-- Why the network learning at 80 Hz keeps the previous context at f = 0.5 (step 4b).
+- Which calcium model is right for these synapses decides the overlap result (step 11). Options: a GHK
+  calcium flux with recalibrated thresholds; the network and Fig. 7c with E_Ca.
 - Step 3b is done with rate-unit context populations. A spiking context/MD loop is not built (no regime found).
 - Inhibited-branch weakening is slow at the 8 × 3-s learning length.

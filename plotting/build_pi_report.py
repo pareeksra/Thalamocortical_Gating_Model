@@ -18,9 +18,10 @@ shared Google Drive link points at -- so updating it updates what the PI already
 The 2026-09-03 version of this report is in git history (docs/meetings/Progress_Report.docx at
 commit 504daac); its still-valid content is folded into section 3.
 2026-12-08: the plasticity update became continuous (section 3.5); sections 0, 2-4 and 6-9 were
-revised for the re-runs on it (docs/reports/PLAN_robustness.md steps 8, 8b, 9). Experiments not
-re-run since then (R2 seeds, retention with active inputs, network steps 3a/3b, the Yang figure
-set) used the per-epoch update and are marked where it matters.
+revised for the re-runs on it (docs/reports/PLAN_robustness.md steps 8, 8b, 9). Every remaining
+result that uses plasticity was re-run on it the same day (step 9, second round), and the
+seed split at 50% overlap was traced to its mechanism (step 10, section 8), which turned out to
+depend on Yang's calcium model (step 11).
 
 Sources: README.md, docs/reports/PROJECT_STORY.md, REPAIR_LOG.md, AUDIT_2026-11-01.md,
 MODEL_STATUS_2026-11-04.md, PLAN_robustness.md, PAPER_COMPARISON.md and the FINDING_* files.
@@ -217,10 +218,12 @@ NET_ALT_READING = ("Reading (continuous update, re-run 8 December): with 12-s bl
                    "mean (f = 1: 0.76 / −0.79 against 0.32 / −0.35). Step 4b traces this to the learning rate, as it did "
                    "with the per-epoch update: a single cell learning at 50 Hz, as the network does, gives 0.92 / −0.89 "
                    "on the same seeds. With the per-epoch update the network lost the previous context at f = 0.5 "
-                   "(0.85 / 0.08).")
+                   "(0.85 / 0.08). All of this uses Yang’s calcium model; step 11 shows that keeping both "
+                   "contexts at 50% does not survive a calcium-specific driving force in single cells.")
 NET_ALT_STAND = ('done (12 November; re-run 8 December on the continuous update): matches the single cell, with '
-                 'the MD loop as with fixed MD; with 12-s blocks it keeps both contexts up to 50% overlap '
-                 '(previous context 0.82 ± 0.11 at f = 0.5), and from 75% the latest context wins')
+                 'the MD loop as with fixed MD; with 12-s blocks and Yang’s calcium model it keeps both contexts up to 50% overlap '
+                 '(previous context 0.82 ± 0.11 at f = 0.5), and from 75% the latest context wins; not yet run with a '
+                 'calcium-specific driving force')
 
 
 # ===========================================================================
@@ -252,10 +255,11 @@ bullets([
     "slow depression. The update now carries each synapse’s state across epochs (unit-tested against the "
     "closed form) and is the default (§3.5). Single-context results did not change; the context-alternation "
     "results did.",
-    "Context alternation (§6, §7, §8): with contexts alternating in 12-s blocks, both are kept up to 50% "
-    "input overlap. The network keeps the previous context at 50% in every seed (0.82 ± 0.11); single cells "
-    "do so in about half the runs (47% of 165 runs over the ±25% parameter changes reach ≥ 0.7). From 75% overlap the latest context wins. At 25% "
-    "overlap both contexts are kept under every ±25% parameter change tested (32/32).",
+    "Context alternation (§6, §7, §8): with contexts alternating in 12-s blocks and disjoint inputs, both are "
+    "kept with every calcium model we tried. When they share inputs the answer depends on the calcium model (§8, "
+    "step 11). With Yang’s (calcium driven by the NMDA current), both are kept up to 50% overlap (network 0.82 ± 0.11 "
+    "at 50%; 32/32 parameter changes at 25%). With a calcium-specific driving force, the previous context is half "
+    "kept at 25% (0.45–0.48) and lost at 50% (0.02–0.13). From 75% overlap the latest context wins.",
     "Learning changes behaviour: after learning, the cell responds to a pattern only when that "
     "pattern’s context gate is open (selectivity 0.86–0.89, from ≈ 0 before) — Yang Fig. 7d,e.",
     "Every reproducible figure of Yang 2016 is reproduced from our model (13 match: Figs. 2–7 and "
@@ -268,9 +272,9 @@ bullets([
 ])
 sp('What we can claim today.', "MD gating decides where learning happens and is necessary for any "
    "context-specific recall. It protects an old memory when the two contexts use different inputs. When "
-   "contexts keep alternating in 12–24-s blocks it keeps both up to 50% shared inputs (reliably in the "
-   "network, seed-dependent in single cells): shared synapses weaken on both branches and each context is "
-   "carried by its own inputs. Protection against forgetting comes from input sparsity, not from "
+   "contexts share inputs, how much is kept depends on the calcium model (§8, step 11): with Yang’s, both are kept "
+   "up to 50% shared inputs in alternation; with a calcium-specific driving force, half at 25% and none at 50%. "
+   "Protection against forgetting comes from input sparsity, not from "
    "inhibition itself.")
 sp('What we can not claim (yet).', "That MD gating prevents forgetting in general (after a single switch "
    "the old memory is only partly kept at 25% overlap and lost at 50%; from 75% the latest context wins "
@@ -278,8 +282,8 @@ sp('What we can not claim (yet).', "That MD gating prevents forgetting in genera
    "that the network results hold at biological recurrence strength "
    "(our recurrent weights are guesses); the learning results at Yang’s network scale (~3000 neurons; "
    "his network figures are reproduced with a rate model, not with learning spiking cells).")
-sp('Main open points.', "Which property of a seed decides whether a single cell keeps the previous "
-   "context at 50% overlap; learned gating shows only for readout drive ≤ 15 Hz per synapse; the branch-specific MD→VIP channels are our assumption; SOM "
+sp('Main open points.', "Which calcium model is right for these synapses: it decides how much of an old "
+   "memory with shared inputs survives (§8, steps 10–11); learned gating shows only for readout drive ≤ 15 Hz per synapse; the branch-specific MD→VIP channels are our assumption; SOM "
    "must fire at ≈ 30 Hz against Yang’s ≈ 10 Hz.")
 sp('Network alternation (§8, step 4a).', NET_ALT_STAND[0].upper() + NET_ALT_STAND[1:] + '.')
 
@@ -334,7 +338,7 @@ table(['When', 'Stage', 'Outcome'],
        ['4–10 Nov', 'Robustness plan and canonical model', 'Yang’s NMDA-plastic synapse; learning creates gating; noisy SOM; bAP ×0.2; paper table; regression tests; A/B experiments re-run'],
        ['10–12 Nov', 'Towards a network', 'VIP→SOM ×0.25; channel specificity; Zhang’s extra wiring; 20-cell recurrent network; PFC↔MD loop; context alternation on the network'],
        ['19 Nov', 'Remaining checks', 'Alternation claim stress-tested; network recency traced; every reproducible Yang 2016 figure reproduced (notebook, PDF)'],
-       ['7–8 Dec', 'Plasticity update corrected', 'The per-epoch closed form erased slow depression; a continuous update became the default; Yang Fig. 7c weakening now present; single-context results unchanged; with alternating contexts both are kept up to 50% overlap']])
+       ['7–8 Dec', 'Plasticity update corrected', 'The per-epoch closed form erased slow depression; a continuous update became the default; Yang Fig. 7c weakening now present; single-context results unchanged; with alternating contexts both are kept up to 50% overlap; every plasticity result re-run; the seed split at 50% overlap traced to the NMDA driving force on a fully disinhibited branch, which does not survive a calcium-specific driving force']])
 
 h2('3.1  August: making one neuron gate')
 p("Before any experiment, a repair pass fixed several silent defects: a sign error in the dendritic "
@@ -531,8 +535,8 @@ bullets([
 # ===========================================================================
 h1('6. Robustness of the canonical model')
 table(['Check', 'Criterion', 'Result'],
-      [['Gating over 20 seeds', '≥ 19/20', '20/20 (free branch 0.928, inhibited 0.333, ratio 2.8; per-epoch update). On the continuous update the 5-seed baseline gives 0.918 / 0.315, ratio 2.9'],
-       ['Time step 0.1 vs 0.05 ms', 'Δρ < 0.01', 'max 0.00014'],
+      [['Gating over 20 seeds', '≥ 19/20', '20/20 (free branch 0.917–0.918, inhibited 0.281–0.333; continuous update; was 0.928 / 0.333 with the per-epoch update)'],
+       ['Time step 0.1 vs 0.05 ms', 'Δρ < 0.01', 'max 0.003'],
        ['Soma background', '5–15 Hz, irregular', '8.8–11.5 Hz, CV 0.96–1.38'],
        ['16 parameters × {0.5, 0.75, 1.25, 1.5}, 5 seeds', 'gating; S > 0.5; learned S > 0.5',
         'No failure at ±25% (S 0.84–0.99, learned S 0.65–0.95). Failures only at ×0.5 of six parameters '
@@ -557,7 +561,8 @@ p("Reading: at 25% overlap both contexts are kept under every change. At 50% ove
   "an edge: the spread across seeds is large (sd up to 0.5), and the outcome moves with how strongly MD "
   "disinhibits the open branch relative to the drive on the closed one. With the per-epoch update the "
   "result was the opposite (previous context lost at 50% in 30 of 32 changes); that came from the update "
-  "erasing the slow depression of shared synapses (§3.5).")
+  "erasing the slow depression of shared synapses (§3.5). This sweep uses Yang’s calcium model; with a "
+  "calcium-specific driving force the previous context is lost at 50% at baseline (§8, step 11).")
 
 # ===========================================================================
 h1('7. Context experiments (learn A, then B), single cell')
@@ -565,8 +570,8 @@ p("Recall is measured functionally: plasticity frozen, each pattern presented wi
   "selectivity S for each pattern at 10 Hz per synapse. 10 seeds each.")
 sp('Retention (A learned, then 24 s of context B).', "If A’s inputs are silent during B, A is kept "
    "completely (1.000), whether or not A’s branch is inhibited (also with the continuous update). If A’s "
-   "inputs stay active while its branch is inhibited, retention was 0.69 ± 0.26 and bimodal (6/10 seeds "
-   "partly erased) with the per-epoch update; we do not claim this result. It has not been re-run; in the "
+   "inputs stay active while its branch is inhibited, retention is 0.59 ± 0.30 and bimodal (7/10 seeds "
+   "partly erased; 0.69 ± 0.26, 6/10, with the per-epoch update); we do not claim this result. In the "
    "parameter sweep the same quantity fell from 0.50 to 0.35 with the continuous update.")
 sp('Overlap: one switch (learn A, then B; B shares a fraction f of A’s synapses).', "Continuous update:")
 table(['overlap f', 'recall of A after learning B', 'recall of B', 'no MD gating'],
@@ -580,12 +585,12 @@ table(['overlap f', 'L = 1 (3-s blocks)', 'L = 4 (12-s blocks)', 'L = 8 (24-s bl
        ['1.0', '0.03 / −0.06', '0.32 / −0.35', '0.57 / −0.55']])
 p("Reading: MD gating is necessary for any recall. After a single switch it protects the old memory fully "
   "for disjoint inputs and partly at 25% overlap; from 50% the old memory is lost. When the contexts keep "
-  "alternating in 12–24-s blocks, both are kept up to 50% overlap (0.92 / 0.79–0.83; with the per-epoch "
-  "update this was 0.82 / 0.11). The synapses shared by both contexts are inhibited on each branch half the "
+  "alternating in 12–24-s blocks, both are kept up to 50% overlap with Yang’s calcium model (0.92 / 0.79–0.83; "
+  "with the per-epoch update this was 0.82 / 0.11; with a calcium-specific driving force 0.79 / 0.02, §8 step 11). The synapses shared by both contexts are inhibited on each branch half the "
   "time and slowly weaken on both, so each context is carried by its own inputs. From 75% overlap there are "
   "too few own inputs and the latest context wins, more strongly than with the per-epoch update. The 3-s-block "
   "column depends on when pending synapses consolidate (§3.5) and is not claimed. The MD→PV arm changes output "
-  "gain, not what is stored (retention unchanged over MD→PV ×0–×3; per-epoch update).")
+  "gain, not what is stored (retention with active inputs about the same over MD→PV ×0–×3, 0.60–0.77).")
 figure('figures/alternation_experiment_canonical.png',
        'Alternation, single cell (continuous update): synapse classes on each branch across epochs at 50% '
        'overlap (shared synapses weaken on both branches), and steady-state retention and branch preference '
@@ -611,8 +616,9 @@ table(['recurrence', 'works up to', 'breaks at', 'how'],
        ['E→VIP only', '0.7', '0.8', 'the other context’s VIP ignites'],
        ['E→SOM or E→PV only', '≥ 1.0', '—', 'harmless']])
 p("The failure is a cliff: while the network stays at low rates, gating and learning are as in the single "
-  "cell. The limit is network stability, not the dendritic mechanism. (Steps 3a and 3b used the per-epoch "
-  "update; they test gating and single-context learning, which the update did not change where re-run.)")
+  "cell. The limit is network stability, not the dendritic mechanism. (Steps 3a and 3b were re-run on the "
+  "continuous update: unchanged below the stability limit; the amplifier loop at 25% loop cross-talk now gates "
+  "in all cells, was 87%.)")
 figure('figures/network_test.png', 'Step 3a: gating and learning against recurrence gain, all pathways and one at a time.', 6.4)
 sp('Step 3b: MD from a PFC↔MD loop', "(rate units; context populations excite their MD channel and "
    "receive excitation back; shared inhibition makes contexts compete; recurrence gain 0.35).")
@@ -652,6 +658,47 @@ p("Reading: the network adds no recency of its own. At 75% and full overlap it a
   "80 Hz was the only condition that kept the previous context at 50% (0.53), and we could not explain it. "
   "With the continuous update this is the general picture.")
 figure('figures/recency_cause.png', 'Step 4b: recall against overlap for the five conditions (continuous update).', 6.4)
+sp('Step 10: why do single cells split by seed at 50% overlap?', "At 12-s blocks 8 of 10 seeds keep the "
+   "previous context (S 0.85–1.0) and 2 lose it (0.31, 0.33). In the two that lose it, the inputs shared by both "
+   "contexts stay strong on the current context’s branch. A re-run that records each synapse’s calcium shows "
+   "where the split happens. Our prediction (during inhibited blocks) was wrong: every inhibited block brings the "
+   "shared synapses to the same point (w ≈ 1). The split happens when their branch re-opens. They re-strengthen "
+   "only if their calcium is above the potentiation threshold for more than ≈ 0.67 s per 3 s, and that is less "
+   "likely the more completely the open branch is disinhibited (Spearman ≈ ±0.75 against VIP and residual SOM, "
+   "p < 0.001). A direct test (one epoch from set weights, 10 seeds, branch voltage recorded) gives the cause:")
+table(['own (A-only) synapses', 'MD ×0.75', 'MD ×1', 'MD ×1.25'],
+      [['weak (w = 1): shared synapses’ time above θp', '1.46 s', '2.83 s', '2.88 s'],
+       ['strong (w = 2.8): shared synapses’ time above θp', '2.04 s', '0.27 s', '0.01 s'],
+       ['strong: branch voltage (median)', '−9.7 mV', '−5.6 mV', '−5.5 mV']])
+p("Reading: once a branch’s own synapses are strong and the branch is fully disinhibited, its plateau sits near "
+  "the NMDA reversal potential (0 mV), so a weak shared synapse lacks the driving force to reach the potentiation "
+  "threshold. It weakens in every open block, and weight feedback keeps it low. The shared inputs leave both branches "
+  "and each context is carried by its own inputs. With less complete disinhibition the plateau sits lower, the shared "
+  "synapses re-strengthen and the newest context takes them (recency). This also explains the parameter sweep (§6): "
+  "stronger MD, MD→VIP or VIP→SOM keeps the previous context, weaker MD loses it. This rests on Yang driving calcium "
+  "with the NMDA current, which reverses at 0 mV; step 11 tests it.")
+figure('figures/split_cause.png', 'Step 10: (a) shared synapses on the current branch, seeds that keep vs lose the '
+       'previous context; (b) potentiation time of shared synapses when their branch re-opens, against VIP drive; '
+       '(c) the direct test: potentiation time against branch voltage.', 6.6)
+sp('Step 11: does it survive a calcium-specific driving force?', "Real calcium influx through NMDA receptors "
+   "reverses near +120 mV, so it would not vanish on a branch at −5 mV. We replaced the calcium term’s driving force "
+   "(0 mV − V) with (+120 mV − V), scaled to match Yang’s at −10 mV or at −40 mV because his thresholds were set for "
+   "his model (the unscaled identity setting reproduces the default exactly). Prediction: the collapse disappears and "
+   "the previous context is lost at 50%. Recall at 12-s blocks, current / previous context, 10 seeds:")
+table(['overlap f', 'Yang (NMDA current)', 'E_Ca +120 mV, matched at −10 mV', 'E_Ca +120 mV, matched at −40 mV'],
+      [['0', '0.94 / 0.95 (kept 10/10)', '0.94 / 0.95 (10/10)', '0.94 / 0.95 (10/10)'],
+       ['0.25', '0.90 / 0.95 (10/10)', '0.46 / 0.48 (6/10)', '0.88 / 0.45 (5/10)'],
+       ['0.5', '0.92 / 0.83 (8/10)', '0.23 / 0.13 (0/10)', '0.79 / 0.02 (0/10)']])
+p("Reading: the prediction holds. With a calcium-specific driving force a weak shared synapse on a strongly "
+  "depolarised open branch still potentiates (2.9 s above threshold per 3 s against 0.27 s), the shared inputs "
+  "re-strengthen, and either the newest context takes them (matched at −40 mV: recency) or they stay strong on both "
+  "branches (matched at −10 mV: neither context recalled well). Gating, learning and retention with disjoint "
+  "inputs are the same under every calcium model. So keeping both contexts when they share inputs is a property "
+  "of Yang’s calcium simplification, and the network’s result at 50% overlap rests on the same mechanism. Which "
+  "calcium model is right for these synapses decides the overlap result; we do not claim retention with shared "
+  "inputs until that is settled.")
+figure('figures/ca_driving_check.png', 'Step 11: (a) potentiation time of a weak shared synapse on a branch whose own '
+       'synapses are strong, by calcium model; (b, c) recall of the previous and current context against overlap.', 6.6)
 
 # ===========================================================================
 h1('9. What we can claim, open points, next steps')
@@ -660,24 +707,25 @@ table(['Claim', 'Status', 'Evidence'],
        ['Learning creates context-specific output gating (Yang Fig. 7d,e)', 'supported, for readout ≤ 15 Hz per synapse', '§4, §6'],
        ['The model reproduces Yang’s single-neuron figures and Zhang’s wiring', 'supported, including inhibited-branch weakening with longer learning', '§3.5, §4'],
        ['MD gating is needed for context-specific recall', 'supported', 'no gating: S ≈ 0 at every overlap (§7)'],
-       ['MD gating protects an old memory', 'for disjoint inputs; with contexts alternating in 12–24-s blocks up to 50% overlap (reliable in the network, seed-dependent in single cells); after a single switch only partly at 25%', '§6, §7, §8'],
-       ['Inhibition erases a memory whose inputs stay active', 'not robust (0.69 ± 0.26, bimodal, per-epoch update); not claimed', '§7'],
+       ['MD gating protects an old memory', 'for disjoint inputs, with every calcium model. With shared inputs it depends on the calcium model: Yang’s keeps both up to 50% overlap in alternation; a calcium-specific driving force keeps half at 25% and none at 50%', '§7, §8 steps 10–11'],
+       ['Inhibition erases a memory whose inputs stay active', 'not robust (0.59 ± 0.30, bimodal); not claimed', '§7'],
        ['The mechanism survives a recurrent network', 'supported up to a stability limit (gain 0.6 of our weights)', '§8'],
        ['MD can come from a PFC↔MD loop', 'supported (rate loop); a self-sustained loop needs competition and specificity', '§8'],
-       ['Context alternation works the same in the network', 'supported at every overlap; the network keeps both contexts at 50% overlap in every seed (0.82 ± 0.11)', '§8 steps 4a, 4b'],
-       ['The alternation result is robust to parameters', 'at 25% overlap: 32/32 ±25% changes. At 50% in single cells: kept in 20/32, depends on MD disinhibition strength', '§6'],
+       ['Context alternation works the same in the network', 'supported at every overlap with Yang’s calcium model (network 0.82 ± 0.11 at 50%); not yet run with a calcium-specific driving force', '§8 steps 4a, 4b'],
+       ['The alternation result is robust to parameters', 'with Yang’s calcium: at 25% overlap 32/32 ±25% changes; at 50% kept in 20/32. It is not robust to the calcium model (step 11)', '§6, §8'],
        ['Results do not depend on how the plasticity rule is stepped', 'single-context results: yes (unchanged). Alternation: no; the continuous update is the correct one and is now the default; 3-s-block results depend on the consolidation rule', '§3.5'],
        ['Our neuron and circuit reproduce Yang’s network-level figures (3–6)', 'supported with Yang’s method (rate model refit to our neuron)', '§4']])
 sp('Open points.', "")
 bullets([
-    ('Seed dependence at 50% overlap.', "Single cells keep the previous context in about half the runs "
-     "(over the ±25% parameter changes, 47% of 165 runs ≥ 0.7, 27% < 0.2). We do not yet know which property of a seed decides it."),
+    ('Calcium model.', "Retention with shared inputs depends on whether synaptic calcium follows the NMDA current "
+     "(Yang) or has its own driving force (§8, steps 10–11). The second is closer to biology, but our thresholds were "
+     "calibrated for the first. A proper test needs a calcium flux model (GHK) with thresholds recalibrated to Yang’s "
+     "single-synapse data."),
     ('Consolidation rule.', "Synapses whose input never goes silent (shared afferents during alternation) never "
      "consolidate under the continuous rule. Consolidating at each context switch gives the same results for "
      "12–24-s blocks but not for 3-s blocks."),
-    ('Not re-run on the continuous update:', "the 20-seed gating check (R2), retention with active inputs, "
-     "network steps 3a/3b, the ketamine experiment and the Yang figure set. They test gating or single-context "
-     "learning, which did not change where re-run."),
+    ('Older experiments.', "Every result that uses plasticity is now on the continuous update. The ketamine "
+     "experiment used the legacy full_circuit model and has not been moved to the canonical model."),
     ('Readout regime.', "Learned gating shows only for readout drive ≤ 15 Hz per synapse; above that an "
      "open gate makes any branch plateau."),
     ('Assumptions.', "Branch-specific MD→VIP channels (needed, not given by either paper); the recurrent "
@@ -688,8 +736,8 @@ bullets([
 ])
 sp('Next steps.', "")
 bullets([
-    "Find what decides, per seed, whether a single cell keeps the previous context at 50% overlap.",
-    "Re-run the remaining per-epoch results (R2 seeds, retention with active inputs, network steps 3a/3b) on the continuous update.",
+    "Settle the calcium model: a GHK calcium flux with thresholds recalibrated to Yang’s data; then re-run the "
+    "overlap results, the network and Fig. 7c weakening with it.",
     "Overlap and retention experiments on the network.",
     "A more realistic E/I balance or a larger network, to see whether the stability limit moves.",
     "Re-run the ketamine / MD→VIP block experiment on the canonical model.",

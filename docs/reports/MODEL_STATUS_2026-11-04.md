@@ -11,6 +11,9 @@ notebook. Evidence for every claim is in the file named beside it.*
 > - Changed: A/B alternation. Both contexts kept up to f = 0.5 with blocks of 4–8 epochs (network
 >   0.93 / 0.82; single cells split by seed); f ≥ 0.75 more recency than before. The 11-19 items below
 >   about f = 0.5 (claim 30/32, network 80 Hz 0.53 unexplained) are superseded.
+> - With shared inputs this depends on the calcium model (steps 10–11): with a calcium-specific driving
+>   force (E_Ca = +120 mV) the previous context is half kept at f = 0.25 and lost at f = 0.5. Disjoint
+>   inputs are protected under every calcium model.
 >
 > **Update 2026-11-19** (`PLAN_robustness.md`, steps 4b–7).
 > - Every reproducible Yang 2016 figure is reproduced (13 match, Fig. 7c partial; Fig. 3 on a

@@ -64,8 +64,15 @@ VIP2SOM_SCALE_CANON = 0.25   # canonical VIP->SOM factor (2026-11-10, see vip2so
 SOM_NOISY_KW = dict(som_bias_pA=6.0, som_bg_E_hz=60.0, som_bg_nS=2.0)
 
 
-def _syn_model(eqs, nmda_plastic):
-    """Synapse model string; with nmda_plastic the weight w scales gNMDA (Yang 2016)."""
+_CA_DF = '(vE_pyr - V_post))/tau_Ca_NMDA'
+
+
+def _syn_model(eqs, nmda_plastic, ca_drive=None):
+    """Synapse model string; with nmda_plastic the weight w scales gNMDA (Yang 2016).
+    With ca_drive, the calcium term's driving force (vE_pyr - V) becomes ca_df_scale*(ca_rev - V)."""
+    if ca_drive is not None:
+        assert eqs.count(_CA_DF) == 1
+        eqs = eqs.replace(_CA_DF, 'ca_df_scale*(ca_rev - V_post))/tau_Ca_NMDA')
     if not nmda_plastic:
         return eqs
     assert eqs.count('gNMDA*s_nmda') >= 2
@@ -86,7 +93,7 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
                          som_bg_E_hz=None, som_bg_I_hz=0.0, som_bg_nS=None, som_baseline=None,
                          bap_ca_scale=None, som2dend_cross=0.0,
                          som2vip_nS=0.0, p_som2vip=0.5, som2vip_wiring='uniform', pv2pv_nS=0.0, p_pv2pv=0.5,
-                         vip2som_scale=None, stim_rates=None, plasticity_update='continuous'):
+                         vip2som_scale=None, stim_rates=None, plasticity_update='continuous', ca_drive=None):
     """Run the analytical-plasticity epoch loop under a context schedule.
 
     schedule : list of ints (0 or 1) -- the active context for each T-second epoch.
@@ -132,6 +139,10 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
                     its own branch with probability p_som2dend_spike*(1-x) and the other branch
                     with p_som2dend_spike*x, so each SOM cell's and each branch's expected
                     synapse count is unchanged; 0 = branch-specific (default), 0.5 = uniform.
+    ca_drive        None (default): synaptic calcium is driven by the NMDA current, (E_NMDA - V) with
+                    E_NMDA = 0 mV (Yang Eq. 13). (rev_mV, ref_mV): calcium-specific driving force
+                    (rev_mV - V), scaled by (0 - ref_mV)/(rev_mV - ref_mV) so it equals the default at
+                    V = ref_mV (2026-12-08 check of step 10, experiments/ca_driving_check.py).
     plasticity_update 'continuous' is the default since 2026-12-08; results before that used 'epoch'
                     (archived in results/pre_continuous/). 'epoch' applies Yang Eqs. 32-35 afresh every
                     epoch, which erases slow drift such as inhibited-branch depression. 'continuous'
@@ -193,6 +204,9 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
     Returns dict(traj=[per-epoch records], summary...)."""
     seed(seed_val)
     p = dict(params)
+    if ca_drive is not None:
+        rev, ref = ca_drive
+        p['ca_rev'] = rev * mV; p['ca_df_scale'] = float((float(p['vE_pyr'] / mV) - ref) / (rev - ref))
     for d in (plasticity_params, pv_params, som_params, vip_params, md_params):
         p.update(d)
     if param_overrides:
@@ -377,13 +391,13 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
         idx_A = np.arange(0, n_pattern)
         idx_B = np.arange(n_pattern - n_sh, 2 * n_pattern - n_sh)
         AFF = PoissonGroup(n_aff, rates=0 * Hz)
-        sb0 = Synapses(AFF, Dend, model=_syn_model(eqs_synapse_plasticity, nmda_plastic) + acc_eqs, on_pre=on_pre_plasticity,
+        sb0 = Synapses(AFF, Dend, model=_syn_model(eqs_synapse_plasticity, nmda_plastic, ca_drive) + acc_eqs, on_pre=on_pre_plasticity,
                        method='heun', namespace=p)
         sb0.connect(i=np.arange(n_aff), j=0)
         sb0.rho = rho_init if rho_init_syn is None else np.asarray(rho_init_syn[0], float)
         attach_rho_clipper(sb0)
         sb0.run_regularly(accumulate, when='end')
-        sb1 = Synapses(AFF, Dend, model=_syn_model(make_eqs_synapse_plasticity(2), nmda_plastic) + acc_eqs,
+        sb1 = Synapses(AFF, Dend, model=_syn_model(make_eqs_synapse_plasticity(2), nmda_plastic, ca_drive) + acc_eqs,
                        on_pre=on_pre_plasticity, method='heun', namespace=p)
         sb1.connect(i=np.arange(n_aff), j=1)
         sb1.rho = rho_init if rho_init_syn is None else np.asarray(rho_init_syn[1], float)
@@ -395,11 +409,11 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
     else:
         exc0 = PoissonGroup(20, rates=exc_rate * Hz)
         exc1 = PoissonGroup(20, rates=exc_rate * Hz)
-        sb0 = Synapses(exc0, Dend, model=_syn_model(eqs_synapse_plasticity, nmda_plastic) + acc_eqs, on_pre=on_pre_plasticity,
+        sb0 = Synapses(exc0, Dend, model=_syn_model(eqs_synapse_plasticity, nmda_plastic, ca_drive) + acc_eqs, on_pre=on_pre_plasticity,
                        method='heun', namespace=p)
         sb0.connect(j='0'); sb0.rho = rho_init; attach_rho_clipper(sb0)
         sb0.run_regularly(accumulate, when='end')
-        sb1 = Synapses(exc1, Dend, model=_syn_model(make_eqs_synapse_plasticity(2), nmda_plastic) + acc_eqs,
+        sb1 = Synapses(exc1, Dend, model=_syn_model(make_eqs_synapse_plasticity(2), nmda_plastic, ca_drive) + acc_eqs,
                        on_pre=on_pre_plasticity, method='heun', namespace=p)
         sb1.connect(j='1'); sb1.rho = rho_init; attach_rho_clipper(sb1)
         sb1.run_regularly(accumulate, when='end')

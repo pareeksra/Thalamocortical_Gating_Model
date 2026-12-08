@@ -433,12 +433,57 @@ cells split by seed: some keep the previous context fully, some lose most of it 
 recurrence helps (0.45 without it). With the old update the 80-Hz network, at 0.53, was the only
 case that kept it, and we could not explain it. With the corrected update it is the general picture.”
 
-**Likely question:** “What is next?”
-**Answer:**
-- Find what decides, per seed, whether a single cell keeps the previous context at 50% overlap.
-- Re-run the remaining old-update results (20-seed gating, retention with active inputs, network
-  steps 3a/3b).
-- Overlap and retention on the network; a more realistic E/I balance.
+**Likely question:** “Why do single cells split?” — see step 10 below.
+
+---
+
+## §8 step 10 — Why single cells split at 50% overlap (`figures/split_cause.png`)
+
+**On it.**
+- **(a)** Mean strength of the shared inputs on the current context’s branch over the run.
+  Blue: the 8 seeds that keep the previous context. Orange: the 2 that lose it. Grey bands are
+  blocks in which this branch is inhibited.
+- **(b)** For each seed and branch, how long the shared synapses’ calcium stays above the
+  potentiation threshold when their branch re-opens, against the VIP rate of that channel.
+  Colour is their strength at the end. The dashed line is the break-even point (≈ 0.67 s per 3 s).
+- **(c)** Direct test: one epoch of context A from set weights. Circles have weak own synapses,
+  squares strong ones. Colours are MD ×0.75 / ×1 / ×1.25. The x-axis is the branch voltage.
+
+**Say.** “Every inhibited block brings the shared synapses to the same point. The split is decided
+when their branch re-opens. If the branch’s own synapses are already strong and MD disinhibits it
+fully, the plateau sits near 0 mV, the NMDA reversal. A weak shared synapse then has too little
+driving force to reach the potentiation threshold, so it weakens and stays weak, and each context
+keeps its own inputs. With weaker disinhibition the plateau is lower, the shared synapses
+re-strengthen, and the newest context takes them. Seeds differ in how complete the disinhibition
+is, and that explains the parameter sweep: stronger MD keeps the previous context, weaker MD
+loses it.”
+
+**Likely question:** “Is that real or a model artefact?”
+**Answer:** “It depends on Yang’s choice to drive calcium with the NMDA current, which reverses at
+0 mV. We checked it (step 11, next figure): it does not survive a calcium-specific driving force.”
+
+---
+
+## §8 step 11 — Does it survive a calcium-specific driving force? (`figures/ca_driving_check.png`)
+
+**On it.** Three calcium models: Yang’s (black, calcium follows the NMDA current, reversal 0 mV) and
+a calcium driving force with reversal +120 mV, scaled to match Yang’s at −10 mV (blue) or −40 mV
+(orange).
+- **(a)** Potentiation time of a weak shared synapse on a branch whose own synapses are strong,
+  against MD rate. The dashed line is break-even.
+- **(b)** Recall of the previous context against overlap, 12-s blocks, 10 seeds.
+- **(c)** The same for the current context.
+
+**Say.** “With a calcium-specific driving force, a weak synapse on a depolarised branch keeps its
+calcium (orange and blue stay near 3 s in panel a), so the step 10 mechanism disappears. With
+disjoint inputs nothing changes: both contexts are kept under every calcium model. With shared
+inputs, the previous context is half kept at 25% overlap and lost at 50%. So keeping both contexts
+with shared inputs is a property of Yang’s calcium simplification, and we don’t claim it.”
+
+**Likely question:** “Which calcium model is right?”
+**Answer:** “Biologically the calcium-specific one, but our potentiation and depression thresholds
+were fitted for Yang’s. The proper test is a calcium flux model with thresholds recalibrated to
+Yang’s data. Until then the solid claim is protection for disjoint inputs.”
 
 ---
 
@@ -451,10 +496,10 @@ case that kept it, and we could not explain it. With the corrected update it is 
    Every reproducible Yang figure is reproduced, including Fig. 3 on a spiking neuron with many
    dendrites and his network Figs. 4–6 (rate model refit to our neuron, as Yang did); one PDF:
    `docs/reports/Yang2016_replication.pdf`.
-3. **What it buys.** Context separation and protection of old memories. With contexts alternating
-   in 12-s blocks both are kept up to 50% input overlap (in every network seed; in about half the
-   single-cell runs); from 75% the latest context wins. At 25% overlap this holds under all 32
-   ±25% parameter changes.
+3. **What it buys.** Context separation and protection of old memories when contexts use
+   different inputs, under every calcium model. With shared inputs the result depends on the
+   calcium model: Yang’s keeps both contexts up to 50% overlap in alternation; a calcium-specific
+   driving force keeps half at 25% and none at 50% (steps 10–11).
 4. **One correction on the way (December).** Stepping Yang’s plasticity rule afresh every 3 s
    erased slow depression. The corrected, continuous update shows Yang’s Fig. 7c weakening and
    changed the alternation result at 50% overlap from “lost” to “kept”; single-context results
