@@ -578,7 +578,126 @@ blocks of L epochs; recall at the end of the run.
 `docs/reports/PAPER_COMPARISON.md`. New: Fig. 3 on a spiking neuron with 10–30 dendrites, Figs.
 4–6 and Supp. 2, 4, 5, 6 with Yang's rate model refit to our neuron, Fig. 7c–e with tuning curves.
 
+### Step 8 — does the inhibited branch weaken? (Yang Fig. 7c, 2026-12-07)
+`experiments/inhibited_weakening.py`, `results/current/inhibited_weakening{,_summary,_epoch}.json`,
+`figures/inhibited_weakening.png`.
+- **Longer learning (40 runs):** A then B for 24 / 60 / 150 / 300 s per context, 50 and 80 Hz, 5 seeds.
+  Prediction (from Fig. 7b: Δw −0.46 at 50 Hz over 300 s with SOM at 31 Hz) was w_inh ≈ 0.55 at 300 s.
+  **Wrong:** w_inh = 1.00 at every length and rate; ρ_free 0.93, retention 1.000, S 0.93.
+- **Cause, tested (15 runs):** the same 300 s per context at 50 Hz with the plasticity update applied
+  every 3 s / 30 s / once (300 s): w_inh (A / B) **1.00 / 1.00, 0.96 / 0.99, 0.48 / 0.60**;
+  ρ_free 0.93 / 0.92 / 0.90; retention with silent inputs 1.000 throughout; S 0.93 / 0.93 / 0.96.
+- **Conclusion:** Yang Fig. 7c is reproduced when Eqs. 32–35 are applied over the protocol, as Yang
+  does (Fig. 7b, 300 s). Applied every 3 s they let each synapse re-consolidate and erase slow
+  depression (the same effect found for bAP drift, above). Fast potentiation, gating and silent-input
+  retention do not depend on the update step.
+- **Consequence:** our learning runs (3-s updates) miss slow depression. Results that rest on
+  potentiation within seconds (gating, S, alternation with 3–12-s blocks, where true depression is
+  ≲ 0.02 per block) are unaffected; anything relying on long exposure under inhibition is not
+  reliable with 3-s updates. A proper fix integrates the synaptic efficacy continuously (or carries its
+  state across epochs) instead of re-applying the closed form.
+
+### Step 8b — continuous efficacy dynamics (the fix, 2026-12-07)
+`src/v2/plasticity.py: ContinuousYangUpdate`, option `plasticity_update='continuous'` in
+`context_circuit.run_context_protocol` and `network_circuit`, `tests/test_continuous_plasticity.py`.
+- **Method:** Eqs. 32–35 come from an OU process for ρ. Its mean and variance compose exactly
+  across epochs (mean ρ̄ + (m − ρ̄)E, variance W·E² + σ²(1 − E²), E = exp(−(Γp + Γd)/τ)), so the state
+  (m from ρ = 0, m from ρ = 1, W) is carried across epochs instead of re-starting. The bistable commit
+  (consolidation to the provisional value) happens when the synapse's presynaptic input goes silent.
+  Unit tests: one epoch = the closed form; n constant epochs = one long epoch; silent synapses
+  unchanged; a synapse with calcium gaps stays pending until its input stops.
+  (A first commit rule, "commit when calcium stops crossing threshold", left w_inh at 0.90 and was
+  dropped; those outputs are kept as `*_v1commit.json`.)
+- **Longer learning, continuous (40 runs):** w_inh at 24 / 60 / 150 / 300 s per context =
+  1.00 / 0.96 / 0.88 / **0.81** (50 Hz) and 0.96 / 0.87 / 0.79 / **0.74** (80 Hz); ρ_free 0.92,
+  retention 1.000, S 0.93–0.95. The inhibited branch now weakens with time and with rate (Fig. 7c).
+- **Why weaker than one 300-s update (0.48)? Weight feedback, tested (4 runs, 50 Hz, 300 s):** the
+  same continuous run with the NMDA conductance frozen at its start value gives w_inh 0.39 / 0.53
+  (mean 0.46 ≈ 0.48); αd per 3 s stays at 0.13 / 0.07. With the conductance free, αd falls from
+  0.13 → 0.010 and 0.066 → 0.012 as w drops, ending at 0.77 / 0.81. So the remaining gap is the
+  synapse's falling weight cutting its own NMDA calcium. A single 300-s update cannot see this
+  (it holds w = 1 for the whole protocol), so 0.81 is the self-consistent value and 0.48 overestimates
+  depression. `results/current/feedback_diag.json`.
+- **A/B alternation, continuous vs per-epoch update (180 + 180 runs, 10 seeds, blocks L = 1 / 4 / 8
+  epochs of 3 s, 32 epochs):** `results/current/alternation_experiment_canonical{,_continuous}*`,
+  `figures/alternation_experiment_canonical{,_continuous}.png`. Recall S at the end (current /
+  previous-context pattern):
+
+  | f | L | per-epoch update | continuous |
+  |---|---|---|---|
+  | 0 | 1–8 | 0.94 / 0.95 | 0.94–0.95 / 0.95–0.96 |
+  | 0.25 | 1 | 0.63 / 0.50 | **0.88 / 0.79** |
+  | 0.25 | 4, 8 | 0.91 / 0.90 | 0.90–0.91 / 0.94–0.95 |
+  | 0.5 | 4 | 0.82 / **0.11** | 0.92 / **0.83** |
+  | 0.5 | 8 | 0.92 / **0.10** | 0.92 / **0.79** |
+  | 0.75 | 4, 8 | 0.46–0.61 / −0.14 to −0.21 | 0.65 / −0.30 to −0.33 |
+  | 1.0 | 8 | 0.36 / −0.38 | 0.57 / −0.55 |
+  | no gating | 4 | ≈ 0 | ≈ 0 (identical) |
+
+  Retention of A across a B block (f = 0.5, L = 4 / 8): 0.76 / 0.78 → 0.93 / 0.95.
+  **Mechanism:** shared afferents (active in both contexts) are inhibited on each branch half the
+  time. With the per-epoch update they re-potentiate in every disinhibited block (0.45 ↔ 0.88 swings),
+  so the newest context takes over the shared inputs (recency). With the continuous update they
+  drift down on both branches (0.2–0.4 at f = 0.5) and each context is carried by its own afferents,
+  so both are kept. At f ≥ 0.75 there are too few unique afferents and recency gets stronger.
+  **Caveat:** shared afferents are never silent, so under the "commit when input stops" rule they
+  never consolidate during the run; their value is the provisional value of one 96-s protocol. The
+  f ≥ 0.25 results depend on that rule.
+- **Commit-rule check (180 runs, 2026-12-08, `plasticity_update='continuous_switch'`: every pending
+  synapse also commits at each context switch; `*_canonical_contswitch*`):** with blocks of 4 or 8
+  the results match the commit-on-silence rule. S (current / previous) at f = 0.5 is 0.93 / 0.73 (L = 4)
+  and 0.92 / 0.78 (L = 8), against 0.92 / 0.83 and 0.92 / 0.79; shared afferents fall to 0.2–0.3 on
+  both branches; retention 0.90 / 0.96. f = 0.25, 0.75 and 1.0 agree within 0.05. With L = 1 every
+  epoch is a switch, so this rule is the old per-epoch update and gives its numbers exactly (f = 0.25:
+  0.63 / 0.50; f = 0.5: 0.28 / 0.12). **Conclusion:** with blocks of several epochs, keeping the
+  previous context at f = 0.5 does not depend on the commit rule. The gain at L = 1 does, so it is not
+  claimed.
+- **Decision (2026-12-08):** `plasticity_update='continuous'` (commit on silence) is the default in
+  `context_circuit` and `network_circuit`. The per-epoch-update outputs of the experiments re-run on it
+  are in `results/pre_continuous/` and `figures/pre_continuous/`. `alternation_experiment_canonical*`
+  is now the continuous run. `epoch_length_check.py` pins `'epoch'` (it studies that update).
+  Re-run on the new default: specificity_test, robustness_r3, robustness_r4_readout,
+  overlap_experiment (canonical), network_alternation, robustness_claims, recency_cause.
+  Other results in `results/current/` from before 2026-12-08 used `'epoch'`.
+
+### Step 9 — steps 4–6 re-run on the continuous update (2026-12-08)
+Same scripts, seeds and arguments as before; old outputs in `results/pre_continuous/`. Changes found
+by diffing every number in the old and new summaries (threshold 0.05).
+- **Unchanged:** specificity (3 of 221 numbers moved; same tolerances: VIP→SOM 7.5%, SOM→dendrite
+  20%, MD→VIP q 0.625 4/5). R4 readout S after learning 0.90 / 0.91 / 0.64 / 0.32 / 0.06 / −0.12
+  (within 0.02). R3 pass counts identical (gating 59/65, S 61/65, retention 65/65, S_learn 59/65;
+  no knife-edge at ±25%). In R3 the inhibited branch ends lower (ratio free/inh 2.78 → 2.92), and
+  retention when the input is never silenced falls (0.50 → 0.35). Both are the slow depression the
+  per-epoch update erased. S_learn at gNMDA ×1.25 / ×1.5 rises 0.73 / 0.64 → 0.88 / 0.86.
+- **Changed: A/B alternation at f = 0.5 (L = 4).** S current / previous:
+
+| f | cell 80 Hz | cell 50 Hz | network 50 Hz | network gain 0 | network 80 Hz |
+|---|---|---|---|---|---|
+| 0.25 | 0.88 / 0.96 | 0.89 / 0.93 | 0.92 / 0.93 | 0.92 / 0.92 | — |
+| 0.5 | 0.92 / **0.70 ± 0.31** | 0.89 / **0.48 ± 0.38** | 0.93 / **0.82 ± 0.11** | 0.90 / 0.45 ± 0.20 | 0.89 / **0.90 ± 0.03** |
+| 0.75 | 0.92 / −0.36 | 0.89 / −0.27 | 0.89 / −0.34 | 0.84 / −0.31 | 0.80 / −0.35 |
+| 1.0 | 0.50 / −0.51 | 0.92 / −0.89 | 0.76 / −0.79 | 0.60 / −0.62 | 0.60 / −0.61 |
+
+  (Old values at f = 0.5: previous 0.02 / 0.04 / 0.08 / 0.06 / 0.53.)
+- **Step 5's claim no longer holds as stated.** "Previous context lost at f = 0.5" fails at the
+  baseline and at 20 of the 32 ±25% conditions. Over all 165 f = 0.5 runs (33 settings × 5 seeds),
+  previous S ≥ 0.7 in 47% (old 4%) and < 0.2 in 27% (old 73%). Single cells split by seed: baseline
+  0.33 / 1.0 / 0.31 / 1.0 / 0.85. The network averages 20 cells and keeps the previous context
+  reliably (0.82 ± 0.11 at 50 Hz, 0.90 at 80 Hz). f = 0.25: both contexts kept everywhere.
+- **Step 4b revised:** the "unexplained" network-at-80-Hz result (0.53) was the first sign of this.
+  It is now the general picture, not an exception. The network still adds no recency of its own;
+  recurrence (gain 0 → 1) raises previous-context recall at f = 0.5 (0.45 → 0.82).
+- **Recency at f ≥ 0.75 is stronger** in the cell, the network and the single-switch overlap
+  experiment (f = 1: S_A after B −0.28 → −0.65; current context recalled better, 0.36 → 0.68).
+- **New claim:** with MD gating and blocks of several epochs, both contexts are kept while each
+  has at least half of its afferents to itself (f ≤ 0.5). In single cells f = 0.5 is the edge (seed-dependent);
+  in the network it holds. When most afferents are shared (f ≥ 0.75), the newest context wins.
+  Not yet re-run with the continuous update: the spiking network (`network_circuit`), specificity,
+  robustness_r3/r4.
+
 ### Still to do
+- Read the re-runs on the continuous update (step 8b) and revise steps 4b–6 and the report where
+  they change.
 - Why the network learning at 80 Hz keeps the previous context at f = 0.5 (step 4b).
 - Step 3b is done with rate-unit context populations. A spiking context/MD loop is not built (no regime found).
 - Inhibited-branch weakening is slow at the 8 × 3-s learning length.

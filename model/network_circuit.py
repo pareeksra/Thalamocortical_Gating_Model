@@ -41,7 +41,7 @@ from equations import (attach_rho_clipper, make_eqs_synapse_plasticity, eqs_soma
 from circuit_helpers import som_initial_voltages
 from context_circuit import (_syn_model, BALANCED_SOMA_KW, BALANCED_SOMA_G_PV2SOMA, SOM_NOISY_KW,
                              VIP2SOM_SCALE_CANON)
-from src.v2.plasticity import yang_synapse_update
+from src.v2.plasticity import yang_synapse_update, ContinuousYangUpdate
 
 REC_REF = dict(w_ee_nS=2.0, w_es_nS=0.75, w_ev_nS=1.2, w_ep_nS=0.9)
 
@@ -50,11 +50,13 @@ def run_network_protocol(schedule, T=3.0, N_E=20, exc_rate=50.0, overlap=0.0, n_
                          plastic=True, rho_init_syn=None, md_on_rate=25.0, md_off_rate=0.0, gcouple_nS=0.8,
                          seed_val=42, rec_gain=1.0, rec_targets=('E', 'SOM', 'VIP', 'PV'), p_rec=0.2,
                          w_ee_nS=None, w_es_nS=None, w_ev_nS=None, w_ep_nS=None, soma_scale=1.0,
-                         param_overrides=None, md_loop=None):
+                         param_overrides=None, md_loop=None, plasticity_update='continuous'):
     """schedule: context per T-second epoch. stim: pattern per epoch (0 = A, 1 = B, None = no
     input; default = context). rho_init_syn: (rho_b0, rho_b1), each (N_E, n_aff).
     md_loop: None, or dict(regime='amp'|'persist'|..., loop_cross, w_em, cue_s, + md_loop.LOOP_PRESETS
     overrides); the loop object carries its state across epochs.
+    plasticity_update: 'continuous' (default since 2026-12-08) or 'epoch' (results before then;
+                    see model/context_circuit.py).
     Returns dict(traj=[per-epoch records], idx_A, idx_B, n_aff, N_E)."""
     seed(seed_val)
     wrng = np.random.default_rng(30000 + seed_val)
@@ -204,6 +206,10 @@ def run_network_protocol(schedule, T=3.0, N_E=20, exc_rate=50.0, overlap=0.0, n_
     vip_ch = np.arange(2 * n_vip) // n_vip
     md_ch = np.arange(2 * n_md) // n_md
 
+    if plasticity_update not in ('epoch', 'continuous'):
+        raise ValueError(f"plasticity_update must be 'epoch' or 'continuous', got {plasticity_update!r}")
+    cont = {}
+    ckw = dict(sigma=ykw['sigma'], tau=ykw['tau'], gamma_d=ykw['gamma_d'], gamma_p=ykw['gamma_p'], rho_star=ykw['rho_star'])
     traj = []
     for e, ctx in enumerate(schedule):
         if loop is None:
@@ -227,7 +233,12 @@ def run_network_protocol(schedule, T=3.0, N_E=20, exc_rate=50.0, overlap=0.0, n_
         for b, sb in enumerate(SB):
             ad = np.asarray(sb.ad_acc[:] / second); ap = np.asarray(sb.ap_acc[:] / second)
             r = np.asarray(sb.rho[:])
-            if plastic:
+            if plastic and plasticity_update == 'continuous':
+                if b not in cont:
+                    cont[b] = ContinuousYangUpdate(r, **ckw)
+                r = cont[b].step(ad, ap, np.tile(np.asarray(AFF.rates / Hz) > 0, N_E))
+                sb.rho[:] = r
+            elif plastic:
                 r = np.array([yang_synapse_update(ad[k], ap[k], r[k], **ykw)['rho_new'] for k in range(len(r))])
                 sb.rho[:] = r
             r_ep[f'rho{b}_syn'] = r.reshape(N_E, n_aff).tolist()

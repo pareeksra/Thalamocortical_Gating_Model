@@ -150,3 +150,84 @@ if __name__ == '__main__':
         r = yang_synapse_update(ad, ap, 0.5)
         print(f"{name:10s} alpha_d={ad:.3f} alpha_p={ap:.3f} -> "
               f"U={r['U']:.4f} D={r['D']:.4f} rho_new={r['rho_new']:.4f} w_post={r['w_post']:.4f}")
+
+
+class ContinuousYangUpdate:
+    """Yang Eqs. 32-35 WITHOUT the per-epoch reset (2026-12-07, PLAN_robustness.md step 8).
+
+    Why. Eqs. 32-35 give the switching probabilities of ONE continuous stimulation protocol.
+    Their derivation (Graupner & Brunel 2012): during stimulation the efficacy of a synapse that
+    started DOWN (0) or UP (1) drifts towards rho_bar and diffuses, a Gaussian with mean
+    rho_bar + (x0 - rho_bar) E and spread sigma_rho2 (1 - E^2), E = exp(-(Gp + Gd)/tau); when the
+    stimulation ends the bistable dynamics settle it UP if it is above rho* (U, D = Gaussian tail
+    probabilities, erf without sqrt(2) as printed). Applying the formula afresh every 3-s epoch
+    resets the drifting efficacy to 0 or 1 each time, which erases slow drift (inhibited-branch
+    depression: w 1.00 with 3-s updates vs 0.48 with one 300-s update).
+
+    Fix. Per synapse, carry the two Gaussians (from DOWN: mean m_lo; from UP: mean m_hi; shared
+    spread W) across consecutive DRIVEN epochs, propagating them exactly (an Ornstein-Uhlenbeck
+    process with piecewise-constant drive composes in closed form):
+        m <- rho_bar + (m - rho_bar) E,     W <- W E^2 + sigma_rho2 (1 - E^2).
+    The stretch is committed (rho <- rho (1 - D) + (1 - rho) U, Gaussians reset) when the synapse's
+    stimulation ends: the first epoch in which its presynaptic input is silent (`active` False).
+    An active synapse whose calcium happens not to cross a threshold in one epoch (sparse crossings
+    on an inhibited branch) stays pending -- committing it there re-introduces the reset artefact
+    (first version, 2026-12-07: inhibited-branch w stalled at 0.90 instead of ~0.5).
+    Without `active`, a synapse counts as stimulated while its calcium crosses a threshold.
+    The weight used during the run is the provisional value rho (1 - D) + (1 - rho) U.
+    Properties (tests/test_continuous_plasticity.py):
+      * one epoch from a fresh state == yang_synapse_update exactly;
+      * n epochs of constant drive == one epoch of n times the length (any n);
+      * a synapse that is never driven never changes.
+    """
+
+    def __init__(self, rho_init, sigma=SIGMA, tau=TAU, gamma_d=GAMMA_D, gamma_p=GAMMA_P, rho_star=RHO_STAR):
+        self.rho = np.array(rho_init, dtype=float).copy()          # committed UP occupancy
+        self.m_lo = np.zeros_like(self.rho)                          # drifting state, started DOWN
+        self.m_hi = np.ones_like(self.rho)                           # drifting state, started UP
+        self.W = np.zeros_like(self.rho)                             # spread (Yang's sigma_rho2 (1 - E^2))
+        self.sigma, self.tau, self.gamma_d, self.gamma_p, self.rho_star = sigma, tau, gamma_d, gamma_p, rho_star
+
+    def provisional(self):
+        """UP occupancy if the stimulation stopped now."""
+        rho = self.rho.copy()
+        on = self.W > _TINY
+        if np.any(on):
+            sd = np.sqrt(self.W[on])
+            U = 0.5 * (1.0 + erf((self.m_lo[on] - self.rho_star) / sd))
+            D = 0.5 * (1.0 - erf((self.m_hi[on] - self.rho_star) / sd))
+            rho[on] = np.clip(self.rho[on] * (1.0 - D) + (1.0 - self.rho[on]) * U, 0.0, 1.0)
+        return rho
+
+    def commit(self):
+        """Commit every pending stretch now (used by plasticity_update='continuous_switch' at each
+        context switch, a check on the commit rule; PLAN_robustness.md step 8b)."""
+        pend = self.W > _TINY
+        if np.any(pend):
+            self.rho[pend] = self.provisional()[pend]
+            self.m_lo[pend], self.m_hi[pend], self.W[pend] = 0.0, 1.0, 0.0
+        return self.rho.copy()
+
+    def step(self, alpha_d, alpha_p, active=None):
+        """Advance one epoch given each synapse's time above theta_d / theta_p (s) and, if known,
+        whether its presynaptic input was on (`active`, bool array). Returns the provisional rho
+        to write into the simulation."""
+        ad = np.asarray(alpha_d, float); ap = np.asarray(alpha_p, float)
+        Gp, Gd = self.gamma_p * ap, self.gamma_d * ad
+        tot = Gp + Gd
+        driven = (tot > _TINY) & ((ap + ad) > _TINY)
+        stimulated = driven if active is None else np.asarray(active, bool)
+        # stimulation ended for synapses with a pending stretch: commit, then start afresh
+        ended = (~stimulated) & (self.W > _TINY)
+        if np.any(ended):
+            self.rho[ended] = self.provisional()[ended]
+            self.m_lo[ended], self.m_hi[ended], self.W[ended] = 0.0, 1.0, 0.0
+        if np.any(driven):
+            t = tot[driven]
+            rb = Gp[driven] / t
+            s2 = self.sigma ** 2 * (ap[driven] + ad[driven]) / t
+            E = np.exp(-t / self.tau)
+            self.m_lo[driven] = rb + (self.m_lo[driven] - rb) * E
+            self.m_hi[driven] = rb + (self.m_hi[driven] - rb) * E
+            self.W[driven] = self.W[driven] * E * E + s2 * (1.0 - E * E)
+        return self.provisional()

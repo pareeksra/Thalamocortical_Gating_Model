@@ -1,6 +1,6 @@
 # What to say for each figure in the progress report
 
-*Companion to `docs/meetings/Progress_Report.docx` (12 November 2026), in the order the figures
+*Companion to `docs/meetings/Progress_Report.docx` (8 December 2026), in the order the figures
 appear. For each figure: what is on it, what to say (a script you can read nearly as is), and the
 question you are most likely to get.*
 
@@ -40,6 +40,30 @@ the cell fires, not what is stored.”
 **Likely question:** “Is the one-channel-per-branch wiring from data?”
 **Answer:** “No. Zhang gives MD→VIP and MD→PV, but not which branch each VIP controls. That is
 our assumption. Section 8, step 1 tests how much mixing it tolerates.”
+
+---
+
+## §3.5 — Longer learning and the corrected plasticity update (`figures/inhibited_weakening_continuous.png`)
+
+**On it.**
+- **Left:** mean weight over 300 s per context (A, then B) at 50 and 80 Hz. Solid lines = A’s
+  synapses on its own branch; dashed = A’s synapses on the inhibited branch; thin = pattern B.
+- **Middle:** weight on the inhibited branch at the end of learning against learning time per
+  context (24, 60, 150, 300 s; log axis).
+- **Right:** learned selectivity S at the same learning times.
+
+**Say.** “We first tested Yang Fig. 7c with longer learning and saw no weakening at all on the
+inhibited branch. The reason was how we stepped the plasticity rule: Yang’s closed form describes
+one continuous protocol, and applying it afresh every 3 s let each synapse re-consolidate and
+erased slow drift. We now carry each synapse’s state across epochs; unit tests check it against
+the closed form. With that, the inhibited branch weakens with time and with rate: w 0.81 after
+300 s at 50 Hz, 0.74 at 80 Hz. Learning on the free branch, retention with silent inputs and S
+did not change. The continuous update is now the default and everything after §6 was re-run on it.”
+
+**Likely question:** “Yang’s rule over 300 s gives about 0.5. Why only 0.81?”
+**Answer:** “Because the falling weight lowers its own NMDA calcium, so depression slows down.
+With the conductance held fixed, the same run gives 0.46. A single 300-s update holds the weight
+at 1 the whole time, so it overstates depression.”
 
 ---
 
@@ -189,8 +213,9 @@ branch, which is the specific case where selectivity is highest (0.93)."
 **On them.** 7c: weights per synapse after learning A, then B; and mean weights over the run. 7d,e:
 tuning to pathway 1 with gate 1 or gate 2 open, before and after learning; bottom, 2-D tuning.
 
-**Say.** "Each pattern ends up strong on the branch its context opened, w 2.78, and stays at 1 on the
-other; in Yang it would also weaken there, which in our runs needs longer exposure. Before learning
+**Say.** "Each pattern ends up strong on the branch its context opened, w 2.78. After this short
+learning (8 × 3 s) it is still at 1 on the other branch; with longer learning it weakens there, as
+in Yang (§3.5 figure). Before learning
 both gates give the same tuning, S = 0.06; after learning only the open gate transmits it, S = 0.92.
 Yang reports about 0.7."
 
@@ -201,7 +226,7 @@ Yang reports about 0.7."
 **On it.** Left: selectivity against readout input rate, before (grey) and after (blue) learning;
 open symbols = the cell does not respond, S undefined. Right: plateau fraction of each branch.
 
-**Say.** "Re-made on the final model. After learning, S is 0.9 at 5–10 Hz per synapse, 0.62 at 15,
+**Say.** "Re-run on the continuous update; unchanged. After learning, S is 0.9 at 5–10 Hz per synapse, 0.64 at 15,
 about zero from 30. Between 5 and 15 Hz only the learned branch reaches a plateau; above 20 Hz an
 open gate makes any branch plateau. We state this readout condition with every functional claim."
 
@@ -222,14 +247,14 @@ open gate makes any branch plateau. We state this readout condition with every f
 
 **Say.** “To check that nothing depends on a lucky parameter value, we scaled 16 parameters up
 and down by 25% and 50%. Inside the grey ±25% band every measure passes: gating, selectivity,
-learned selectivity (lowest 0.64), and retention with silent inputs, which is 1.000 everywhere.
+learned selectivity (lowest 0.65), and retention with silent inputs, which is 1.000 everywhere.
 Failures happen only at half the value of six parameters, such as the NMDA conductance or the MD
 rate, where the mechanism genuinely cannot work. The one thing that is not robust is the fifth
-panel: whether inhibition erases a memory whose inputs stay active. It varies from 0.42 to 1.0,
-so we do not claim it.”
+panel: whether inhibition erases a memory whose inputs stay active. It varies from 0.34 to 1.0,
+so we do not claim it. The pass counts are the same with the old and the corrected plasticity update.”
 
 **Likely question:** “Which parameter is most sensitive?”
-**Answer:** “Dendritic leak at ×0.75 gives the lowest learned selectivity (0.64), still a pass.”
+**Answer:** “Dendritic leak at ×0.75 gives the lowest learned selectivity (0.65), still a pass.”
 
 ---
 
@@ -239,10 +264,19 @@ so we do not claim it.”
 context (filled) and the current one (open), at 25% overlap (left) and 50% (right). Vertical lines =
 baseline; dashed = 0.5.
 
-**Say.** "We tested the main context result itself under ±25% changes: 330 runs. It holds in 30 of
-32. It breaks with 25% stronger NMDA or 25% weaker SOM drive. There, learning itself suffers: even the
-current context is barely recalled at 50% overlap. So the result needs SOM inhibition strong relative
-to NMDA drive, which is a stated condition rather than a hidden tuning."
+Note: the figure title states the claim as first tested (“lost at f = 0.5”); with the corrected
+update that half no longer holds.
+
+**Say.** "We tested the context result itself under ±25% changes: 330 runs, on the corrected
+update. At 25% overlap both contexts are kept under all 32 changes. At 50% the previous context is
+kept at baseline (0.70) and in 20 of 32 changes, but the spread across seeds is large. It is kept
+best when MD disinhibits the open branch more strongly (0.91–0.96), and lost when MD drive or
+dendritic GABA is weaker or NMDA stronger. With the old per-epoch update we had the opposite claim,
+previous context lost at 50%; that came from the update erasing slow depression."
+
+**Likely question:** “So is 50% overlap kept or not?”
+**Answer:** “In single cells it is an edge: about half the runs keep it. The network, which
+averages 20 cells, keeps it in every seed (step 4b).”
 
 ---
 
@@ -261,21 +295,24 @@ to NMDA drive, which is a stated condition rather than a hidden tuning."
   - Right: shared synapses on branch 0 at the end of A and at the end of B.
 
 **Say.**
-- **Top left:** “Synapses unique to a pattern (solid) go to 0.93 on their own branch and stay
-  there for the whole run. They are never forgotten. The shared synapses (dashed) swing: they
-  strengthen on whichever branch is currently open and weaken on the other, every block.”
+- **Top left:** “Synapses unique to a pattern (solid) go to 0.92 on their own branch and stay
+  there for the whole run. They are never forgotten. The shared synapses (dashed) are inhibited
+  on each branch half the time, and over a few blocks they weaken on both branches, to about
+  0.2–0.4. So each context ends up carried by its own synapses.”
 - **Top middle:** “If contexts alternate every 3 s, the shared synapses never settle.”
 - **Top right:** “Without gating, both branches are identical, so the cell cannot tell the
   contexts apart.”
 - **Bottom middle:** “This is the cost. At high overlap with long blocks, the older pattern ends up
-  preferring the wrong branch (below zero from about f = 0.6).”
-- **Summary:** “MD gating separates the contexts. For disjoint inputs, or up to 25% overlap with
-  12-s blocks, both contexts are recalled. Beyond that, shared synapses follow the most recent
-  context.”
+  preferring the wrong branch (below zero from about f = 0.65).”
+- **Summary:** “MD gating separates the contexts. With 12-s blocks both contexts are recalled up
+  to 50% overlap (0.92 / 0.83). With the old per-epoch update the previous context was lost at
+  50% (0.11); the corrected update lets the shared synapses weaken on both branches. From 75%
+  there are too few own synapses and the latest context wins. After a single switch, without
+  returning to A, A is lost from 50% overlap.”
 
 **Likely question:** “In the no-gating panel, why are B’s own synapses low?”
 **Answer:** “Without SOM inhibition the soma fires at ~68 Hz. We have not analysed why
-B-unique synapses end at 0.13. The point of that panel is that both branches end up identical,
+B-unique synapses end at 0.12. The point of that panel is that both branches end up identical,
 so there is no context separation.”
 
 ---
@@ -372,35 +409,36 @@ units, as Zhang’s own model does.”
   - Black: single cell.
   - Solid lines are the current context, dashed lines the previous one.
   - Orange ×: no gating.
-- **Right:** ρ over the run in the network (loop, f = 0.5, 12-s blocks). It shows the same swing
-  of the shared synapses as the single cell.
+- **Right:** ρ over the run in the network (loop, f = 0.5, 12-s blocks). As in the single cell,
+  the shared synapses weaken on both branches.
 
-**Say.** “Finally we ran the single-cell alternation experiment on the network, with MD from the
-loop. Up to 50% overlap it reproduces the single cell within about 0.05, and the loop gives the
-same result as a fixed MD input. Without gating nothing is recalled. One new effect: with large
-overlap and 12-s blocks, the network is more biased to the latest context (at full overlap 0.41
-for the current context against −0.41 for the previous one, versus 0.10 / −0.16 in the single
-cell). We then traced it — next figure — and it is not a network effect. The conclusion stays the
-same: both contexts are recalled only up to 25% overlap with 12-s blocks.”
+**Say.** “We ran the single-cell alternation experiment on the network, with MD from the loop,
+on the corrected update. With 12-s blocks it matches the single cell up to 50% overlap (0.93 /
+0.82 against 0.92 / 0.83) and keeps both contexts; the loop gives the same result as a fixed MD
+input. Without gating nothing is recalled. At large overlap the network favours the latest context
+more than the single-cell mean (full overlap: 0.76 / −0.79 against 0.32 / −0.35). The next figure
+shows that this is the learning rate, not the network.”
 
 ---
 
-## §8 step 4b — What caused the extra recency? (`figures/recency_cause.png`)
+## §8 step 4b — What decides recency in the network? (`figures/recency_cause.png`)
 
 **On it.** Recall of the current (left) and previous (right) context against overlap for: single
 cell at 80 and 50 Hz learning, network at 50 Hz, network without recurrence, network at 80 Hz.
 
-**Say.** “On the same seeds the single cell and the network agree at 75% overlap; the earlier gap
-came from comparing a 10-seed single-cell mean with 5 network seeds. At full overlap the difference
-is the learning rate: a single cell learning at 50 Hz, like the network, behaves like the network.
-So the network adds no recency of its own. One thing we can't explain yet: the network learning at
-80 Hz keeps the previous context at 50% overlap, 0.53. We are not claiming it until we understand it.”
+**Say.** “On the same seeds, at 75% and full overlap the network agrees with a single cell that
+learns at the same rate, 50 Hz. So the network adds no recency of its own. At 50% overlap single
+cells split by seed: some keep the previous context fully, some lose most of it (0.70 ± 0.31 at
+80 Hz). The network averages 20 cells and keeps it in every seed, 0.82 at 50 Hz and 0.90 at 80 Hz;
+recurrence helps (0.45 without it). With the old update the 80-Hz network, at 0.53, was the only
+case that kept it, and we could not explain it. With the corrected update it is the general picture.”
 
 **Likely question:** “What is next?”
 **Answer:**
-- Understand the 80 Hz network result.
-- Overlap and retention on the network.
-- A more realistic E/I balance, to see whether the stability limit moves.
+- Find what decides, per seed, whether a single cell keeps the previous context at 50% overlap.
+- Re-run the remaining old-update results (20-seed gating, retention with active inputs, network
+  steps 3a/3b).
+- Overlap and retention on the network; a more realistic E/I balance.
 
 ---
 
@@ -413,8 +451,13 @@ So the network adds no recency of its own. One thing we can't explain yet: the n
    Every reproducible Yang figure is reproduced, including Fig. 3 on a spiking neuron with many
    dendrites and his network Figs. 4–6 (rate model refit to our neuron, as Yang did); one PDF:
    `docs/reports/Yang2016_replication.pdf`.
-3. **What it buys.** Context separation and protection of old memories for disjoint or
-   lightly overlapping inputs, but not at high overlap (alternation). This holds under ±25% of
-   30 of 32 parameter changes, given SOM inhibition strong relative to NMDA.
-4. **It scales to a first network** up to a stability limit, and works with MD from a PFC↔MD loop
+3. **What it buys.** Context separation and protection of old memories. With contexts alternating
+   in 12-s blocks both are kept up to 50% input overlap (in every network seed; in about half the
+   single-cell runs); from 75% the latest context wins. At 25% overlap this holds under all 32
+   ±25% parameter changes.
+4. **One correction on the way (December).** Stepping Yang’s plasticity rule afresh every 3 s
+   erased slow depression. The corrected, continuous update shows Yang’s Fig. 7c weakening and
+   changed the alternation result at 50% overlap from “lost” to “kept”; single-context results
+   did not change.
+5. **It scales to a first network** up to a stability limit, and works with MD from a PFC↔MD loop
    (steps 3a, 3b, 4a).

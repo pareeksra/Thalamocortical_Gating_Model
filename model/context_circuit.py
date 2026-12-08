@@ -43,7 +43,7 @@ from parameters import params, plasticity_params, pv_params, som_params, vip_par
 from equations import (attach_rho_clipper, make_eqs_synapse_plasticity, eqs_soma, eqs_dend,
                        eqs_pv, eqs_som, eqs_vip, eqs_vip_inh, eqs_synapse_plasticity, on_pre_plasticity)
 from circuit_helpers import add_compiled_coupling, som_initial_voltages
-from src.v2.plasticity import yang_synapse_update
+from src.v2.plasticity import yang_synapse_update, ContinuousYangUpdate
 
 
 # Calibrated balanced, fluctuation-driven somatic drive + PV->soma weight for
@@ -86,7 +86,7 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
                          som_bg_E_hz=None, som_bg_I_hz=0.0, som_bg_nS=None, som_baseline=None,
                          bap_ca_scale=None, som2dend_cross=0.0,
                          som2vip_nS=0.0, p_som2vip=0.5, som2vip_wiring='uniform', pv2pv_nS=0.0, p_pv2pv=0.5,
-                         vip2som_scale=None, stim_rates=None):
+                         vip2som_scale=None, stim_rates=None, plasticity_update='continuous'):
     """Run the analytical-plasticity epoch loop under a context schedule.
 
     schedule : list of ints (0 or 1) -- the active context for each T-second epoch.
@@ -132,6 +132,13 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
                     its own branch with probability p_som2dend_spike*(1-x) and the other branch
                     with p_som2dend_spike*x, so each SOM cell's and each branch's expected
                     synapse count is unchanged; 0 = branch-specific (default), 0.5 = uniform.
+    plasticity_update 'continuous' is the default since 2026-12-08; results before that used 'epoch'
+                    (archived in results/pre_continuous/). 'epoch' applies Yang Eqs. 32-35 afresh every
+                    epoch, which erases slow drift such as inhibited-branch depression. 'continuous'
+                    (2026-12-07, src/v2/plasticity.ContinuousYangUpdate) carries each synapse's drifting
+                    efficacy across driven epochs and commits it when its input goes silent: n constant
+                    epochs == one long one (PLAN_robustness.md step 8). 'continuous_switch' also
+                    commits every pending synapse at each context switch (commit-rule check, step 8b).
     stim_rates      per-epoch list of (rate_A, rate_B) in Hz ('patterns' mode, overlap 0 only;
                     2026-11-19, Yang Fig. 7d,e tuning curves): pattern A's afferents fire at
                     rate_A and pattern B's at rate_B in that epoch; overrides stim and exc_rate.
@@ -414,6 +421,10 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
     md_ch = np.arange(2 * n_md) // n_md
     n_som_syn = [int(np.sum(np.asarray(s_som2dend.j[:]) == b)) for b in range(2)]
 
+    if plasticity_update not in ('epoch', 'continuous', 'continuous_switch'):
+        raise ValueError(f"plasticity_update must be 'epoch', 'continuous' or 'continuous_switch', got {plasticity_update!r}")
+    cont = {}   # branch -> ContinuousYangUpdate (created at the first epoch from the synapses' rho)
+    ckw = {k: ykw[k] for k in ('sigma', 'tau', 'gamma_d', 'gamma_p')}; ckw['rho_star'] = ykw['rho_star']
     traj = []
     for e, ctx in enumerate(schedule):
         if cue is None or cue[e]:
@@ -440,7 +451,18 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
         for b, sb in ((0, sb0), (1, sb1)):
             ad = np.asarray(sb.ad_acc[:] / second); ap = np.asarray(sb.ap_acc[:] / second)
             r = np.asarray(sb.rho[:])
-            if plastic:
+            if plastic and plasticity_update.startswith('continuous'):
+                if b not in cont:
+                    cont[b] = ContinuousYangUpdate(r, **ckw)
+                elif plasticity_update == 'continuous_switch' and schedule[e] != schedule[e - 1]:
+                    cont[b].commit()   # context switched: commit pending stretches before this epoch
+                if input_mode == 'patterns':
+                    act = np.asarray(AFF.rates / Hz) > 0
+                else:
+                    act = np.full(len(r), float((exc0 if b == 0 else exc1).rates[0] / Hz) > 0)
+                r_new = cont[b].step(ad, ap, act)
+                sb.rho[:] = r_new
+            elif plastic:
                 r_new = np.array([yang_synapse_update(ad[k], ap[k], r[k], **ykw)['rho_new']
                                   for k in range(len(r))])
                 sb.rho[:] = r_new

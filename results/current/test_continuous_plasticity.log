@@ -1,0 +1,4 @@
+single epoch == closed form: True
+n epochs == one long epoch: True
+silent synapses unchanged; commit keeps the value: True
+active synapse with gaps stays pending; commits when input stops: True

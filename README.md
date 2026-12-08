@@ -1,9 +1,18 @@
 # Thalamocortical Gating & Cognitive Flexibility Model
 
+> **Status 2026-12-08:** the plasticity update now carries each synapse's state across epochs
+> (`plasticity_update='continuous'`, default). The old per-epoch closed-form update erased slow
+> depression. With the fix, the inhibited branch weakens with learning time (Yang Fig. 7c; w 0.81 after
+> 300 s at 50 Hz). Single-context results are unchanged: gating, specificity, R3 and the readout window.
+> The A/B alternation result changed. With blocks of several epochs both contexts are kept up to 50%
+> input overlap (network S 0.93 / 0.82 at f = 0.5; single cells seed-dependent there), and the newest
+> context wins from 75% overlap. The 2026-11-19 claim "previous context lost at f = 0.5" is withdrawn.
+> Details: `docs/reports/PLAN_robustness.md` steps 8–9; old outputs in `results/pre_continuous/`.
+>
 > **Status 2026-11-19:** every reproducible Yang 2016 figure is reproduced from our model
 > (`notebooks/yang_replication.ipynb`, `docs/reports/Yang2016_replication.pdf`), including Figs. 3–6
 > with Yang's rate model refit to our neuron. The alternation claim holds under ±25% of 30 of 32
-> parameter changes (fails at NMDA ×1.25, SOM Poisson weight ×0.75); the network adds no recency
+> parameter changes (fails at NMDA ×1.25, SOM Poisson weight ×0.75; superseded 2026-12-08, see above); the network adds no recency
 > of its own (`PLAN_robustness.md`, steps 4b–7).
 >
 > **Status 2026-11-11:** canonical model = Yang's NMDA-plastic synapse + fluctuation-driven

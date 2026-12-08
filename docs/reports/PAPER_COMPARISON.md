@@ -19,7 +19,7 @@ RNN, so it supplies wiring, not rates.
 | V2 | Medium inhibition shifts the LTP threshold up | SOM 13 Hz: no change ≤ 15 Hz, LTD 20–100 Hz, LTP from 150 Hz | **match** | same |
 | V2 | Strong inhibition: no LTP over a reasonable rate range | SOM 31 and 60 Hz: no LTP up to 150 Hz, LTD from 30–40 Hz | **match** | same |
 | V2 | Non-activated synapses do not change (Methods: k_VGCC ×0.2 "ensures the weights of non-activated synapses do not change substantially") | Δw = 0.000 at 0–2 Hz; a learned memory with silent inputs keeps 1.000 over a 300-s idle phase | **match** (after the bAP recalibration; with bAP ×1.0: Δw −0.70 at 0–2 Hz, retention 0.12) | `experiments/epoch_length_check.py`, `epoch_length_check.json` / `_bap1.json` |
-| V3 | Learning: activated synapses onto disinhibited branches strengthen, those onto inhibited branches weaken (Fig. 7c) | free 0.928, inhibited 0.333 (unchanged from ρ₀, ratio 2.8) after 8 × 3 s at 80 Hz, 20/20 seeds; inhibited weakening needs longer exposure (ρ_inh 0.27–0.32 with 24-s epochs) | **partial**: strengthening matches; weakening is slow at our protocol length | `experiments/robustness_r2.py canonical`, `epoch_length_check.json` |
+| V3 | Learning: activated synapses onto disinhibited branches strengthen, those onto inhibited branches weaken (Fig. 7c) | Continuous update (default since 2026-12-08): inhibited w 1.00 / 0.96 / 0.88 / 0.81 after 24 / 60 / 150 / 300 s per context at 50 Hz (0.74 at 80 Hz), free ρ 0.92, retention 1.000, S 0.93–0.95. One 300-s update gives 0.48 (Fig. 7b predicts 0.54), but holds w = 1 throughout; with the falling weight fed back on its NMDA calcium, depression slows (conductance frozen: 0.46). The old 3-s closed-form updates gave 1.00 at every length | **match** (weakening grows with time and rate; smaller than a one-shot estimate because of weight feedback) | `experiments/inhibited_weakening.py` (2026-12-07) |
 | Fig. 7d,e | Before learning no gate preference; after learning strong pathway-specific gating | S before ≈ 0 at equal drive (0.06, −0.01, −0.12); after learning S = 0.88 (5 seeds, 10 Hz readout; R5 S1: 0.92, 0.93, 0.81) | **match**, at readout drive ≤ 15 Hz/synapse | `robustness_r3_canonical.json`, `tests/test_replication.py --slow` S1 |
 | Fig. 2e–g | Open gate transmits tuning; S of the 2-D tuning ≈ 0.6 at Yang's settings | 27 vs 8 Hz at the preferred stimulus, S ≈ 0.6 | **match** (with 0.8 nS clamped-soma coupling, 300 Hz soma background) | `notebooks/yang_fig2_supp1.ipynb` |
 | Supp. Fig. 1f–h | Inhibition gates NMDA input strongly, AMPA input weakly | qualitative match | **match** | same notebook, `figures/yang_supp1_fgh_model.png` |
@@ -31,7 +31,7 @@ RNN, so it supplies wiring, not rates.
 | Fig. 6b, Supp. 5–6 | Somatic PV inhibition raises S; too much lowers it; uniform across cells | S 0.39 → 0.68 (w_SOM→PV 0.12 per connection) → 0.08 at 0.16; PV→soma change −44 ± 1 pA | **match** | notebook (rate model) |
 | Supp. Fig. 2c,d | NMDA saturation caps the effective input below θ_NMDA under moderate inhibition | θ ≈ 4.88; saturated input 9.4 / 4.7 / 3.1 at g_GABA 0 / 4 / 8 nS | **match** (analytic, our constants) | notebook |
 | Supp. Fig. 3c | S falls with the AMPA fraction | 0.73 (NMDA only) → 0.15 (AMPA only) | **match** | `yang_figures.py` (supp3) |
-| Fig. 7c (weights) / 7d,e (tuning) | Alignment of excitation and disinhibition; S ≈ 0 before, ≈ 0.7 after | Our circuit: A's synapses w 2.78 on their branch, 1.00 on the other; tuning with drive equalised as Yang: S 0.06 ± 0.21 before, 0.92 ± 0.10 after | **match** (7c partial: no weakening) | `yang_figures.py` (fig7) |
+| Fig. 7c (weights) / 7d,e (tuning) | Alignment of excitation and disinhibition; S ≈ 0 before, ≈ 0.7 after | Our circuit: A's synapses w 2.78 on their branch, 1.00 on the other; tuning with drive equalised as Yang: S 0.06 ± 0.21 before, 0.92 ± 0.10 after | **match** (7c weakening: see V3) | `yang_figures.py` (fig7) |
 | Not reproducible | Fig. 1 (schematic), Fig. 8 + Supp. 8 (monkey behaviour fits), Supp. 1a–d (NEURON morphology), Supp. 2a,b,e–h, Supp. 3d,e (GABA_B), Supp. 7 (slice data) | — | — | reasons in `docs/reports/Yang2016_replication.pdf` |
 
 ## Zhang et al. 2025 (wiring, qualitative)
@@ -46,7 +46,7 @@ RNN, so it supplies wiring, not rates.
 | V4 | MD activation disinhibits via VIP and adds PV gain | MD 0 → 40 Hz: VIP 0 → 85 Hz, own SOM 31 → 0.1 Hz (4.1 Hz at 20, 0.2 Hz at 30), other SOM unchanged (31 Hz), PV 2 → 95 Hz. VIP→SOM ×1: own SOM 0.8 Hz at 20 | match (sign and monotonicity) |
 
 ## Remaining mismatches, one line each
-- **Inhibited-branch weakening** is slow at our learning length (8 × 3 s); ρ_inh stays near ρ₀. Yang's synapses on inhibited branches weaken. Gating does not depend on it (ratio 2.8).
+- **Inhibited-branch weakening** is slower than a one-shot Fig. 7b estimate (w 0.81 vs 0.48 after 300 s at 50 Hz) because the falling weight lowers its own NMDA calcium (`feedback_diag.py`). Before 2026-12-08 the 3-s closed-form update erased it entirely (`PLAN_robustness.md` step 8–8b).
 - **V1 at g_inh = 0** is 12% above Yang's fit. No AMPA, 40 synapses; within tolerance.
 - **Fig. 2 needs a 0.8 nS coupling** for the clamped-soma panels and a 300 Hz soma background (Yang: 500 Hz).
 - **Readout regime**: learned gating shows only for readout drive ≤ 15 Hz per synapse. Yang equalised drive by activating 5 of 15 synapses.

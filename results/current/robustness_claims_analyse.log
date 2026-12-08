@@ -1,0 +1,36 @@
+param                x | f=0.25 cur   prev  | f=0.5 cur   prev  | claim
+baseline           1.0 | +0.88 +0.96±0.06 | +0.92 +0.70±0.31 | f0.5 previous KEPT
+gNMDA             0.75 | +0.87 +0.96±0.05 | +0.92 +0.56±0.34 | f0.5 previous KEPT
+gNMDA             1.25 | +0.90 +0.67±0.21 | +0.20 +0.10±0.16 | holds
+gLDend_pyr        0.75 | +0.86 +0.95±0.08 | +0.93 +0.77±0.37 | f0.5 previous KEPT
+gLDend_pyr        1.25 | +0.89 +0.95±0.06 | +0.94 +0.16±0.36 | holds
+gGABA             0.75 | +0.89 +0.95±0.08 | +0.95 +0.14±0.55 | holds
+gGABA             1.25 | +0.88 +0.94±0.06 | +0.89 +0.64±0.41 | f0.5 previous KEPT
+tauGABA           0.75 | +0.89 +0.95±0.08 | +0.94 +0.10±0.57 | holds
+tauGABA           1.25 | +0.88 +0.94±0.06 | +0.90 +0.65±0.40 | f0.5 previous KEPT
+couple            0.75 | +0.87 +0.93±0.07 | +0.92 +0.64±0.28 | f0.5 previous KEPT
+couple            1.25 | +0.92 +0.95±0.07 | +0.96 +0.63±0.43 | f0.5 previous KEPT
+som_bias          0.75 | +0.87 +0.95±0.07 | +0.94 +0.29±0.39 | holds
+som_bias          1.25 | +0.90 +0.96±0.07 | +0.93 +0.61±0.40 | f0.5 previous KEPT
+md_rate           0.75 | +0.87 +0.90±0.09 | +0.92 -0.16±0.59 | holds
+md_rate           1.25 | +0.91 +0.96±0.07 | +0.93 +0.94±0.09 | f0.5 previous KEPT
+gAMPA_vip         0.75 | +0.73 +0.79±0.14 | +0.93 -0.38±0.78 | holds
+gAMPA_vip         1.25 | +0.91 +0.96±0.06 | +0.96 +0.96±0.05 | f0.5 previous KEPT
+p_vip2som_spike   0.75 | +0.88 +0.95±0.05 | +0.92 +0.40±0.28 | holds
+p_vip2som_spike   1.25 | +0.90 +0.96±0.06 | +0.95 +0.96±0.06 | f0.5 previous KEPT
+pv_pair           0.75 | +0.88 +0.92±0.06 | +0.94 +0.65±0.34 | f0.5 previous KEPT
+pv_pair           1.25 | +0.90 +0.97±0.07 | +0.95 +0.68±0.29 | f0.5 previous KEPT
+soma_bg           0.75 | +0.98 +1.00±0.00 | +0.97 +0.76±0.29 | f0.5 previous KEPT
+soma_bg           1.25 | +0.88 +0.96±0.06 | +0.86 +0.64±0.41 | f0.5 previous KEPT
+exc_rate          0.75 | +0.89 +0.95±0.08 | +0.87 +0.64±0.42 | f0.5 previous KEPT
+exc_rate          1.25 | +0.88 +0.96±0.06 | +0.92 +0.62±0.42 | f0.5 previous KEPT
+som_bg_E_hz       0.75 | +0.84 +0.80±0.32 | +0.58 +0.00±0.26 | holds
+som_bg_E_hz       1.25 | +0.89 +0.95±0.04 | +0.91 +0.43±0.42 | holds
+som_bg_nS         0.75 | +0.81 +0.63±0.37 | -0.02 +0.09±0.18 | holds
+som_bg_nS         1.25 | +0.88 +0.92±0.08 | +0.95 +0.12±0.33 | holds
+bap_ca_scale      0.75 | +0.88 +0.95±0.08 | +0.91 +0.68±0.34 | f0.5 previous KEPT
+bap_ca_scale      1.25 | +0.88 +0.96±0.06 | +0.92 +0.70±0.30 | f0.5 previous KEPT
+vip2som_scale     0.75 | +0.88 +0.93±0.09 | +0.91 +0.56±0.41 | f0.5 previous KEPT
+vip2som_scale     1.25 | +0.89 +0.96±0.06 | +0.94 +0.91±0.11 | f0.5 previous KEPT
+claim broken at: ['baseline_1.0', 'gNMDA_0.75', 'gLDend_pyr_0.75', 'gGABA_1.25', 'tauGABA_1.25', 'couple_0.75', 'couple_1.25', 'som_bias_1.25', 'md_rate_1.25', 'gAMPA_vip_1.25', 'p_vip2som_spike_1.25', 'pv_pair_0.75', 'pv_pair_1.25', 'soma_bg_0.75', 'soma_bg_1.25', 'exc_rate_0.75', 'exc_rate_1.25', 'bap_ca_scale_0.75', 'bap_ca_scale_1.25', 'vip2som_scale_0.75', 'vip2som_scale_1.25']
+saved /home/raghav/tcg/Thalamocortical_Gating_Project/figures/robustness_claims.png

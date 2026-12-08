@@ -1,4 +1,4 @@
-330 jobs (0 done), 30 workers
+330 jobs (0 done), 38 workers
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -29,6 +29,20 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -59,66 +73,88 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-baseline_1.0_f0.5_s43          S cur +1.00 prev -0.14 (673.5 s)
-baseline_1.0_f0.25_s45         S cur +0.89 prev +0.56 (674.1 s)
-gNMDA_0.75_f0.25_s46           S cur +0.93 prev +1.00 (678.6 s)
-gNMDA_0.75_f0.5_s42            S cur +0.88 prev +0.61 (678.7 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gNMDA_0.75_f0.5_s43            S cur +1.00 prev -0.00 (635.2 s)
+gLDend_pyr_0.75_f0.5_s44       S cur +0.93 prev +0.86 (639.4 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_0.75_f0.5_s43       S cur +1.00 prev +1.00 (642.2 s)
+gLDend_pyr_0.75_f0.5_s42       S cur +0.92 prev +0.04 (642.4 s)
+gNMDA_1.25_f0.5_s42            S cur +0.09 prev +0.21 (642.6 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_0.75_f0.25_s45      S cur +0.89 prev +1.00 (648.2 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+baseline_1.0_f0.5_s45          S cur +1.00 prev +0.33 (649.8 s)
+gNMDA_0.75_f0.25_s45           S cur +0.89 prev +0.91 (650.7 s)
+gNMDA_0.75_f0.5_s45            S cur +0.90 prev +0.67 (652.6 s)
+baseline_1.0_f0.25_s44         S cur +0.91 prev +1.00 (654.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_0.75_f0.5_s46            S cur +0.89 prev +0.27 (679.4 s)
+baseline_1.0_f0.25_s43         S cur +0.79 prev +0.83 (654.2 s)
+gNMDA_1.25_f0.5_s46            S cur +0.02 prev +0.06 (655.0 s)
+baseline_1.0_f0.25_s45         S cur +0.89 prev +1.00 (655.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_0.75_f0.25_s44           S cur +0.90 prev +1.00 (679.8 s)
-gNMDA_1.25_f0.5_s45            S cur +0.15 prev +0.23 (679.9 s)
-gNMDA_0.75_f0.25_s45           S cur +0.89 prev +0.93 (680.3 s)
-baseline_1.0_f0.5_s45          S cur +0.94 prev +0.43 (681.6 s)
-gNMDA_1.25_f0.25_s43           S cur +0.32 prev +0.54 (681.6 s)
-gNMDA_1.25_f0.25_s42           S cur +0.47 prev +0.32 (682.8 s)
-gNMDA_1.25_f0.5_s46            S cur -0.01 prev +0.07 (683.5 s)
-gNMDA_0.75_f0.25_s42           S cur +0.94 prev +0.94 (683.5 s)
-gNMDA_1.25_f0.25_s44           S cur +0.81 prev +0.54 (683.6 s)
-gNMDA_1.25_f0.25_s46           S cur +0.32 prev +0.49 (683.7 s)
+gNMDA_1.25_f0.25_s46           S cur +0.91 prev +0.57 (655.7 s)
+gNMDA_0.75_f0.25_s46           S cur +0.89 prev +1.00 (656.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gNMDA_1.25_f0.25_s45           S cur +0.92 prev +1.00 (657.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-baseline_1.0_f0.25_s43         S cur +0.81 prev +0.79 (685.1 s)
+gNMDA_1.25_f0.25_s42           S cur +0.89 prev +0.37 (657.7 s)
+gNMDA_0.75_f0.5_s42            S cur +0.81 prev +1.00 (658.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-baseline_1.0_f0.5_s46          S cur +0.84 prev +0.07 (685.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_0.75_f0.25_s44      S cur +0.92 prev +1.00 (660.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_1.25_f0.25_s45           S cur +0.74 prev +0.20 (686.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-baseline_1.0_f0.5_s42          S cur +0.90 prev +0.12 (686.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_0.75_f0.5_s44            S cur +0.87 prev -0.44 (687.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_0.75_f0.5_s45            S cur +0.90 prev +0.70 (687.4 s)
-baseline_1.0_f0.25_s44         S cur +0.91 prev +1.00 (688.6 s)
+baseline_1.0_f0.25_s42         S cur +0.89 prev +0.95 (663.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-baseline_1.0_f0.5_s44          S cur +0.85 prev -0.40 (688.7 s)
+gNMDA_0.75_f0.5_s46            S cur +0.88 prev +0.40 (663.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gNMDA_1.25_f0.5_s45            S cur +0.23 prev +0.30 (664.1 s)
+baseline_1.0_f0.5_s42          S cur +0.86 prev +1.00 (663.5 s)
+gNMDA_1.25_f0.25_s44           S cur +0.93 prev +0.61 (664.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+baseline_1.0_f0.5_s43          S cur +1.00 prev +0.31 (665.7 s)
+gNMDA_0.75_f0.5_s44            S cur +1.00 prev +0.75 (665.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+baseline_1.0_f0.5_s46          S cur +0.88 prev +1.00 (666.2 s)
+gLDend_pyr_0.75_f0.25_s43      S cur +0.77 prev +0.80 (666.1 s)
+gNMDA_1.25_f0.5_s44            S cur +0.42 prev -0.18 (667.4 s)
+gNMDA_1.25_f0.5_s43            S cur +0.23 prev +0.11 (667.7 s)
+gNMDA_0.75_f0.25_s44           S cur +0.86 prev +1.00 (667.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_1.25_f0.5_s44            S cur +0.07 prev -0.13 (690.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_0.75_f0.25_s43           S cur +0.79 prev +0.79 (691.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_1.25_f0.5_s43            S cur +0.22 prev +0.08 (691.4 s)
-baseline_1.0_f0.25_s46         S cur +0.94 prev +1.00 (692.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+baseline_1.0_f0.5_s44          S cur +0.89 prev +0.85 (669.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_0.75_f0.5_s43            S cur +1.00 prev +0.16 (692.7 s)
-baseline_1.0_f0.25_s42         S cur +0.89 prev +0.95 (693.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gNMDA_1.25_f0.5_s42            S cur +0.02 prev +0.22 (695.1 s)
+gLDend_pyr_0.75_f0.25_s42      S cur +0.91 prev +0.96 (672.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gNMDA_1.25_f0.25_s43           S cur +0.82 prev +0.80 (673.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gNMDA_0.75_f0.25_s42           S cur +0.93 prev +1.00 (676.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_0.75_f0.25_s46      S cur +0.79 prev +1.00 (678.5 s)
+gNMDA_0.75_f0.25_s43           S cur +0.76 prev +0.89 (679.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+baseline_1.0_f0.25_s46         S cur +0.94 prev +1.00 (679.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -149,66 +185,88 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_0.75_f0.5_s45       S cur +0.95 prev +0.20 (669.4 s)
-gLDend_pyr_0.75_f0.5_s42       S cur +0.92 prev +0.06 (674.6 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_0.75_f0.5_s46       S cur +0.87 prev +1.00 (646.4 s)
+gLDend_pyr_1.25_f0.5_s43       S cur +1.00 prev -0.24 (638.1 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_1.25_f0.25_s44      S cur +0.89 prev +1.00 (650.6 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_1.25_f0.25_s46           S cur +0.93 prev +1.00 (633.7 s)
+gLDend_pyr_1.25_f0.25_s45      S cur +0.91 prev +0.92 (653.0 s)
+gLDend_pyr_0.75_f0.5_s45       S cur +0.90 prev +0.96 (667.3 s)
+gLDend_pyr_1.25_f0.25_s43      S cur +0.78 prev +0.85 (660.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_1.25_f0.5_s45       S cur +0.92 prev +0.48 (671.2 s)
-gLDend_pyr_1.25_f0.5_s46       S cur +0.91 prev +0.07 (672.5 s)
+gGABA_0.75_f0.5_s42            S cur +0.91 prev -0.09 (648.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_0.75_f0.5_s44       S cur +0.75 prev +0.80 (681.7 s)
+gLDend_pyr_1.25_f0.5_s46       S cur +0.90 prev +0.13 (652.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_0.75_f0.5_s46       S cur +0.88 prev +0.07 (683.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_0.75_f0.25_s42      S cur +0.84 prev +0.88 (692.4 s)
-gGABA_0.75_f0.5_s45            S cur +0.94 prev +0.35 (672.9 s)
-gLDend_pyr_0.75_f0.25_s46      S cur +0.71 prev +1.00 (686.7 s)
-gLDend_pyr_1.25_f0.5_s42       S cur +0.89 prev +0.52 (681.5 s)
-gLDend_pyr_0.75_f0.25_s43      S cur +0.73 prev +0.80 (692.9 s)
-gLDend_pyr_1.25_f0.25_s43      S cur +0.80 prev +0.76 (683.8 s)
+gLDend_pyr_1.25_f0.25_s46      S cur +0.92 prev +1.00 (663.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_1.25_f0.25_s46      S cur +0.94 prev +0.95 (684.7 s)
-gLDend_pyr_1.25_f0.25_s44      S cur +0.90 prev +1.00 (685.9 s)
-gLDend_pyr_1.25_f0.25_s45      S cur +0.91 prev +0.93 (686.6 s)
-gLDend_pyr_0.75_f0.25_s44      S cur +0.89 prev +1.00 (691.8 s)
-gLDend_pyr_1.25_f0.5_s43       S cur +1.00 prev +0.00 (684.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.25_s42           S cur +0.92 prev +0.65 (683.3 s)
-gLDend_pyr_1.25_f0.25_s42      S cur +0.95 prev +0.85 (688.0 s)
-gLDend_pyr_0.75_f0.5_s43       S cur +0.94 prev +0.76 (691.0 s)
+gLDend_pyr_1.25_f0.25_s42      S cur +0.94 prev +1.00 (673.1 s)
+gGABA_1.25_f0.5_s44            S cur +0.78 prev +0.83 (648.7 s)
+gGABA_0.75_f0.25_s43           S cur +0.81 prev +0.79 (660.9 s)
+gGABA_0.75_f0.25_s44           S cur +0.91 prev +1.00 (660.5 s)
+gGABA_0.75_f0.5_s46            S cur +0.91 prev -0.27 (654.0 s)
+gLDend_pyr_1.25_f0.5_s42       S cur +0.89 prev +0.64 (668.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.5_s43            S cur +0.91 prev -0.04 (679.6 s)
+gGABA_1.25_f0.5_s45            S cur +0.93 prev +0.43 (652.1 s)
+gGABA_1.25_f0.25_s44           S cur +0.90 prev +1.00 (655.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_1.25_f0.5_s42            S cur +0.87 prev +1.00 (655.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_1.25_f0.25_s42           S cur +0.89 prev +0.95 (658.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gLDend_pyr_0.75_f0.25_s45      S cur +0.89 prev +0.90 (695.1 s)
-gGABA_0.75_f0.5_s42            S cur +0.79 prev +0.14 (682.4 s)
+gGABA_0.75_f0.25_s46           S cur +0.94 prev +1.00 (663.9 s)
+gGABA_0.75_f0.5_s43            S cur +1.00 prev +1.00 (663.1 s)
+gGABA_0.75_f0.25_s42           S cur +0.89 prev +0.95 (667.6 s)
+gLDend_pyr_1.25_f0.5_s44       S cur +0.93 prev -0.22 (671.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.25_s44           S cur +0.91 prev +1.00 (685.7 s)
-gLDend_pyr_1.25_f0.5_s44       S cur +0.94 prev -0.49 (689.1 s)
+tauGABA_0.75_f0.25_s42         S cur +0.90 prev +0.95 (654.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gLDend_pyr_1.25_f0.5_s45       S cur +1.00 prev +0.49 (672.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_0.75_f0.5_s45            S cur +1.00 prev +0.54 (665.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_0.75_f0.5_s44            S cur +0.95 prev -0.50 (666.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.5_s46            S cur +0.70 prev +0.02 (682.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.5_s44            S cur +0.73 prev -0.34 (686.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_1.25_f0.25_s45           S cur +0.90 prev +0.93 (669.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.25_s46           S cur +0.94 prev +1.00 (691.6 s)
+gGABA_1.25_f0.25_s43           S cur +0.79 prev +0.82 (670.6 s)
+gGABA_1.25_f0.5_s46            S cur +0.87 prev +1.00 (665.4 s)
+tauGABA_0.75_f0.25_s43         S cur +0.81 prev +0.79 (663.1 s)
+tauGABA_0.75_f0.25_s46         S cur +0.94 prev +1.00 (658.1 s)
+tauGABA_0.75_f0.5_s42          S cur +0.91 prev +0.00 (658.2 s)
+gGABA_0.75_f0.25_s45           S cur +0.91 prev +1.00 (683.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.25_s43           S cur +0.82 prev +0.79 (695.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_0.75_f0.25_s45           S cur +0.88 prev +1.00 (695.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gGABA_1.25_f0.5_s43            S cur +1.00 prev -0.06 (681.2 s)
+tauGABA_0.75_f0.25_s44         S cur +0.91 prev +1.00 (672.8 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_0.75_f0.25_s45         S cur +0.91 prev +1.00 (678.7 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -239,63 +297,85 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_0.75_f0.5_s45          S cur +0.94 prev +0.37 (671.3 s)
-gGABA_1.25_f0.25_s42           S cur +0.89 prev +0.95 (691.6 s)
-gGABA_1.25_f0.25_s45           S cur +0.92 prev +0.54 (683.3 s)
-gGABA_1.25_f0.25_s44           S cur +0.91 prev +1.00 (685.7 s)
-gGABA_1.25_f0.5_s45            S cur +0.93 prev +0.42 (677.9 s)
-gGABA_1.25_f0.5_s42            S cur +0.90 prev +0.24 (680.3 s)
-gGABA_1.25_f0.5_s46            S cur +0.83 prev +0.05 (680.4 s)
-gGABA_1.25_f0.25_s46           S cur +0.94 prev +1.00 (686.0 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_0.75_f0.5_s44          S cur +0.90 prev -0.67 (662.9 s)
+tauGABA_1.25_f0.25_s42         S cur +0.89 prev +0.95 (653.0 s)
+tauGABA_0.75_f0.5_s46          S cur +0.91 prev -0.25 (656.8 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_1.25_f0.25_s46         S cur +0.93 prev +1.00 (655.6 s)
+couple_0.75_f0.25_s42          S cur +0.92 prev +0.82 (646.5 s)
+tauGABA_0.75_f0.5_s43          S cur +1.00 prev +1.00 (677.6 s)
+tauGABA_1.25_f0.25_s43         S cur +0.79 prev +0.82 (661.6 s)
+tauGABA_1.25_f0.25_s45         S cur +0.90 prev +0.93 (659.4 s)
+tauGABA_1.25_f0.25_s44         S cur +0.90 prev +1.00 (664.3 s)
+couple_0.75_f0.5_s44           S cur +0.87 prev +0.82 (644.8 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_0.75_f0.5_s45          S cur +1.00 prev +0.43 (675.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_0.75_f0.25_s44          S cur +0.83 prev +1.00 (652.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_1.25_f0.5_s45          S cur +0.93 prev +0.42 (656.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_1.25_f0.5_s46          S cur +0.89 prev +1.00 (656.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_0.75_f0.25_s43          S cur +0.79 prev +0.92 (655.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_0.75_f0.25_s44         S cur +0.91 prev +1.00 (679.4 s)
-tauGABA_0.75_f0.5_s44          S cur +0.70 prev -0.32 (678.5 s)
+couple_0.75_f0.5_s46           S cur +0.88 prev +0.78 (652.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_1.25_f0.5_s42          S cur +0.90 prev +1.00 (665.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_0.75_f0.25_s46         S cur +0.86 prev +0.64 (682.1 s)
-tauGABA_1.25_f0.25_s43         S cur +0.77 prev +0.66 (678.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_0.75_f0.5_s46          S cur +0.59 prev +0.03 (681.2 s)
-tauGABA_0.75_f0.5_s42          S cur +0.76 prev +0.16 (682.6 s)
-tauGABA_1.25_f0.25_s46         S cur +0.94 prev +1.00 (678.5 s)
+couple_0.75_f0.5_s42           S cur +0.86 prev +1.00 (659.4 s)
+couple_1.25_f0.25_s42          S cur +0.92 prev +1.00 (656.1 s)
+couple_1.25_f0.25_s45          S cur +1.00 prev +0.95 (654.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_1.25_f0.5_s46           S cur +0.87 prev +1.00 (646.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_0.75_f0.5_s45           S cur +1.00 prev +0.39 (662.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_1.25_f0.5_s44            S cur +0.82 prev -0.43 (689.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+tauGABA_1.25_f0.5_s43          S cur +1.00 prev -0.03 (673.3 s)
+tauGABA_1.25_f0.5_s44          S cur +0.78 prev +0.85 (671.9 s)
+couple_1.25_f0.25_s43          S cur +0.82 prev +0.81 (662.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_0.75_f0.25_s45          S cur +0.88 prev +0.89 (669.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.5_s46          S cur +0.88 prev +0.04 (673.0 s)
+couple_1.25_f0.5_s42           S cur +0.92 prev +1.00 (655.4 s)
+couple_0.75_f0.5_s43           S cur +1.00 prev +0.24 (670.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_1.25_f0.5_s43            S cur +1.00 prev -0.08 (693.1 s)
+couple_1.25_f0.25_s46          S cur +0.91 prev +1.00 (658.3 s)
+couple_0.75_f0.25_s46          S cur +0.91 prev +1.00 (671.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gGABA_1.25_f0.25_s43           S cur +0.77 prev +0.74 (704.2 s)
-tauGABA_0.75_f0.25_s42         S cur +0.84 prev +0.62 (692.3 s)
-tauGABA_0.75_f0.25_s45         S cur +0.88 prev +1.00 (691.0 s)
+couple_1.25_f0.25_s44          S cur +0.93 prev +1.00 (665.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.5_s44          S cur +0.83 prev -0.30 (679.1 s)
-tauGABA_0.75_f0.5_s43          S cur +0.71 prev -0.04 (691.2 s)
-tauGABA_0.75_f0.25_s43         S cur +0.81 prev +0.79 (694.5 s)
-tauGABA_1.25_f0.25_s44         S cur +0.91 prev +1.00 (689.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_1.25_f0.5_s43           S cur +1.00 prev -0.08 (660.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.5_s43          S cur +1.00 prev -0.05 (687.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.25_s45         S cur +0.91 prev +0.57 (692.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+couple_1.25_f0.5_s45           S cur +1.00 prev +0.33 (664.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.25_s42         S cur +0.89 prev +0.95 (696.3 s)
+som_bias_0.75_f0.25_s42        S cur +0.89 prev +0.95 (664.7 s)
+som_bias_0.75_f0.25_s45        S cur +0.84 prev +1.00 (648.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.5_s45          S cur +0.93 prev +0.45 (687.1 s)
+couple_1.25_f0.5_s44           S cur +1.00 prev +0.87 (671.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-tauGABA_1.25_f0.5_s42          S cur +0.90 prev +0.15 (695.7 s)
+som_bias_0.75_f0.25_s43        S cur +0.78 prev +0.83 (664.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bias_0.75_f0.25_s44        S cur +0.90 prev +1.00 (663.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -329,66 +409,95 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_0.75_f0.5_s45           S cur +1.00 prev +0.39 (675.4 s)
-couple_0.75_f0.25_s46          S cur +0.92 prev +1.00 (680.7 s)
-couple_0.75_f0.25_s43          S cur +0.74 prev +0.92 (682.7 s)
-couple_0.75_f0.5_s44           S cur +0.77 prev -0.37 (677.7 s)
-couple_0.75_f0.25_s45          S cur +0.90 prev +0.82 (682.4 s)
-couple_1.25_f0.5_s42           S cur +0.89 prev +0.16 (671.9 s)
-couple_0.75_f0.25_s44          S cur +0.84 prev +1.00 (686.0 s)
-couple_0.75_f0.5_s42           S cur +0.93 prev +0.12 (683.7 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bias_1.25_f0.25_s44        S cur +0.91 prev +1.00 (646.0 s)
+som_bias_0.75_f0.25_s46        S cur +0.94 prev +1.00 (662.5 s)
+som_bias_1.25_f0.25_s42        S cur +0.90 prev +0.95 (653.4 s)
+som_bias_1.25_f0.5_s44         S cur +1.00 prev +0.86 (644.4 s)
+som_bias_0.75_f0.5_s46         S cur +0.91 prev -0.27 (655.7 s)
+som_bias_0.75_f0.5_s44         S cur +0.88 prev +0.82 (656.1 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bias_1.25_f0.5_s46         S cur +0.89 prev +0.90 (645.4 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_1.25_f0.25_s43         S cur +0.79 prev +0.82 (631.1 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bias_1.25_f0.25_s46        S cur +0.94 prev +1.00 (657.1 s)
+som_bias_1.25_f0.25_s43        S cur +0.81 prev +0.83 (659.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_1.25_f0.5_s44           S cur +0.84 prev -0.33 (670.4 s)
-couple_1.25_f0.5_s45           S cur +1.00 prev +0.31 (670.4 s)
-couple_0.75_f0.5_s43           S cur +1.00 prev -0.08 (682.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bias_1.25_f0.5_s42         S cur +0.84 prev +1.00 (657.5 s)
+md_rate_0.75_f0.5_s46          S cur +0.83 prev -0.43 (640.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_1.25_f0.25_s43          S cur +0.84 prev +0.74 (679.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_0.75_f0.5_s44          S cur +0.93 prev -0.74 (645.3 s)
+som_bias_0.75_f0.5_s45         S cur +1.00 prev +0.40 (670.7 s)
+som_bias_0.75_f0.5_s43         S cur +1.00 prev +0.55 (679.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bias_1.25_f0.25_s45        S cur +0.95 prev +1.00 (668.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_0.75_f0.25_s42          S cur +0.93 prev +0.82 (691.2 s)
-couple_1.25_f0.25_s42          S cur +0.92 prev +1.00 (682.3 s)
+md_rate_0.75_f0.5_s43          S cur +1.00 prev -0.71 (649.4 s)
+som_bias_0.75_f0.5_s42         S cur +0.90 prev -0.03 (683.3 s)
+md_rate_1.25_f0.5_s42          S cur +0.90 prev +1.00 (642.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_0.75_f0.5_s46           S cur +0.83 prev -0.10 (685.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_0.75_f0.5_s42          S cur +0.85 prev +0.33 (654.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_1.25_f0.5_s43           S cur +1.00 prev -0.02 (677.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_0.75_f0.25_s46         S cur +0.83 prev +0.91 (659.7 s)
+md_rate_0.75_f0.25_s44         S cur +0.95 prev +1.00 (663.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_1.25_f0.25_s45          S cur +1.00 prev +0.59 (686.7 s)
-couple_1.25_f0.25_s46          S cur +0.91 prev +1.00 (686.2 s)
+som_bias_1.25_f0.5_s43         S cur +1.00 prev -0.03 (672.4 s)
+md_rate_1.25_f0.25_s46         S cur +0.94 prev +1.00 (651.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_0.75_f0.25_s44        S cur +0.90 prev +1.00 (678.1 s)
+md_rate_0.75_f0.25_s42         S cur +1.00 prev +0.78 (669.3 s)
+som_bias_1.25_f0.5_s45         S cur +0.94 prev +0.32 (674.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_0.75_f0.5_s44         S cur +0.80 prev -0.36 (673.6 s)
-couple_1.25_f0.5_s46           S cur +0.87 prev +0.20 (682.8 s)
+md_rate_1.25_f0.25_s45         S cur +0.95 prev +1.00 (656.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_0.75_f0.25_s45        S cur +0.87 prev +0.72 (682.4 s)
-som_bias_0.75_f0.25_s43        S cur +0.80 prev +0.83 (684.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_1.25_f0.5_s44          S cur +1.00 prev +0.78 (647.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_0.75_f0.25_s45         S cur +0.89 prev +1.00 (668.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_0.75_f0.5_s45         S cur +0.93 prev +0.43 (675.5 s)
-som_bias_0.75_f0.5_s42         S cur +0.90 prev +0.08 (680.0 s)
-som_bias_0.75_f0.25_s42        S cur +0.89 prev +0.95 (686.4 s)
+md_rate_1.25_f0.5_s45          S cur +1.00 prev +0.94 (648.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_1.25_f0.25_s42         S cur +0.93 prev +1.00 (665.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_0.75_f0.25_s46        S cur +0.94 prev +1.00 (686.3 s)
+md_rate_1.25_f0.5_s43          S cur +1.00 prev +1.00 (655.1 s)
+md_rate_0.75_f0.25_s43         S cur +0.68 prev +0.80 (676.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_0.75_f0.25_s43       S cur +0.33 prev +0.67 (646.0 s)
+md_rate_0.75_f0.5_s45          S cur +1.00 prev +0.72 (670.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_1.25_f0.5_s46          S cur +0.75 prev +1.00 (654.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-couple_1.25_f0.25_s44          S cur +0.93 prev +1.00 (704.9 s)
-som_bias_0.75_f0.5_s46         S cur +0.84 prev +0.07 (689.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_0.75_f0.5_s43         S cur +1.00 prev -0.11 (696.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+md_rate_1.25_f0.25_s44         S cur +0.94 prev +1.00 (674.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_0.75_f0.25_s42       S cur +0.92 prev +0.81 (686.2 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -419,66 +528,88 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_1.25_f0.5_s45         S cur +0.94 prev +0.36 (676.5 s)
-som_bias_1.25_f0.5_s46         S cur +0.84 prev +0.07 (680.6 s)
-som_bias_1.25_f0.25_s42        S cur +0.90 prev +0.95 (687.0 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_0.75_f0.5_s44        S cur +1.00 prev -1.00 (646.6 s)
+gAMPA_vip_0.75_f0.25_s46       S cur +0.80 prev +0.88 (651.8 s)
+gAMPA_vip_0.75_f0.25_s44       S cur +0.89 prev +0.60 (658.2 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_1.25_f0.5_s43        S cur +1.00 prev +1.00 (638.7 s)
+gAMPA_vip_0.75_f0.25_s45       S cur +0.73 prev +1.00 (659.7 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_1.25_f0.5_s45        S cur +1.00 prev +0.95 (639.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_1.25_f0.25_s44       S cur +0.91 prev +1.00 (648.4 s)
+p_vip2som_spike_0.75_f0.25_s43 S cur +0.80 prev +0.93 (639.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_1.25_f0.25_s46        S cur +0.94 prev +1.00 (686.9 s)
-som_bias_1.25_f0.25_s45        S cur +0.96 prev +0.53 (688.2 s)
-som_bias_1.25_f0.5_s44         S cur +0.89 prev -0.33 (686.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_0.75_f0.5_s46        S cur +0.85 prev -1.00 (660.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_1.25_f0.25_s43        S cur +0.81 prev +0.78 (692.0 s)
-md_rate_0.75_f0.25_s45         S cur +0.89 prev +1.00 (682.5 s)
-som_bias_1.25_f0.25_s44        S cur +0.91 prev +1.00 (693.2 s)
+gAMPA_vip_0.75_f0.5_s42        S cur +0.82 prev +0.33 (668.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_1.25_f0.5_s42         S cur +0.90 prev +0.12 (691.9 s)
-md_rate_0.75_f0.5_s43          S cur +1.00 prev -0.40 (679.9 s)
+gAMPA_vip_0.75_f0.5_s43        S cur +1.00 prev -1.00 (669.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bias_1.25_f0.5_s43         S cur +1.00 prev -0.08 (692.7 s)
-md_rate_0.75_f0.25_s42         S cur +1.00 prev +0.74 (692.1 s)
+p_vip2som_spike_0.75_f0.25_s42 S cur +0.89 prev +0.94 (652.3 s)
+p_vip2som_spike_0.75_f0.25_s46 S cur +0.92 prev +1.00 (646.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+p_vip2som_spike_0.75_f0.5_s45  S cur +0.90 prev +0.62 (642.2 s)
+gAMPA_vip_1.25_f0.5_s44        S cur +1.00 prev +0.87 (656.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_0.75_f0.25_s44         S cur +0.95 prev +1.00 (688.9 s)
+gAMPA_vip_1.25_f0.25_s42       S cur +0.95 prev +0.95 (668.9 s)
+p_vip2som_spike_0.75_f0.5_s46  S cur +0.90 prev +0.17 (643.5 s)
+gAMPA_vip_0.75_f0.5_s45        S cur +1.00 prev +0.79 (674.1 s)
+p_vip2som_spike_0.75_f0.25_s45 S cur +0.90 prev +0.87 (651.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_0.75_f0.5_s42          S cur +0.86 prev +0.21 (687.1 s)
-md_rate_0.75_f0.25_s43         S cur +0.70 prev +0.80 (692.3 s)
-md_rate_1.25_f0.25_s42         S cur +0.93 prev +1.00 (682.0 s)
+gAMPA_vip_1.25_f0.25_s43       S cur +0.83 prev +0.83 (671.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_0.75_f0.25_s46         S cur +0.83 prev +0.85 (689.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.5_s42          S cur +0.94 prev -0.03 (677.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.25_s43         S cur +0.80 prev +0.82 (682.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_0.75_f0.5_s45          S cur +1.00 prev +0.76 (688.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.25_s46         S cur +0.94 prev +1.00 (682.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_1.25_f0.5_s42        S cur +0.91 prev +1.00 (668.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+p_vip2som_spike_1.25_f0.25_s42 S cur +0.90 prev +0.95 (653.2 s)
+gAMPA_vip_1.25_f0.25_s46       S cur +0.94 prev +1.00 (672.3 s)
+p_vip2som_spike_0.75_f0.5_s43  S cur +1.00 prev +0.15 (659.4 s)
+p_vip2som_spike_1.25_f0.5_s44  S cur +1.00 prev +0.83 (645.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+p_vip2som_spike_1.25_f0.25_s45 S cur +0.92 prev +1.00 (651.5 s)
+p_vip2som_spike_1.25_f0.5_s42  S cur +0.91 prev +1.00 (652.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_0.75_f0.5_s46          S cur +0.79 prev +0.00 (689.9 s)
-md_rate_1.25_f0.25_s45         S cur +0.95 prev +1.00 (686.0 s)
+p_vip2som_spike_0.75_f0.5_s44  S cur +0.87 prev +0.83 (662.3 s)
+gAMPA_vip_1.25_f0.25_s45       S cur +0.92 prev +1.00 (681.9 s)
+p_vip2som_spike_0.75_f0.25_s44 S cur +0.91 prev +1.00 (669.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_0.75_f0.5_s44          S cur +0.93 prev -0.62 (691.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+gAMPA_vip_1.25_f0.5_s46        S cur +0.87 prev +1.00 (676.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.5_s44          S cur +1.00 prev -0.32 (681.3 s)
-md_rate_1.25_f0.5_s43          S cur +1.00 prev +1.00 (693.8 s)
+p_vip2som_spike_1.25_f0.25_s44 S cur +0.91 prev +1.00 (663.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.25_s44         S cur +0.94 prev +1.00 (699.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.5_s45          S cur +1.00 prev +0.54 (687.8 s)
+p_vip2som_spike_1.25_f0.25_s46 S cur +0.94 prev +1.00 (663.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+p_vip2som_spike_0.75_f0.5_s42  S cur +0.90 prev +0.22 (679.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-md_rate_1.25_f0.5_s46          S cur +0.86 prev -0.05 (693.8 s)
+p_vip2som_spike_1.25_f0.5_s45  S cur +1.00 prev +0.95 (663.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+p_vip2som_spike_1.25_f0.25_s43 S cur +0.81 prev +0.83 (677.1 s)
+p_vip2som_spike_1.25_f0.5_s43  S cur +1.00 prev +1.00 (677.3 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+p_vip2som_spike_1.25_f0.5_s46  S cur +0.86 prev +1.00 (672.8 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -509,74 +640,87 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gAMPA_vip_1.25_f0.25_s42       S cur +0.95 prev +0.95 (671.9 s)
-gAMPA_vip_0.75_f0.5_s46        S cur +0.86 prev -0.67 (673.4 s)
-gAMPA_vip_0.75_f0.5_s42        S cur +0.83 prev +0.47 (677.4 s)
-gAMPA_vip_0.75_f0.25_s42       S cur +0.92 prev +0.65 (688.5 s)
-gAMPA_vip_0.75_f0.25_s44       S cur +0.89 prev +0.60 (684.0 s)
-gAMPA_vip_0.75_f0.25_s45       S cur +0.73 prev +1.00 (682.5 s)
-gAMPA_vip_1.25_f0.25_s44       S cur +0.91 prev +1.00 (674.2 s)
-gAMPA_vip_0.75_f0.5_s44        S cur +1.00 prev -1.00 (679.7 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_0.75_f0.5_s45          S cur +1.00 prev +0.23 (619.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_0.75_f0.25_s45         S cur +0.92 prev +0.95 (647.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gAMPA_vip_1.25_f0.5_s45        S cur +1.00 prev +0.74 (674.6 s)
+pv_pair_0.75_f0.5_s44          S cur +0.87 prev +0.90 (651.5 s)
+soma_bg_0.75_f0.25_s43         S cur +1.00 prev +1.00 (627.9 s)
+pv_pair_1.25_f0.25_s42         S cur +0.92 prev +1.00 (649.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_0.75_f0.25_s42         S cur +0.90 prev +0.89 (672.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_0.75_f0.25_s43         S cur +0.86 prev +0.81 (669.7 s)
+pv_pair_1.25_f0.5_s45          S cur +1.00 prev +0.40 (644.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_1.25_f0.25_s46         S cur +0.93 prev +1.00 (650.4 s)
+pv_pair_0.75_f0.5_s43          S cur +1.00 prev +0.24 (665.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gAMPA_vip_0.75_f0.25_s46       S cur +0.81 prev +0.79 (688.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gAMPA_vip_0.75_f0.25_s43       S cur +0.33 prev +0.67 (692.3 s)
-gAMPA_vip_1.25_f0.5_s42        S cur +0.91 prev -0.02 (681.3 s)
-gAMPA_vip_1.25_f0.25_s46       S cur +0.94 prev +1.00 (681.9 s)
+pv_pair_1.25_f0.5_s42          S cur +1.00 prev +1.00 (651.5 s)
+pv_pair_0.75_f0.25_s46         S cur +0.81 prev +1.00 (673.1 s)
+pv_pair_0.75_f0.25_s44         S cur +0.91 prev +0.95 (676.0 s)
+pv_pair_0.75_f0.5_s42          S cur +0.93 prev +1.00 (670.9 s)
+pv_pair_0.75_f0.5_s46          S cur +0.90 prev +0.90 (662.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_0.75_f0.25_s46 S cur +0.82 prev +0.86 (673.9 s)
-gAMPA_vip_1.25_f0.25_s43       S cur +0.83 prev +0.84 (684.4 s)
-gAMPA_vip_0.75_f0.5_s43        S cur +1.00 prev -1.00 (689.1 s)
-gAMPA_vip_1.25_f0.5_s46        S cur +0.88 prev +0.02 (680.6 s)
-gAMPA_vip_1.25_f0.5_s44        S cur +0.90 prev -0.33 (682.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gAMPA_vip_0.75_f0.5_s45        S cur +0.67 prev +0.83 (690.6 s)
+pv_pair_1.25_f0.5_s43          S cur +1.00 prev +0.30 (655.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_0.75_f0.5_s44          S cur +1.00 prev +1.00 (642.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-gAMPA_vip_1.25_f0.5_s43        S cur +1.00 prev +1.00 (687.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_0.75_f0.5_s46          S cur +0.87 prev +1.00 (643.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_0.75_f0.25_s46         S cur +1.00 prev +1.00 (650.0 s)
+soma_bg_0.75_f0.5_s43          S cur +1.00 prev +0.47 (647.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_1.25_f0.25_s43         S cur +0.72 prev +0.83 (669.0 s)
+pv_pair_1.25_f0.25_s44         S cur +0.93 prev +1.00 (670.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+pv_pair_1.25_f0.25_s45         S cur +1.00 prev +1.00 (670.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_0.75_f0.25_s42 S cur +0.90 prev +0.94 (689.6 s)
-p_vip2som_spike_0.75_f0.25_s44 S cur +0.91 prev +1.00 (687.3 s)
-p_vip2som_spike_0.75_f0.25_s43 S cur +0.81 prev +0.71 (689.5 s)
-gAMPA_vip_1.25_f0.25_s45       S cur +0.92 prev +1.00 (697.6 s)
+pv_pair_1.25_f0.5_s44          S cur +1.00 prev +0.71 (669.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_1.25_f0.25_s42         S cur +0.87 prev +0.87 (655.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_0.75_f0.5_s42  S cur +0.90 prev +0.27 (688.9 s)
-p_vip2som_spike_0.75_f0.25_s45 S cur +0.85 prev +0.83 (697.4 s)
-p_vip2som_spike_0.75_f0.5_s45  S cur +0.90 prev +0.68 (679.6 s)
-p_vip2som_spike_0.75_f0.5_s43  S cur +1.00 prev +0.10 (687.8 s)
+soma_bg_1.25_f0.25_s44         S cur +0.90 prev +1.00 (650.8 s)
+soma_bg_0.75_f0.5_s42          S cur +1.00 prev +1.00 (665.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_0.75_f0.5_s44  S cur +0.90 prev -0.49 (690.8 s)
+pv_pair_1.25_f0.5_s46          S cur +0.75 prev +1.00 (679.9 s)
+soma_bg_0.75_f0.25_s44         S cur +1.00 prev +1.00 (672.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_0.75_f0.25_s42         S cur +0.89 prev +1.00 (680.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_0.75_f0.5_s46  S cur +0.83 prev +0.00 (687.0 s)
+soma_bg_0.75_f0.5_s45          S cur +1.00 prev +0.35 (673.5 s)
+soma_bg_1.25_f0.25_s45         S cur +0.79 prev +1.00 (660.6 s)
+soma_bg_0.75_f0.25_s45         S cur +1.00 prev +1.00 (679.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_1.25_f0.5_s42          S cur +0.94 prev +1.00 (661.8 s)
+soma_bg_1.25_f0.5_s43          S cur +1.00 prev +0.16 (659.0 s)
+soma_bg_1.25_f0.25_s43         S cur +0.82 prev +0.92 (679.7 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_1.25_f0.25_s46         S cur +1.00 prev +1.00 (681.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_1.25_f0.5_s44          S cur +0.78 prev +0.93 (666.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -599,66 +743,6 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.5_s43          S cur +1.00 prev -0.02 (585.7 s)
-p_vip2som_spike_1.25_f0.5_s45  S cur +0.95 prev +0.15 (596.0 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_1.25_f0.5_s46  S cur +0.88 prev +0.05 (603.1 s)
-p_vip2som_spike_1.25_f0.25_s44 S cur +0.91 prev +1.00 (615.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_1.25_f0.5_s43  S cur +1.00 prev -0.10 (620.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.25_s44         S cur +0.91 prev +0.96 (617.5 s)
-p_vip2som_spike_1.25_f0.25_s42 S cur +0.90 prev +0.95 (633.4 s)
-pv_pair_0.75_f0.5_s46          S cur +0.80 prev +0.11 (613.4 s)
-pv_pair_0.75_f0.5_s45          S cur +1.00 prev +0.30 (618.6 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_1.25_f0.5_s44  S cur +0.80 prev -0.25 (634.0 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_1.25_f0.5_s45          S cur +0.92 prev +0.47 (599.5 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_1.25_f0.5_s43          S cur +1.00 prev -0.10 (611.3 s)
-pv_pair_1.25_f0.25_s42         S cur +0.92 prev +1.00 (624.2 s)
-p_vip2som_spike_1.25_f0.25_s46 S cur +0.94 prev +1.00 (649.4 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.25_s43         S cur +0.83 prev +0.82 (641.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_1.25_f0.5_s46          S cur +0.84 prev +0.00 (603.8 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.25_s42         S cur +0.90 prev +0.89 (651.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.5_s42          S cur +0.93 prev +0.07 (652.3 s)
-p_vip2som_spike_1.25_f0.25_s45 S cur +0.92 prev +1.00 (664.5 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.25_s45         S cur +0.93 prev +0.56 (657.5 s)
-pv_pair_1.25_f0.5_s42          S cur +0.93 prev +0.20 (634.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.5_s44          S cur +0.85 prev -0.30 (659.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_0.75_f0.25_s46         S cur +0.81 prev +1.00 (663.2 s)
-pv_pair_1.25_f0.25_s46         S cur +0.93 prev +1.00 (642.0 s)
-p_vip2som_spike_1.25_f0.5_s42  S cur +0.91 prev +0.02 (674.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-p_vip2som_spike_1.25_f0.25_s43 S cur +0.81 prev +0.84 (684.5 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_1.25_f0.25_s45         S cur +1.00 prev +0.76 (662.7 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_1.25_f0.25_s43         S cur +0.74 prev +0.85 (677.1 s)
-pv_pair_1.25_f0.25_s44         S cur +0.93 prev +1.00 (677.5 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-pv_pair_1.25_f0.5_s44          S cur +0.92 prev -0.43 (675.1 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -675,186 +759,113 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_0.75_f0.5_s44          S cur +0.89 prev -0.16 (438.5 s)
+soma_bg_1.25_f0.5_s45          S cur +0.80 prev +0.11 (669.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_0.75_f0.25_s45         S cur +1.00 prev +0.81 (497.1 s)
-soma_bg_0.75_f0.25_s43         S cur +1.00 prev +1.00 (510.8 s)
+exc_rate_0.75_f0.5_s43         S cur +1.00 prev -0.05 (638.8 s)
+exc_rate_0.75_f0.25_s45        S cur +0.90 prev +1.00 (643.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.25_s44        S cur +0.91 prev +1.00 (461.6 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+soma_bg_1.25_f0.5_s46          S cur +0.80 prev +1.00 (669.0 s)
+exc_rate_0.75_f0.25_s43        S cur +0.79 prev +0.78 (661.4 s)
+exc_rate_0.75_f0.25_s42        S cur +0.89 prev +0.95 (664.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.25_s42        S cur +0.89 prev +0.95 (477.5 s)
-exc_rate_0.75_f0.25_s45        S cur +0.89 prev +0.59 (471.6 s)
-soma_bg_1.25_f0.25_s42         S cur +0.87 prev +0.87 (510.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+exc_rate_0.75_f0.25_s46        S cur +0.94 prev +1.00 (661.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_0.75_f0.25_s46         S cur +1.00 prev +1.00 (532.4 s)
+exc_rate_1.25_f0.5_s42         S cur +0.90 prev -0.08 (646.4 s)
+som_bg_E_hz_0.75_f0.25_s45     S cur +0.86 prev +1.00 (633.5 s)
+exc_rate_0.75_f0.5_s45         S cur +0.93 prev +0.37 (658.2 s)
+exc_rate_1.25_f0.5_s43         S cur +1.00 prev +1.00 (648.2 s)
+som_bg_E_hz_0.75_f0.25_s46     S cur +0.94 prev +1.00 (632.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_0.75_f0.25_s44         S cur +1.00 prev +1.00 (545.4 s)
+exc_rate_1.25_f0.25_s42        S cur +0.89 prev +0.95 (660.1 s)
+exc_rate_1.25_f0.5_s46         S cur +0.82 prev +1.00 (646.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.5_s44          S cur +0.71 prev -0.10 (506.4 s)
-soma_bg_1.25_f0.5_s42          S cur +0.91 prev +0.08 (518.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.25_s45         S cur +0.81 prev +0.59 (527.6 s)
+exc_rate_0.75_f0.25_s44        S cur +0.91 prev +1.00 (675.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.5_s43          S cur +0.96 prev -0.09 (523.6 s)
-soma_bg_0.75_f0.25_s42         S cur +0.89 prev +1.00 (590.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.25_s43        S cur +0.78 prev +0.74 (526.2 s)
-soma_bg_1.25_f0.5_s45          S cur +0.79 prev +0.18 (537.1 s)
+exc_rate_0.75_f0.5_s42         S cur +0.83 prev +1.00 (675.2 s)
+exc_rate_1.25_f0.25_s43        S cur +0.79 prev +0.83 (668.4 s)
+exc_rate_1.25_f0.25_s45        S cur +0.89 prev +1.00 (665.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+exc_rate_0.75_f0.5_s46         S cur +0.87 prev +1.00 (673.4 s)
+exc_rate_0.75_f0.5_s44         S cur +0.70 prev +0.87 (677.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_0.75_f0.5_s45          S cur +1.00 prev +0.26 (585.7 s)
-soma_bg_0.75_f0.5_s43          S cur +1.00 prev +0.20 (587.6 s)
-soma_bg_0.75_f0.5_s42          S cur +1.00 prev +0.09 (590.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.25_s44         S cur +0.88 prev +1.00 (574.9 s)
+exc_rate_1.25_f0.5_s45         S cur +1.00 prev +0.35 (662.3 s)
+exc_rate_1.25_f0.25_s46        S cur +0.94 prev +1.00 (668.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.25_s43         S cur +0.83 prev +0.92 (583.4 s)
+exc_rate_1.25_f0.25_s44        S cur +0.91 prev +1.00 (680.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.5_s46          S cur +0.74 prev +0.18 (571.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-soma_bg_1.25_f0.25_s46         S cur +1.00 prev +1.00 (591.0 s)
+som_bg_E_hz_0.75_f0.5_s42      S cur +0.95 prev +0.18 (651.0 s)
+som_bg_E_hz_0.75_f0.5_s43      S cur +0.11 prev -0.23 (650.3 s)
+exc_rate_1.25_f0.5_s44         S cur +0.89 prev +0.82 (671.1 s)
+som_bg_E_hz_0.75_f0.25_s42     S cur +0.71 prev +0.16 (667.2 s)
+som_bg_E_hz_0.75_f0.25_s43     S cur +0.78 prev +0.82 (667.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.25_s46        S cur +0.94 prev +1.00 (592.0 s)
-exc_rate_0.75_f0.5_s45         S cur +0.94 prev +0.41 (569.8 s)
-exc_rate_0.75_f0.5_s42         S cur +0.90 prev +0.17 (589.0 s)
-soma_bg_0.75_f0.5_s46          S cur +0.78 prev +0.07 (635.6 s)
+som_bg_E_hz_0.75_f0.25_s44     S cur +0.89 prev +1.00 (665.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.5_s44         S cur +0.79 prev -0.35 (599.5 s)
+som_bg_E_hz_0.75_f0.5_s46      S cur -0.11 prev +0.12 (651.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.5_s46         S cur +0.84 prev +0.05 (622.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_0.75_f0.5_s43         S cur +1.00 prev -0.12 (657.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.5_s45         S cur +0.94 prev +0.43 (413.9 s)
+som_bg_E_hz_0.75_f0.5_s44      S cur +0.93 prev -0.38 (661.1 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_E_hz_0.75_f0.5_s45      S cur +1.00 prev +0.31 (664.6 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_E_hz_1.25_f0.25_s43     S cur +0.82 prev +0.94 (666.8 s)
+som_bg_E_hz_1.25_f0.25_s42     S cur +0.91 prev +0.95 (675.4 s)
+som_bg_E_hz_1.25_f0.25_s44     S cur +0.92 prev +1.00 (667.5 s)
+som_bg_E_hz_1.25_f0.25_s45     S cur +0.96 prev +0.88 (665.5 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_E_hz_1.25_f0.25_s46     S cur +0.87 prev +1.00 (665.0 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_E_hz_1.25_f0.5_s42      S cur +0.85 prev +1.00 (666.4 s)
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.25_s44        S cur +0.91 prev +1.00 (505.1 s)
-exc_rate_1.25_f0.5_s42         S cur +0.90 prev +0.01 (472.7 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.5_s46         S cur +0.84 prev +0.07 (460.6 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.25_s43     S cur +0.80 prev +0.83 (478.1 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.25_s44     S cur +0.91 prev +0.49 (499.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.5_s42      S cur -0.00 prev +0.30 (493.4 s)
-som_bg_E_hz_0.75_f0.5_s44      S cur +0.38 prev -0.11 (479.5 s)
-exc_rate_1.25_f0.25_s42        S cur +0.89 prev +0.95 (629.8 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.5_s43         S cur +1.00 prev -0.09 (554.7 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.25_s46        S cur +0.94 prev +1.00 (570.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.25_s43        S cur +0.80 prev +0.79 (605.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-exc_rate_1.25_f0.5_s44         S cur +0.85 prev -0.40 (567.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.5_s45      S cur +0.11 prev +0.34 (545.7 s)
-som_bg_E_hz_1.25_f0.25_s44     S cur +0.89 prev +1.00 (525.4 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.25_s43     S cur +0.80 prev +0.89 (535.6 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.25_s45     S cur +0.86 prev +1.00 (587.3 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.25_s46     S cur +0.81 prev +0.14 (592.4 s)
-som_bg_E_hz_1.25_f0.5_s44      S cur +0.86 prev -0.48 (491.6 s)
-exc_rate_1.25_f0.25_s45        S cur +0.88 prev +0.82 (659.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.25_s42     S cur +0.91 prev +0.95 (570.7 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.5_s42      S cur +0.91 prev +0.11 (534.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.5_s46      S cur -0.11 prev +0.12 (585.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.5_s43      S cur +1.00 prev -0.24 (540.2 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.25_s46     S cur +0.76 prev +1.00 (556.7 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.25_s42     S cur +0.73 prev +0.18 (665.6 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_0.75_f0.5_s43      S cur +0.07 prev -0.22 (641.1 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.5_s45      S cur +0.93 prev +0.48 (532.5 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.25_s45     S cur +0.92 prev +0.90 (622.5 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_E_hz_1.25_f0.5_s46      S cur +0.83 prev +0.02 (615.3 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.25_s42       S cur +0.49 prev +0.13 (464.4 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.25_s44       S cur +0.86 prev +0.15 (480.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.25_s45       S cur +0.87 prev +1.00 (479.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -862,78 +873,70 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.5_s44        S cur -0.25 prev -0.06 (499.2 s)
-som_bg_nS_0.75_f0.25_s43       S cur +0.75 prev +0.48 (579.3 s)
+som_bg_E_hz_1.25_f0.5_s45      S cur +0.93 prev +0.47 (656.3 s)
+som_bg_E_hz_1.25_f0.5_s44      S cur +0.89 prev +0.69 (659.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.5_s42        S cur -0.18 prev +0.40 (519.9 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.5_s43        S cur +0.12 prev -0.10 (514.4 s)
+som_bg_nS_0.75_f0.5_s45        S cur +0.39 prev +0.08 (641.1 s)
+som_bg_nS_0.75_f0.5_s42        S cur -0.17 prev +0.38 (645.6 s)
+som_bg_nS_0.75_f0.25_s46       S cur +0.95 prev +0.23 (646.0 s)
+som_bg_nS_0.75_f0.25_s42       S cur +0.52 prev +0.14 (657.1 s)
+som_bg_E_hz_1.25_f0.5_s43      S cur +1.00 prev -0.25 (679.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.5_s45        S cur +0.00 prev +0.12 (540.3 s)
-som_bg_nS_0.75_f0.25_s46       S cur +0.73 prev +0.19 (582.7 s)
-som_bg_nS_1.25_f0.25_s42       S cur +0.92 prev +0.87 (524.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.25_s46    S cur +0.94 prev +1.00 (445.3 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_nS_0.75_f0.5_s43        S cur +0.11 prev -0.10 (652.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.25_s44       S cur +0.92 prev +1.00 (554.0 s)
+som_bg_nS_0.75_f0.25_s43       S cur +0.79 prev +0.77 (662.0 s)
+som_bg_nS_0.75_f0.25_s44       S cur +0.89 prev +1.00 (656.7 s)
+som_bg_nS_1.25_f0.25_s42       S cur +0.89 prev +0.95 (651.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.5_s45        S cur +0.93 prev +0.57 (496.4 s)
-som_bg_nS_1.25_f0.25_s43       S cur +0.81 prev +0.84 (575.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.5_s42        S cur +0.91 prev +0.36 (533.8 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_nS_0.75_f0.5_s44        S cur -0.25 prev -0.08 (658.9 s)
+bap_ca_scale_0.75_f0.25_s44    S cur +0.91 prev +1.00 (639.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_0.75_f0.5_s46        S cur -0.16 prev +0.16 (612.6 s)
+som_bg_nS_0.75_f0.5_s46        S cur -0.17 prev +0.16 (660.9 s)
+som_bg_E_hz_1.25_f0.5_s46      S cur +0.87 prev +0.22 (679.5 s)
+som_bg_nS_1.25_f0.5_s45        S cur +0.93 prev +0.56 (644.7 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.5_s44        S cur +0.95 prev -0.54 (546.4 s)
-som_bg_nS_1.25_f0.5_s43        S cur +1.00 prev -0.08 (563.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.5_s46        S cur +0.87 prev +0.16 (558.0 s)
-bap_ca_scale_0.75_f0.25_s42    S cur +0.89 prev +0.95 (556.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.25_s43    S cur +0.81 prev +0.79 (554.1 s)
+som_bg_nS_1.25_f0.5_s44        S cur +1.00 prev -0.27 (657.6 s)
+som_bg_nS_1.25_f0.25_s46       S cur +0.85 prev +1.00 (660.3 s)
+som_bg_nS_1.25_f0.5_s43        S cur +1.00 prev -0.20 (659.0 s)
+som_bg_nS_0.75_f0.25_s45       S cur +0.91 prev +1.00 (678.0 s)
+bap_ca_scale_0.75_f0.25_s43    S cur +0.79 prev +0.78 (652.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.25_s45       S cur +0.95 prev +0.83 (606.3 s)
+som_bg_nS_1.25_f0.25_s45       S cur +0.95 prev +0.82 (668.1 s)
+bap_ca_scale_0.75_f0.25_s45    S cur +0.89 prev +1.00 (653.8 s)
+bap_ca_scale_0.75_f0.25_s46    S cur +0.94 prev +1.00 (651.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.5_s44     S cur +0.85 prev -0.41 (528.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-som_bg_nS_1.25_f0.25_s46       S cur +0.78 prev +0.72 (649.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.5_s43     S cur +1.00 prev -0.14 (567.5 s)
-bap_ca_scale_0.75_f0.25_s45    S cur +0.89 prev +0.60 (619.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+som_bg_nS_1.25_f0.25_s43       S cur +0.80 prev +0.83 (675.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.5_s42     S cur +0.90 prev +0.11 (622.0 s)
+bap_ca_scale_1.25_f0.25_s43    S cur +0.79 prev +0.83 (627.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.5_s46     S cur +0.84 prev +0.07 (508.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_0.75_f0.25_s44    S cur +0.91 prev +1.00 (672.0 s)
-bap_ca_scale_0.75_f0.5_s45     S cur +0.94 prev +0.40 (593.6 s)
+som_bg_nS_1.25_f0.5_s46        S cur +0.91 prev +0.09 (666.3 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.25_s42    S cur +0.89 prev +0.95 (529.7 s)
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+bap_ca_scale_0.75_f0.5_s44     S cur +0.79 prev +0.86 (648.8 s)
+bap_ca_scale_0.75_f0.25_s42    S cur +0.89 prev +0.95 (670.5 s)
+som_bg_nS_1.25_f0.25_s44       S cur +0.92 prev +1.00 (685.2 s)
+som_bg_nS_1.25_f0.5_s42        S cur +0.89 prev +0.42 (681.0 s)
+bap_ca_scale_0.75_f0.5_s42     S cur +0.86 prev +1.00 (667.8 s)
+bap_ca_scale_0.75_f0.5_s46     S cur +0.88 prev +1.00 (644.6 s)
+bap_ca_scale_0.75_f0.5_s43     S cur +1.00 prev +0.21 (663.5 s)
+bap_ca_scale_0.75_f0.5_s45     S cur +1.00 prev +0.33 (662.2 s)
+bap_ca_scale_1.25_f0.25_s44    S cur +0.91 prev +1.00 (651.1 s)
+bap_ca_scale_1.25_f0.25_s42    S cur +0.89 prev +0.95 (668.7 s)
+bap_ca_scale_1.25_f0.25_s45    S cur +0.89 prev +1.00 (638.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
@@ -943,50 +946,47 @@ WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.25_s43    S cur +0.81 prev +0.79 (594.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.25_s45    S cur +0.89 prev +0.56 (505.0 s)
-bap_ca_scale_1.25_f0.25_s46    S cur +0.94 prev +1.00 (515.1 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.25_s44    S cur +0.91 prev +1.00 (617.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.5_s46     S cur +0.84 prev +0.07 (496.9 s)
-vip2som_scale_0.75_f0.25_s43   S cur +0.81 prev +0.77 (466.5 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.5_s44     S cur +0.85 prev -0.40 (516.9 s)
-bap_ca_scale_1.25_f0.5_s43     S cur +1.00 prev -0.14 (546.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-vip2som_scale_0.75_f0.5_s45    S cur +0.93 prev +0.47 (417.9 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-bap_ca_scale_1.25_f0.5_s45     S cur +0.94 prev +0.43 (540.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-vip2som_scale_0.75_f0.5_s44    S cur +0.84 prev -0.47 (456.6 s)
-bap_ca_scale_1.25_f0.5_s42     S cur +0.90 prev +0.14 (595.8 s)
-vip2som_scale_0.75_f0.25_s46   S cur +0.86 prev +1.00 (497.5 s)
-vip2som_scale_0.75_f0.25_s45   S cur +0.91 prev +0.79 (520.8 s)
-vip2som_scale_0.75_f0.25_s44   S cur +0.90 prev +1.00 (526.4 s)
+bap_ca_scale_1.25_f0.5_s46     S cur +0.88 prev +1.00 (450.1 s)
+bap_ca_scale_1.25_f0.25_s46    S cur +0.94 prev +1.00 (468.3 s)
+vip2som_scale_1.25_f0.25_s42   S cur +0.90 prev +0.95 (434.4 s)
+vip2som_scale_0.75_f0.25_s45   S cur +0.91 prev +0.76 (456.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+vip2som_scale_0.75_f0.5_s44    S cur +0.87 prev +0.83 (453.2 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+bap_ca_scale_1.25_f0.5_s42     S cur +0.86 prev +1.00 (482.0 s)
+vip2som_scale_1.25_f0.5_s44    S cur +1.00 prev +0.82 (443.0 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-vip2som_scale_0.75_f0.5_s42    S cur +0.90 prev +0.15 (509.3 s)
-vip2som_scale_0.75_f0.5_s43    S cur +1.00 prev -0.19 (494.9 s)
-vip2som_scale_0.75_f0.25_s42   S cur +0.90 prev +0.94 (576.5 s)
-vip2som_scale_1.25_f0.25_s42   S cur +0.90 prev +0.95 (501.9 s)
+vip2som_scale_0.75_f0.5_s42    S cur +0.88 prev +0.89 (470.5 s)
+vip2som_scale_1.25_f0.5_s46    S cur +0.83 prev +1.00 (447.4 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-vip2som_scale_0.75_f0.5_s46    S cur +0.83 prev +0.04 (518.4 s)
-vip2som_scale_1.25_f0.5_s42    S cur +0.91 prev +0.02 (451.6 s)
+vip2som_scale_1.25_f0.25_s43   S cur +0.80 prev +0.83 (460.9 s)
+vip2som_scale_0.75_f0.5_s46    S cur +0.89 prev +0.83 (472.6 s)
+vip2som_scale_0.75_f0.5_s45    S cur +0.93 prev +0.44 (477.5 s)
+bap_ca_scale_1.25_f0.5_s44     S cur +0.89 prev +0.82 (497.8 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-vip2som_scale_1.25_f0.25_s44   S cur +0.91 prev +1.00 (494.3 s)
-vip2som_scale_1.25_f0.25_s45   S cur +0.91 prev +1.00 (471.6 s)
+vip2som_scale_1.25_f0.25_s44   S cur +0.91 prev +1.00 (469.8 s)
+bap_ca_scale_1.25_f0.5_s45     S cur +1.00 prev +0.37 (503.5 s)
+vip2som_scale_0.75_f0.5_s43    S cur +1.00 prev -0.19 (487.4 s)
+vip2som_scale_1.25_f0.5_s42    S cur +0.88 prev +1.00 (474.6 s)
 WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_8', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
-vip2som_scale_1.25_f0.25_s43   S cur +0.80 prev +0.84 (544.5 s)
-vip2som_scale_1.25_f0.25_s46   S cur +0.94 prev +1.00 (490.1 s)
-vip2som_scale_1.25_f0.5_s44    S cur +0.85 prev -0.30 (453.9 s)
-vip2som_scale_1.25_f0.5_s43    S cur +1.00 prev -0.22 (496.0 s)
-vip2som_scale_1.25_f0.5_s46    S cur +0.84 prev +0.07 (491.9 s)
-vip2som_scale_1.25_f0.5_s45    S cur +0.94 prev +0.24 (503.0 s)
+vip2som_scale_1.25_f0.5_s45    S cur +1.00 prev +0.73 (471.9 s)
+vip2som_scale_1.25_f0.25_s46   S cur +0.94 prev +1.00 (483.4 s)
+bap_ca_scale_1.25_f0.5_s43     S cur +1.00 prev +0.31 (536.1 s)
+vip2som_scale_0.75_f0.25_s44   S cur +0.90 prev +1.00 (557.5 s)
+vip2som_scale_1.25_f0.5_s43    S cur +1.00 prev +1.00 (533.8 s)
+vip2som_scale_0.75_f0.25_s42   S cur +0.89 prev +0.94 (575.0 s)
+vip2som_scale_0.75_f0.25_s43   S cur +0.79 prev +0.94 (574.6 s)
+vip2som_scale_0.75_f0.25_s46   S cur +0.92 prev +1.00 (578.1 s)
+vip2som_scale_1.25_f0.25_s45   S cur +0.90 prev +1.00 (570.9 s)
 done

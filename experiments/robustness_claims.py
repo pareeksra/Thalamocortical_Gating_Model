@@ -14,6 +14,10 @@ Prediction (written before running): the claim holds at every +/-25% perturbatio
   S_previous(f = 0.25) > 0.5 and S_current(f = 0.25) > 0.5, and S_previous(f = 0.5) < 0.5.
 The parameters most likely to move the boundary are those that set how fast the shared
 afferents swing between branches: gNMDA, exc_rate, bap_ca_scale.
+Result 2026-11-19 (per-epoch plasticity update): holds in 30 of 32.
+Result 2026-12-08 (continuous update, now the default): fails at baseline and in 20 of 32 -- the
+previous context is often KEPT at f = 0.5 (mean 0.70 +- 0.31 at baseline; PLAN_robustness.md step 9).
+The test above is left as written; the claim is withdrawn, not the test changed.
 
 Run:     <py> -I experiments/robustness_claims.py run [n_workers]
 Analyse: <py> -I experiments/robustness_claims.py analyse
@@ -188,8 +192,9 @@ def analyse():
         a.spines[['top', 'right']].set_visible(False)
         a.invert_yaxis()
     ax[0].legend(fontsize=8, frameon=False, loc='lower left')
-    fig.suptitle('Is the alternation claim robust? Each parameter ×0.75 and ×1.25 (5 seeds, mean ± sd).\n'
-                 'Claim: previous context kept at f = 0.25 (S > 0.5), lost at f = 0.5', fontsize=11)
+    fig.suptitle('Previous-context recall under ×0.75 / ×1.25 of each parameter (5 seeds, mean ± sd).\n'
+                 'Tested claim (2026-11-19): kept at f = 0.25, lost at f = 0.5. Continuous update: '
+                 f'f = 0.5 previous kept in {len(broken)} of {len(rows)} settings, so the claim is withdrawn', fontsize=10)
     fig.tight_layout()
     fp = os.path.join(PROOT, 'figures', 'robustness_claims.png')
     fig.savefig(fp, dpi=150, facecolor='white'); print('saved', fp)

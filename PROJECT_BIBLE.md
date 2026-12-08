@@ -627,7 +627,7 @@ input context-sparsity** (§7.9).
 
 | File | Lines | What it is |
 |---|---|---|
-| `plasticity.py` | 148 | **Yang Eqs. 32–35 closed-form epoch update** — the current default for all reported plasticity results. Given `alpha_p`/`alpha_d` (time above each threshold), returns post-epoch ρ. Uses `scipy.special.erf`. |
+| `plasticity.py` | 233 | **Yang Eqs. 32–35.** `yang_synapse_update`: the closed-form update for one protocol (given `alpha_p`/`alpha_d`, time above each threshold; uses `scipy.special.erf`). `ContinuousYangUpdate` (2026-12-07): carries each synapse's OU state across epochs and commits when its input goes silent, so n epochs = one long one; **the circuit default since 2026-12-08** (`plasticity_update='continuous'`). Results before then used the per-epoch closed form, which erased slow depression (`PLAN_robustness.md` step 8–9; `tests/test_continuous_plasticity.py`). |
 | `__init__.py` | 0 | package marker |
 
 ### `experiments/` — runnable Model A experiments (Brian 2)
@@ -712,7 +712,9 @@ Rewritten: `phase1_single_neuron_gating.py` (analytical wrapper), `demo_v2_zhang
 | `experiments/zhang_wiring_test.py` | Step 2: Zhang's SOM→VIP (uniform/own/cross) and PV→PV. |
 | `model/network_circuit.py`, `experiments/network_test.py` | Step 3a: N canonical cells + Zhang E→all recurrence; gain sweep. |
 | `experiments/network_alternation.py` | Step 4a (2026-11-12): canonical A/B alternation on the network (amp loop and Poisson MD, gain 0.35); matches the single cell for f ≤ 0.5; the extra recency at high overlap was later traced to seeds and learning rate (step 4b). |
-| `experiments/recency_cause.py` | Step 4b (2026-11-19): single cell vs network × 50/80 Hz learning, network at gain 0; the network's extra recency was a seed/learning-rate artefact. |
+| `experiments/recency_cause.py` | Step 4b (2026-11-19): single cell vs network × 50/80 Hz learning, network at gain 0; the network's extra recency was a seed/learning-rate artefact. Re-run 2026-12-08 on the continuous update (step 9): at f = 0.5 the previous context is now kept (network 0.82). |
+| `experiments/inhibited_weakening.py` | Step 8 (2026-12-07): does the inhibited branch weaken with longer learning (Yang Fig. 7c)? Exposed the per-epoch reset; with `continuous` w_inh 0.81 / 0.74 at 300 s (50 / 80 Hz). |
+| `experiments/feedback_diag.py` | Step 8b (2026-12-07): conductance frozen vs free; weight feedback on NMDA calcium explains 0.81 vs 0.48. |
 | `experiments/robustness_claims.py` | Step 5 (2026-11-19): the alternation claim (f 0.25 kept, 0.5 lost, L = 4) under ×0.75/×1.25 of 16 parameters; holds in 30/32. |
 | `experiments/yang_figures.py` | Step 7 (2026-11-19): spiking simulations for every reproducible Yang 2016 figure (Supp. 4 fit data, Fig. 2, Supp. 1/3c, Fig. 3 multi-dendrite, Fig. 7c–e). |
 | `plotting/yang_rate_model.py` | Yang's multi-compartment rate model refit to our neuron + his SOM/VIP/PV networks (Figs. 3–6, Supp. 2, 5, 6). |

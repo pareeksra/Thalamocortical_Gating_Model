@@ -10,6 +10,13 @@ Run:     <py> -I experiments/alternation_experiment.py run [n_workers]
 Analyse: <py> -I experiments/alternation_experiment.py analyse
 Out:     results/current/alternation_experiment.json, figures/alternation_experiment.png
 
+Argument 'continuous' (with 'canonical', 2026-12-07): plasticity_update='continuous' (no per-epoch
+reset of the plasticity update; PLAN_robustness.md step 8); outputs get _canonical_continuous.
+Since 2026-12-08 'continuous' is the model default, so 'canonical' alone gives the same model; the
+per-epoch-update outputs are in results/pre_continuous/.
+Argument 'switch' (with 'canonical continuous', 2026-12-08): 'continuous_switch' also commits pending
+synapses at each context switch (commit-rule check, step 8b); outputs get _canonical_contswitch.
+Canonical runs also include L = 8 (24-s blocks) since 2026-12-07.
 Canonical model: append the argument 'canonical' (2026-11-10 defaults: Yang NMDA-plastic
 synapse, noisy SOM baseline, bAP calcium x0.2; 10 seeds; outputs get a _canonical suffix;
 patterns-mode scripts add a 10 Hz recall readout, experiments/readout.py).
@@ -23,10 +30,12 @@ OUT = os.path.join(PROOT, 'results', 'current', 'alternation_experiment.json')
 OVERLAPS = [0.0, 0.25, 0.5, 0.75, 1.0]
 SEEDS = [42, 43, 44, 45, 46]
 CANON = 'canonical' in sys.argv[1:]   # canonical model (2026-11-10 defaults), 10 seeds, _canonical outputs
+SWITCH = 'switch' in sys.argv[1:]     # with 'canonical continuous': plasticity_update='continuous_switch', _contswitch outputs
+CONT = 'continuous' in sys.argv[1:]   # with 'canonical': plasticity_update='continuous' (2026-12-07), _continuous outputs
 if CANON:
-    OUT = OUT.replace('.json', '_canonical.json')
+    OUT = OUT.replace('.json', '_canonical' + (('_contswitch' if SWITCH else '_continuous') if CONT else '') + '.json')
     SEEDS = list(range(42, 52))
-BLOCKS = [1, 4]
+BLOCKS = [1, 4] + ([8] if CANON else [])   # L = 8 (24-s blocks) added 2026-12-07 for the canonical runs
 N_TOT = 32
 
 
@@ -66,6 +75,8 @@ def _job(g, f, L, s):
     from context_circuit import run_context_protocol
     if not CANON:
         import functools; run_context_protocol = functools.partial(run_context_protocol, synapse='ampa')  # pre-2026-11-04 synapse: reproduces the committed results
+    elif CONT:
+        import functools; run_context_protocol = functools.partial(run_context_protocol, plasticity_update='continuous_switch' if SWITCH else 'continuous')
     from overlap_experiment import metrics
     t0 = time.time()
     sch = schedule(L)
@@ -216,7 +227,7 @@ def analyse():
         a.spines[['top', 'right']].set_visible(False)
     fig.suptitle(f'Repeated A/B alternation ({len(SEEDS)} seeds, mean)', fontsize=11)
     fig.tight_layout()
-    fp = os.path.join(PROOT, 'figures', 'alternation_experiment' + ('_canonical' if CANON else '') + '.png')
+    fp = os.path.join(PROOT, 'figures', 'alternation_experiment' + ('_canonical' if CANON else '') + (('_contswitch' if SWITCH else '_continuous') if CONT else '') + '.png')
     fig.savefig(fp, dpi=150, facecolor='white')
     print('saved', fp)
 

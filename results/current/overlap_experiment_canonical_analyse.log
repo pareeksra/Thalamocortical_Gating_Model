@@ -1,0 +1,28 @@
+/home/raghav/tcg/Thalamocortical_Gating_Project/experiments/overlap_experiment.py:108: RuntimeWarning: Mean of empty slice
+  S[(g, f)] = {k: (np.nanmean([r[k] for r in rs]), np.nanstd([r[k] for r in rs]), len(rs)) for k in keys}
+/home/raghav/miniconda3/envs/myenv/lib/python3.14/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+gating     f |         ret_A  ret_shared  ret_unique |  sep_b0  sep_b1  discrim | rhoB_b1 | n
+md      0.0 | 1.000±0.000         nan       1.000 |   0.600   0.597    0.598 | 0.918 | 10
+md     0.25 | 0.835±0.002       0.341       1.000 |   0.455   0.599    0.452 | 0.918 | 10
+md      0.5 | 0.670±0.003       0.340       1.000 |   0.315   0.597    0.304 | 0.918 | 10
+md     0.75 | 0.654±0.225       0.539       1.000 |   0.120   0.599    0.130 | 0.918 | 10
+md      1.0 | 0.551±0.293       0.551         nan |     nan     nan    0.000 | 0.918 | 10
+none    0.0 | 1.000±0.000         nan       1.000 |  -0.000   0.000    0.000 | 0.918 | 10
+none   0.25 | 1.000±0.000       1.000       1.000 |   0.000  -0.000    0.000 | 0.918 | 10
+none    0.5 | 1.000±0.000       1.000       1.000 |   0.805  -0.402    0.000 | 0.516 | 10
+none   0.75 | 1.000±0.000       1.000       1.000 |   0.779  -0.194    0.000 | 0.723 | 10
+none    1.0 | 1.000±0.000       1.000         nan |     nan     nan    0.000 | 0.918 | 10
+
+recall readout S (gate own vs other), mean ± SD | after A: S_A | after B: S_A (A's memory), S_B
+md      0.0 | +0.96±0.04 | +0.94±0.06  +0.92±0.07
+md     0.25 | +0.93±0.10 | +0.52±0.19  +0.93±0.06
+md      0.5 | +0.92±0.06 | -0.01±0.22  +0.96±0.04
+md     0.75 | +0.92±0.09 | -0.32±0.33  +0.62±0.47
+md      1.0 | +0.94±0.07 | -0.65±0.42  +0.68±0.41
+none    0.0 | +0.04±0.13 | -0.12±0.18  -0.07±0.14
+none   0.25 | -0.01±0.10 | +0.05±0.12  -0.06±0.13
+none    0.5 | -0.01±0.10 | +0.00±0.12  -0.09±0.21
+none   0.75 | -0.05±0.14 | -0.02±0.14  -0.04±0.10
+none    1.0 | -0.04±0.15 | +0.07±0.15  -0.00±0.11
+saved /home/raghav/tcg/Thalamocortical_Gating_Project/figures/overlap_experiment_canonical.png
