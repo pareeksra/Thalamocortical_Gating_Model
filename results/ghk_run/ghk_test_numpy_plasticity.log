@@ -1,0 +1,73 @@
+============================================================================
+  NumPy Graupner-Brunel plasticity — regression tests
+============================================================================
+
+1. Calcium kernel amplitudes (regression guard)
+  [PASS] mechanistic bAP kernel peaks at C_BAP
+         peak 0.957000, C_BAP 0.957. Un-normalised this was ~24x too small, which is why calcium never reached theta_D.
+  [PASS] mechanistic NMDA kernel needs no normalisation (instantaneous rise)
+         no spikes -> no calcium, confirming impulses are the only source
+  [PASS] phenomenological bAP kernel peaks at BAP_SCALING
+         peak 0.956701, BAP_SCALING 0.957. The old constant tau_d/(tau_d-tau_r) left it 18% low.
+  [PASS] bAP decay time constant unchanged by the amplitude fix
+         1/e decay at 32.0 ms vs TAU_CA_DECAY = 30 ms
+
+2. A condition capable of LTP must move rho and the weight upward
+         condition {'r_pre': 800.0, 'g_exc': 40.0, 'g_inh': 2.0}
+         rho after 80 trials: [0.858 0.797 0.778 0.774 0.841 0.849]
+  [PASS] rho rises well above its 0.5 start
+         mean rho 0.816 (started 0.5)
+  [PASS] the derived weight rises with it
+         mean W 0.816 vs W(rho=0.5) = 0.500
+  [PASS] rho stays inside [0, 1]
+         range 0.774 .. 0.858
+
+3. Conditions incapable of LTP must NOT produce it
+         inhibited branch, same drive: rho [0.547 0.49  0.739 0.547 0.3   0.541]
+  [PASS] inhibited branch, same drive: rho does not rise into the LTP range
+         mean rho 0.527
+  [PASS] inhibited branch, same drive: clearly separated from the LTP-capable condition
+         LTP-capable 0.816 vs this 0.527 (gap +0.289)
+         no drive at all: rho [0.616 0.431 0.541 0.409 0.437 0.338]
+  [PASS] no drive at all: rho does not rise into the LTP range
+         mean rho 0.462
+  [PASS] no drive at all: clearly separated from the LTP-capable condition
+         LTP-capable 0.816 vs this 0.462 (gap +0.354)
+
+4. The stochastic terms must actually be active
+  [PASS] NMDA amplitude carries vesicle noise at about CV_CA
+         measured CV 0.251 over 246 single-spike trials, CV_CA = 0.3
+  [PASS] the rho update is stochastic for identical alpha inputs
+         std over 200 identical calls = 0.02123
+  [PASS] MD spike counts are Poisson-distributed, not fixed
+         mean 12.96, var 12.32, Fano 0.95 (Poisson -> 1)
+  [PASS] interneuron rates carry trial-to-trial variability
+         mean 39.78 Hz, sd 8.11 Hz (CV 0.204, CV_RATE = 0.2)
+
+5. Trial-to-trial evolution is a trajectory, not a jump or a walk
+  [PASS] rho climbs over trials rather than jumping in one step
+         first-20 mean 0.651 -> last-20 mean 0.852, largest single-trial step 0.049
+  [PASS] an undriven synapse only diffuses (no systematic climb)
+         undriven rho ends at 0.588, started 0.5
+
+============================================================================
+  PASS  mechanistic bAP kernel peaks at C_BAP
+  PASS  mechanistic NMDA kernel needs no normalisation (instantaneous rise)
+  PASS  phenomenological bAP kernel peaks at BAP_SCALING
+  PASS  bAP decay time constant unchanged by the amplitude fix
+  PASS  rho rises well above its 0.5 start
+  PASS  the derived weight rises with it
+  PASS  rho stays inside [0, 1]
+  PASS  inhibited branch, same drive: rho does not rise into the LTP range
+  PASS  inhibited branch, same drive: clearly separated from the LTP-capable condition
+  PASS  no drive at all: rho does not rise into the LTP range
+  PASS  no drive at all: clearly separated from the LTP-capable condition
+  PASS  NMDA amplitude carries vesicle noise at about CV_CA
+  PASS  the rho update is stochastic for identical alpha inputs
+  PASS  MD spike counts are Poisson-distributed, not fixed
+  PASS  interneuron rates carry trial-to-trial variability
+  PASS  rho climbs over trials rather than jumping in one step
+  PASS  an undriven synapse only diffuses (no systematic climb)
+
+  17/17 assertions passed
+============================================================================

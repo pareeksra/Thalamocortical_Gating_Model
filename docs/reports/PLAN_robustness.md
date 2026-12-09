@@ -769,8 +769,165 @@ option `ca_drive=(rev_mV, ref_mV)` in `context_circuit.run_context_protocol` (de
   mechanism and are not claimed either. Not yet run with E_Ca: the network, the ±25% sweep, and Yang
   Fig. 7c weakening.
 
+### Step 12 — GHK calcium flux, recalibrated to Yang Fig. 7b (2026-12-08)
+`experiments/ghk_calcium.py`, `results/current/ghk_calcium.json`, `figures/ghk_calcium.png`; option
+`ca_drive=('ghk', scale)` in `context_circuit` and `network_circuit` (default unchanged).
+- **Model:** with internal calcium ≈ 0 the GHK flux through NMDA receptors is ∝ V/(exp(V/k) − 1),
+  k = RT/2F = 13.36 mV. It tends to |V| at hyperpolarised V (Yang's driving force), is k at 0 mV and is
+  small only well above 0 mV. One free parameter, the scale; thresholds and kappa unchanged.
+- **Calibration (324 runs, selection rule fixed before running):** Yang Fig. 7b protocol at scale
+  0.3–2.0. **Scale 1.0 (unscaled) fits:** disinhibited branch 0 / −0.36 / +0.63 / +1.48 at
+  5 / 10 / 15 / 20 Hz (Yang's calcium: 0 / −0.26 / +0.17 / +1.05), default inhibition Δw(50 Hz) −0.47
+  (target −0.46) and no LTP to 150 Hz, medium inhibition LTP from 150 Hz (same). 0.3–0.7 break a regime;
+  1.4 and 2.0 over-depress (−0.72). Yang's thresholds carry over unchanged.
+- **Validation (100 runs). Prediction (before running): previous context partly kept at f = 0.25, lost
+  at f = 0.5; network follows the cell. Holds.**
+  - Mechanism test: shared synapses at w = 1 with strong own synapses, MD ×1 / ×1.25: 2.93 / 2.94 s above
+    θp (Yang's calcium 0.27 / 0.01). No step-10 collapse.
+  - Single cell, S current / previous: f 0: 0.94 / 0.95 (10/10); f 0.25: 0.91 / **0.50 ± 0.19** (6/10);
+    f 0.5: 0.85 / **0.01 ± 0.19** (0/10).
+  - Network (amp MD loop): f 0.25: 0.91 / **0.45 ± 0.09**; f 0.5: 0.92 / **0.01 ± 0.03**.
+- **Conclusion:** with a physical calcium flux that reproduces Yang Fig. 7b without changing his
+  thresholds, MD gating separates contexts and protects them fully when their inputs are disjoint. Inputs
+  shared by alternating contexts are re-learned by the newest context: about half of the previous context
+  is kept at 25% overlap and none at 50%, in the single cell and in the network alike. Retention with
+  shared inputs at 50% overlap (steps 9–10) came from Yang's NMDA-current calcium.
+- **Decision (2026-12-08): the default stays Yang's NMDA-current calcium** (`ca_drive='nmda'`); GHK is
+  an option (`ca_drive='ghk'`) and the sensitivity result above. A full re-run with GHK as default was
+  started and stopped at this decision; its finished part is kept in `results/ghk_run/` and
+  `figures/ghk_run/`. All regression tests passed with GHK (replication 11/11). Against Yang's calcium:
+  R2 20/20 (same), R4 readout within 0.01, inhibited-branch weakening unchanged (no number moved > 0.05),
+  specificity about the same (MD→VIP q 0.625: 3/5 gated, was 4/5). Alternation (10 seeds), previous
+  context at f = 0.25: 0.50 / 0.53 at L = 4 / 8 (Yang 0.95 / 0.94); at f = 0.5: 0.01 / −0.00 (Yang
+  0.83 / 0.79). Not run with GHK: single-switch overlap, network alternation (except step 12's 10 runs),
+  recency_cause, robustness_claims, R3, retention, network 3a/3b, Yang Fig. 7.
+
+### Step 13 — SOM at Yang's ~10 Hz, dendritic inhibition recalibrated (2026-12-09)
+`experiments/som10.py`, `results/current/som10.json`, `figures/som10.png`. Model default unchanged.
+- **Method:** SOM Poisson drive lowered until the MD-off SOM fires at 10 Hz (E* = 30.8 Hz × 2 nS, against
+  60 Hz for the canonical 31 Hz); then gGABA (SOM → dendrite, per spike) chosen from 4–16 nS by a rule
+  fixed before running (smallest value with 10/10 seeds gated and mean S, S_learn ≥ 0.85 on seeds 42–51).
+  The analysis first re-applied the rule to all 20 seeds and printed g* = 10; fixed to use the calibration
+  seeds only, so g* = 8 nS (the value the validation ran at).
+- **Prediction (before running):** E* ≈ 30–35 Hz, g* ≈ 8–12 nS; gating, S, S_learn, Fig. 7b and
+  alternation as in the canonical model. **Partly holds.**
+- **Calibration:** 4 nS 7/10 gated (S_learn 0.65); 6 nS 10/10 (S 0.85, S_learn 0.85, at the edge);
+  **8 nS 10/10 (S 0.88, S_learn 0.91)**; 10–16 nS 10/10 (S 0.90–0.91, S_learn 0.94–0.95).
+- **Validation at 8 nS:** 20 seeds 19/20 gated (canonical 20/20; seed 57's inhibited branch potentiated,
+  ρ 0.91), S 0.89, S_learn 0.88. Yang Fig. 7b: disinhibited 0 / −0.38 / +0.59 / +1.49 at 5 / 10 / 15 /
+  20 Hz (canonical 0 / −0.26 / +0.17 / +1.05); default inhibition (SOM 10 Hz) no LTP to 150 Hz, Δw −0.52 /
+  −0.58 / −0.55 at 30 / 40 / 60 Hz (Yang −0.46 at 50 Hz); SOM drive ×0.6 (4 Hz) LTP from 30–40 Hz, where
+  the canonical ×0.6 (13 Hz) and Yang's medium inhibition give LTP only from ~150 Hz.
+- **Alternation (12-s blocks, 50 Hz, 10 seeds), S current / previous:** f 0: 0.91 / 0.92 (10/10 kept);
+  f 0.25: 0.67 / 0.71 (8/10; canonical 0.90 / 0.95); f 0.5: 0.11 / 0.08 (1/10; canonical 0.92 / 0.83).
+- **Conclusion:** gating at Yang's SOM rate works if each SOM spike inhibits the dendrite twice as strongly
+  (8 nS vs 4 nS), so the mean inhibitory conductance is ~2/3 of the canonical one. Single-context gating,
+  learning and the default-inhibition Fig. 7b regime carry over. Alternation with shared inputs does not:
+  at 50% overlap neither context is recalled, and at 25% recall drops to ~0.7. So the overlap result
+  depends on the SOM regime as well as on the calcium model (steps 11–12). Not investigated why. Not
+  made canonical.
+
+### Step 14 — sparse readout: does it widen the learned-gating window? (2026-12-09)
+`experiments/sparse_readout.py`, `results/current/sparse_readout.json`, `figures/sparse_readout.png`;
+option `aff_active_frac` in `context_circuit` (default 1.0, unchanged).
+- **Method:** learned weights from the R4 readout runs (7 seeds); at readout a fixed random fraction q of
+  each pattern's 20 afferents fires (q = 1 / 0.5 / 0.25), per-synapse rate 5–80 Hz; 336 runs.
+- **Prediction (before running):** S depends on total drive q × 20 × rate, so the per-synapse window
+  widens ~1/q and the total-drive window does not move. **Wrong: sparse readout widens it more.**
+- **Result, S after learning (before learning ≤ 0.43 everywhere):**
+
+| per-synapse rate (Hz) | 5 | 10 | 15 | 20 | 30 | 40 | 60 | 80 |
+|---|---|---|---|---|---|---|---|---|
+| q = 1 (20 of 20) | 0.90 | 0.91 | 0.64 | 0.32 | 0.06 | −0.05 | −0.18 | −0.24 |
+| q = 0.5 (10 of 20) | 0.32 | 0.88 | 0.91 | 0.93 | 0.94 | 0.92 | 0.89 | 0.84 |
+| q = 0.25 (5 of 20) | 0.33 | 0.38 | 0.38 | 0.48 | 0.75 | 0.89 | 0.91 | 0.91 |
+
+  In total drive the window (S ≥ 0.8) is 100–200 Hz at q = 1 and 100–800 Hz at q = 0.5. The soma
+  fires less (max 10 Hz at q = 0.5, 80 Hz, against 29 Hz at q = 1). A likely reason, not tested: each
+  synapse's NMDA conductance saturates with its own rate, so the same total drive from fewer synapses
+  gives less conductance on the weakly weighted wrong branch.
+- **Conclusion:** with half of a pattern's synapses active, as in Yang's subset activation, learned gating
+  holds from 10 to 80 Hz per synapse (8-fold) instead of 5–10 Hz. The narrow window was a property of
+  driving every synapse of a pattern at once.
+
+### Step 15 — combined channel cross-talk, against the literature (2026-12-09)
+`experiments/crosstalk_combined.py`, `results/current/crosstalk_combined.json`,
+`figures/crosstalk_combined.png`; literature in `docs/reports/LIT_md_vip_wiring.md`.
+- **Literature:** the cell-type chain MD → VIP(L1b) → SOM → dendrite is supported in mouse PFC; the
+  channel-specific version is not. Local VIP → SOM connectivity is dense and close to random (62.5% for
+  nearby pairs), i.e. ~50% cross-talk between two channels in one neighbourhood.
+- **Method:** all three stages leak at once (`specificity_test.measure`, 10 seeds per level). VIP → SOM
+  cross is the absolute connection probability to the other channel (own 0.6), so 'uniform' (0.6) is
+  random wiring at about the measured density.
+- **Prediction (before running):** 'low' gates in every seed, 'mid' marginal, 'high' and above fail
+  (S_learn < 0.5). **Holds except 'low' (8/10).**
+
+| level (MD→VIP q; VIP→SOM; SOM→dend) | share of a SOM cell's VIP input from the other channel | gated | S | S_learn | VIP on / off (Hz) | SOM own / other (Hz) | ρ free / inh |
+|---|---|---|---|---|---|---|---|
+| specific (0.5; 0; 0) | 0% | 10/10 | 0.91 | 0.94 | 33.1 / 0.0 | 0.4 / 30.9 | 0.92 / 0.32 |
+| low (0.55; 0.0375; 0.05) | 6% | 8/10 | 0.91 | 0.79 | 23.8 / 2.7 | 1.3 / 15.7 | 0.92 / 0.40 |
+| mid (0.625; 0.075; 0.1) | 11% | 5/10 | 0.64 | 0.59 | 13.7 / 3.7 | 4.5 / 14.2 | 0.92 / 0.56 |
+| high (0.75; 0.15; 0.2) | 20% | 2/10 | 0.45 | 0.36 | 4.9 / 2.4 | 14.4 / 18.7 | 0.47 / 0.35 |
+| very_high (0.875; 0.3; 0.3) | 33% | 0/10 | 0.16 | 0.02 | 1.6 / 1.1 | 23.8 / 24.3 | 0.30 / 0.30 |
+| uniform (1.0; 0.6; 0.5) | 50% | 0/10 | 0.23 | 0.25 | 0.4 / 0.5 | 28.3 / 28.3 | 0.31 / 0.31 |
+
+  (Retention is 1.000 at every level: A's synapses stay where they were after B; uninformative here.)
+- **Conclusion (corrected 2026-12-09 after step 16's smoke test):** two failures are mixed here.
+  - Low and mid: cross VIP input silences the closed channel's SOM (31 → 16 Hz at 6%), so the inhibited
+    branch learns too (ρ_inh 0.40 → 0.56).
+  - High and above: `md_vip_frac` keeps the total MD → VIP drive constant, so spreading it over more VIP
+    cells pushes each below threshold (VIP 33 → 0.4 Hz). Both SOM channels stay at ~28 Hz, both
+    branches stay closed and nothing learns (ρ_free 0.31). That is a property of how q is defined, not
+    of cross-talk. First written up as "SOM no longer separates the channels", which is wrong for these
+    levels.
+  - Random VIP → SOM alone, with MD driving its own half of VIP, is measured cleanly in step 16 (MD → SOM
+    off): 0/5 gated, both SOM channels at 2.4 Hz, both branches potentiate (ρ 0.92 / 0.92).
+  - So at the wiring density the literature reports there is no gating, as stated, and the model needs
+    channel specificity somewhere. Possible routes (literature): channels learned by plasticity (Yang's
+    proposal), branches in different dendritic domains with SOM-subtype targeting, or control onto SOM
+    directly (tested in step 16).
+
+### Step 16 — MD control onto SOM, with random local wiring (2026-12-09)
+`experiments/md2som_control.py`, `results/current/md2som_control.json`, `figures/md2som_control.png`;
+option `md2som_cross` added to `context_circuit` (default 0 keeps the original draws).
+- **Method:** Yang Fig. 5e,f scheme. VIP → SOM random (cross 0.6 = own); MD_k drives its own half of VIP,
+  which has no channel meaning once VIP → SOM is random. MD_k also excites a fraction of the OTHER
+  channel's SOM (`md2som_frac`, `md2som_nS`). Calibration: 2 fractions × 6 weights × SOM → dendrite cross
+  0 / 0.2, 5 seeds (130 runs); rule fixed before running (smallest total MD → SOM drive with 5/5 gated, S and
+  S_learn ≥ 0.85 at SOM → dendrite 0). Validation: 20 seeds, SOM → dendrite 0.2 (10 seeds), MD → SOM
+  cross-talk 10–50% (10 seeds each), alternation (10 seeds). 221 runs.
+- **Smoke test before running:** `md_vip_frac` 1.0 (first choice for "MD → VIP without channel preference")
+  silences VIP (34 → 0.3 Hz; see step 15 correction), so it was dropped.
+- **Prediction (before running):** settings that bring the closed SOM to ~30 Hz restore gating (5/5,
+  S, S_learn ≥ 0.85), also at SOM → dendrite 0.2; MD → SOM tolerates ≥ 20% cross-talk; alternation as
+  canonical at f ≤ 0.25. **Holds for gating at SOM → dendrite 0 only.**
+- **Calibration (SOM → dendrite 0):** MD → SOM off 0/5 gated (S_learn 0.02). Gating comes back once the
+  closed SOM is at ~30 Hz: 50% targeted at 1 nS (closed SOM 29 Hz) 5/5, S 0.94, S_learn 0.92; 100% at
+  0.75 nS (32 Hz) 5/5, S_learn 0.89; stronger is no better. **Chosen: 50% at 1 nS.**
+- **Validation at 50%, 1 nS:**
+  - 20 seeds: 18/20 gated (canonical 20/20; R2 criterion ≥ 19/20 not met), S 0.90, S_learn 0.89.
+  - SOM → dendrite cross 0.2: 7/10 gated, S_learn 0.73 (canonical tolerates 0.2). At 100% targeting and
+    ≥ 1 nS the over-driven closed SOM (55–150 Hz) leaks onto the open branch and closes it (ρ_free 0.40).
+  - MD → SOM cross-talk: 10% 8/10 (S_learn 0.71), 20% 6/10 (0.69), 30% 5/10 (0.49), 50% 3/10 (0.30).
+  - Alternation, S current / previous: f 0 0.84 / 0.85 (9/10), f 0.25 0.76 / 0.82 (8/10), f 0.5 0.38 /
+    0.08 (1/10). Canonical 0.94 / 0.95, 0.90 / 0.95, 0.92 / 0.83.
+- **Conclusion:** control onto SOM does what Yang showed. It makes gating independent of the local VIP → SOM
+  wiring: with random VIP → SOM, gating goes from 0/5 to 18/20. But it does not remove the need for channel
+  specificity; it moves it. MD → SOM itself tolerates less than 10% cross-talk, about the same as VIP → SOM did,
+  and the circuit is less robust overall (18/20, SOM → dendrite 0.2 7/10, lower recall). What it buys is
+  where the specificity sits: in a long-range thalamic projection, where topographic channels are more
+  plausible than in dense local wiring, but MD → SOM in PFC is reported as weak and was not verified
+  (LIT_md_vip_wiring.md; Zhang 2025 has no MD → SOM). The previous context at f = 0.5 is lost here too, as
+  with GHK calcium (step 12) and SOM at 10 Hz (step 13): keeping it is specific to the canonical setting.
+  Not made canonical.
+
 ### Still to do
-- Which calcium model is right for these synapses decides the overlap result (step 11). Options: a GHK
-  calcium flux with recalibrated thresholds; the network and Fig. 7c with E_Ca.
+- Channel specificity: random local VIP → SOM wiring abolishes gating (step 15). MD → SOM control
+  restores it but needs MD → SOM itself channel-specific to < 10% (step 16). Untested routes: channels
+  learned by plasticity, SOM-subtype dendritic domains.
+- Keeping the previous context at 50% overlap holds only in the canonical setting: it is lost with GHK
+  calcium (step 12), SOM at 10 Hz (step 13) and MD → SOM control (step 16). Not claimed.
+- The readout window is wide with a sparse readout (step 14); the default readout still drives all
+  synapses of a pattern.
 - Step 3b is done with rate-unit context populations. A spiking context/MD loop is not built (no regime found).
 - Inhibited-branch weakening is slow at the 8 × 3-s learning length.

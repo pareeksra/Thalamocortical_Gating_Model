@@ -1,0 +1,101 @@
+WARNING    The object 'synapses' is getting deleted, but was never included in a network. This probably means that you did not store the object reference in a variable, or that the variable was not used to construct the network.
+The object was created here (most recent call only):
+  File '/home/raghav/tcg/Thalamocortical_Gating_Project/tests/test_dendritic_nmda.py', line 175, in test_voltage_dependence_and_mg
+    sy0 = Synapses(pr0, D0, model=eqs_synapse_plasticity, on_pre=on_pre_plasticity, [brian2.core.base.unused_brian_object]
+WARNING    The object 'neurongroup_1' is getting deleted, but was never included in a network. This probably means that you did not store the object reference in a variable, or that the variable was not used to construct the network.
+The object was created here (most recent call only):
+  File '/home/raghav/tcg/Thalamocortical_Gating_Project/tests/test_dendritic_nmda.py', line 172, in test_voltage_dependence_and_mg
+    D0 = NeuronGroup(1, eqs_dend, method='euler', namespace=p) [brian2.core.base.unused_brian_object]
+==============================================================================
+  Dendritic NMDA conductance
+==============================================================================
+
+1. NMDA is activated by the presynaptic event, quantitatively
+  [PASS] one presynaptic spike raises x_nmda by exactly 1
+         x_nmda peak = 1.0000
+  [PASS] x_nmda decays with tauNMDARise
+         1/e at 2.00 ms vs tauNMDARise 2.0 ms
+  [PASS] s_nmda rises only after the spike and stays bounded in [0,1]
+         pre-spike max 0.00e+00, overall max 0.4232
+
+   s_nmda vs rate -- saturation, and mean-field where it is valid
+         rate   measured  mean-field   rel err
+           20     0.5333      0.5455     2.2%
+           80     0.8252      0.8276     0.3%
+          200     0.9183      0.9231     0.5%
+          500     0.9651      0.9677     0.3%
+  [PASS] s_nmda stays bounded in [0, 1] at every rate
+         max s = 0.9651; a linear kernel would reach gNMDA*n*rate*tauDecay without bound
+  [PASS] s_nmda grows sublinearly with rate (saturating, not linear)
+         s ratios ['1.55', '1.11', '1.05'] vs rate ratios ['2.50', '2.50']
+  [PASS] mean-field closed form agrees at high rate (>=200 Hz)
+         0.5% at 200 Hz, 0.3% at 500 Hz; the larger error at 20 Hz is the mean-field approximation, not the model
+
+2-3. NMDA current voltage dependence and Mg2+ block
+        V_post    mg meas    mg pred
+           -80   0.008036   0.008036
+           -60   0.038674   0.038674
+           -40   0.166509   0.166509
+           -20   0.497997   0.497997
+             0   0.831255   0.831255
+            20   0.960726   0.960726
+  [PASS] mg_gate matches 1/(1+exp(-(V-vHalfNMDA)/vSpreadNMDA)) exactly
+  [PASS] Mg block is monotonic in voltage and spans a wide range
+         0.00804 at -80 mV -> 0.96073 at +20 mV (120x)
+
+         V rec       I meas       I pred   rel err
+        -80.00     36.28 pA     36.28 pA    0.02%
+        -60.00    131.89 pA    131.91 pA    0.01%
+        -40.00    382.73 pA    382.84 pA    0.03%
+        -20.00    559.49 pA    559.24 pA    0.04%
+          0.00      0.00 pA     -0.00 pA    0.00%
+  [PASS] summed NMDA current equals -gNMDA*sum(s)*(V-vE)*mg at every voltage
+         conductance, driving force and Mg factor all enter exactly as specified
+  [PASS] NMDA current reverses at vE_pyr (zero driving force)
+         current at V = vE = 0 mV is 0.0000 pA
+
+4-5. NMDA contributes calcium; disabling it removes the contribution
+      NMDA present    V= -11.11 mV  I_NMDA=  438.99 pA  mg=0.6692  <c>=3.9272
+      NMDA disabled   V= -51.51 mV  I_NMDA=    0.00 pA  mg=0.0736  <c>=0.0000
+  [PASS] NMDA depolarises the branch substantially
+         -51.5 -> -11.1 mV (+40.4 mV)
+  [PASS] the depolarisation opens the Mg block
+         mg 0.0736 -> 0.6692 (9.1x)
+  [PASS] with NMDA, calcium crosses theta_D; without it, it does not
+         <c> 0.0000 (no NMDA) vs 3.9272 (NMDA), theta_D = 1.0
+  [PASS] disabling NMDA removes the NMDA current entirely
+         I_NMDA = 0.000e+00 pA when gNMDA = 0
+
+6. Reproducibility under a fixed seed
+  [PASS] identical seed reproduces V, s_nmda and c bit-for-bit
+         max |dV| = 0.00e+00 mV, |ds| = 0.00e+00, |dc| = 0.00e+00
+
+7. Branch selectivity (the payoff)
+      branch 0 (inhibited)   V =  -64.18 mV  mg = 0.0280
+      branch 1 (free)        V =  -11.05 mV  mg = 0.6703
+  [PASS] inhibition keeps its branch hyperpolarised relative to the free one
+         separation +53.14 mV
+  [PASS] the Mg gate therefore differs strongly between branches
+         gate ratio 24.0x
+
+==============================================================================
+  PASS  one presynaptic spike raises x_nmda by exactly 1
+  PASS  x_nmda decays with tauNMDARise
+  PASS  s_nmda rises only after the spike and stays bounded in [0,1]
+  PASS  s_nmda stays bounded in [0, 1] at every rate
+  PASS  s_nmda grows sublinearly with rate (saturating, not linear)
+  PASS  mean-field closed form agrees at high rate (>=200 Hz)
+  PASS  mg_gate matches 1/(1+exp(-(V-vHalfNMDA)/vSpreadNMDA)) exactly
+  PASS  Mg block is monotonic in voltage and spans a wide range
+  PASS  summed NMDA current equals -gNMDA*sum(s)*(V-vE)*mg at every voltage
+  PASS  NMDA current reverses at vE_pyr (zero driving force)
+  PASS  NMDA depolarises the branch substantially
+  PASS  the depolarisation opens the Mg block
+  PASS  with NMDA, calcium crosses theta_D; without it, it does not
+  PASS  disabling NMDA removes the NMDA current entirely
+  PASS  identical seed reproduces V, s_nmda and c bit-for-bit
+  PASS  inhibition keeps its branch hyperpolarised relative to the free one
+  PASS  the Mg gate therefore differs strongly between branches
+
+  17/17 assertions passed
+==============================================================================

@@ -1,0 +1,88 @@
+==========================================================================
+  dend_IO unit tests — canonical dendritic transfer function
+==========================================================================
+
+1. Rest anchoring — v(exc=0, inh) == V_rest for all inh
+  [PASS] v(0, inh) is independent of inh and equals V_rest
+         V_rest = -69.2220 mV, max |v(0,inh) - V_rest| = 0.00e+00 mV over inh in [0, 60] nS
+
+2. Monotonicity in excitation — dv/dexc >= 0 everywhere
+  [PASS] v increases with excitation at every inhibition level
+         no decreasing segment found
+
+3a. Monotonicity in inhibition — operating domain (exc <= 5 nS)
+  [PASS] inhibition does not depolarise within the models' excitation range
+         max dv/dinh = +0.04159 mV/nS at (exc=5.00, inh=10.3); tolerance +0.05. Raw fit reached +1.46707 here.
+
+3b. Monotonicity in inhibition — full grid (characterised limitation)
+  [KNOWN-LIMIT] tanh form is not globally monotone in inhibition
+         max dv/dinh = +0.20698 mV/nS at (exc=216, inh=0.0); regression bound +0.30. Raw fit: +1.46707 (6x worse), and its resting-potential error was 29.89 mV vs 0.00 now.
+
+4. Branch ordering — disinhibited >= inhibited at equal excitation
+  [PASS] v(inh=2.19) >= v(inh=32.38) for all exc in [0, 300] nS
+         0 inversions; separation ranges +0.00 .. +57.87 mV
+
+5. Behaviour below vs above the mid-point
+    (a) each curve rises through its own mid-point
+         inh    mid_pt     spread   v(0.25m)      v(m)     v(4m)
+        0.00     22.24       9.64     -67.98    -39.81     -9.81
+        1.60     31.13      12.32     -68.28    -39.60     -9.60
+        2.19     34.41      13.48     -68.31    -39.58     -9.58
+       28.00    177.89     698.21     -67.40    -61.74    -42.43
+       32.38    202.24    1364.28     -68.13    -64.81    -52.28
+       35.00    216.81    2036.68     -68.43    -66.04    -56.77
+  [PASS] curve rises monotonically through its own mid-point at every inh
+
+    (b) at fixed excitation, more inhibition lowers the voltage
+          exc     0.00     1.60     2.19    28.00    32.38    35.00   regime
+          1.0   -69.09   -69.16   -69.16   -69.18   -69.20   -69.21   below m(0)
+          5.0   -68.18   -68.75   -68.83   -69.02   -69.11   -69.15   below m(0)
+         10.0   -65.42   -67.72   -68.02   -68.82   -69.01   -69.08   below m(0)
+         25.0   -31.44   -53.41   -57.68   -68.21   -68.68   -68.86   above m(0)
+         60.0    -9.84   -10.15   -10.90   -66.76   -67.92   -68.35   above m(0)
+        150.0    -9.81    -9.60    -9.58   -62.94   -65.96   -67.02   above m(0)  <- saturated, see 3b
+  [PASS] voltage decreases with inhibition at fixed exc <= 65 nS, both sides of m
+         reference mid-point at inh=0 is 22.24 nS; models operate below ~4 nS, so this domain is ~16x their range
+  [KNOWN-LIMIT] saturated branches (exc > 65 nS) gain slightly with inh below 2.539 nS
+         max gain +0.2100 mV across realised inhibition levels; regression bound +0.30 mV. Unreachable by these models.
+
+6. Shunting — reachable depolarisation falls as inhibition rises
+  [PASS] saturating depolarisation decreases monotonically for inh > q2-4 = 2.539 nS
+         v_max: -9.58 mV at inh=2.54  ->  -66.01 mV at inh=60  (shunting caps the achievable depolarisation)
+
+7. Actual model operating points
+    case                                               exc     inh    v_dend
+    mechanistic: branch disinhibited (Context A)     0.675    2.19    -69.18
+    mechanistic: branch inhibited   (Context A)      0.675   32.38    -69.21
+    mechanistic: baseline, both branches shut        0.000   35.00    -69.22
+    phenomenological: disinhibited branch            3.750    1.60    -68.91
+    phenomenological: inhibited branch               3.750   28.00    -69.07
+  [PASS] mechanistic Context A: disinhibited branch is the more depolarised one
+         disinhibited -69.18 mV vs inhibited -69.21 mV (separation +0.02 mV)
+         note: separation is only +0.02 mV because both branches sit far below
+         mid_point = 34.4 nS at exc = 0.675 nS. Ordering is correct;
+         magnitude is an operating-point question, not a sign question.
+
+8. The raw fit's inversion boundary no longer bites
+       inh    dv/dinh raw   dv/dinh fixed
+       3.0      +0.018565       +0.000000
+      10.0      +0.487878       +0.000000
+      20.0      +1.460394       +0.000000
+      35.0      +0.401954       +0.000000
+  [PASS] dv/dinh at exc=0 is no longer positive (was positive above inh = 2.539 nS)
+
+==========================================================================
+  PASS  v(0, inh) is independent of inh and equals V_rest
+  PASS  v increases with excitation at every inhibition level
+  PASS  inhibition does not depolarise within the models' excitation range
+  PASS  v(inh=2.19) >= v(inh=32.38) for all exc in [0, 300] nS
+  PASS  curve rises monotonically through its own mid-point at every inh
+  PASS  voltage decreases with inhibition at fixed exc <= 65 nS, both sides of m
+  PASS  saturating depolarisation decreases monotonically for inh > q2-4 = 2.539 nS
+  PASS  mechanistic Context A: disinhibited branch is the more depolarised one
+  PASS  dv/dinh at exc=0 is no longer positive (was positive above inh = 2.539 nS)
+  KNOWN-LIMIT  tanh form is not globally monotone in inhibition
+  KNOWN-LIMIT  saturated branches (exc > 65 nS) gain slightly with inh below 2.539 nS
+
+  9/9 assertions passed, 2 characterised limitation(s), 0 regressed
+==========================================================================

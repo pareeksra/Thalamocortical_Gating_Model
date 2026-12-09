@@ -67,12 +67,42 @@ SOM_NOISY_KW = dict(som_bias_pA=6.0, som_bg_E_hz=60.0, som_bg_nS=2.0)
 _CA_DF = '(vE_pyr - V_post))/tau_Ca_NMDA'
 
 
+GHK_K_MV = 13.36   # RT/(2F) at 37 C, mV: the GHK voltage scale for Ca2+
+
+
+def norm_ca_drive(ca_drive):
+    """'ghk' -> ('ghk', 1.0); None or 'nmda' (the default) -> None, Yang's NMDA current."""
+    if ca_drive == 'ghk':
+        return ('ghk', 1.0)
+    if ca_drive is None or ca_drive == 'nmda':
+        return None
+    return tuple(ca_drive)
+
+
+def ca_drive_params(p, ca_drive):
+    """Namespace entries for the calcium driving force (see run_context_protocol, ca_drive)."""
+    ca_drive = norm_ca_drive(ca_drive)
+    if ca_drive is None:
+        return
+    if ca_drive[0] == 'ghk':
+        p['ca_df_scale'] = float(ca_drive[1]); p['ghk_k'] = GHK_K_MV * mV; p['ghk_eps'] = 1e-6 * mV
+    else:
+        rev, ref = ca_drive
+        p['ca_rev'] = rev * mV; p['ca_df_scale'] = float((float(p['vE_pyr'] / mV) - ref) / (rev - ref))
+
+
 def _syn_model(eqs, nmda_plastic, ca_drive=None):
     """Synapse model string; with nmda_plastic the weight w scales gNMDA (Yang 2016).
-    With ca_drive, the calcium term's driving force (vE_pyr - V) becomes ca_df_scale*(ca_rev - V)."""
+    With ca_drive, the calcium term's driving force (vE_pyr - V) is replaced: (rev, ref) gives
+    ca_df_scale*(ca_rev - V); ('ghk', scale) gives the GHK flux with zero internal calcium,
+    ca_df_scale*V/(exp(V/ghk_k) - 1) (= ca_df_scale*ghk_k at 0 mV, -> ca_df_scale*|V| when V << 0)."""
+    ca_drive = norm_ca_drive(ca_drive)
     if ca_drive is not None:
         assert eqs.count(_CA_DF) == 1
-        eqs = eqs.replace(_CA_DF, 'ca_df_scale*(ca_rev - V_post))/tau_Ca_NMDA')
+        if ca_drive[0] == 'ghk':
+            eqs = eqs.replace(_CA_DF, 'ca_df_scale*(V_post + ghk_eps)/(exp((V_post + ghk_eps)/ghk_k) - 1))/tau_Ca_NMDA')
+        else:
+            eqs = eqs.replace(_CA_DF, 'ca_df_scale*(ca_rev - V_post))/tau_Ca_NMDA')
     if not nmda_plastic:
         return eqs
     assert eqs.count('gNMDA*s_nmda') >= 2
@@ -89,11 +119,12 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
                          overlap=0.0, n_pattern=20,
                          plastic=True, rho_init_syn=None, cue=None, record_dend=False,
                          nmda_plastic=None, synapse='yang', stim=None, md_vip_frac=None, p_vip2som_cross=None,
-                         md2som_frac=0.0, md2som_nS=0.5,
+                         md2som_frac=0.0, md2som_nS=0.5, md2som_cross=0.0,
                          som_bg_E_hz=None, som_bg_I_hz=0.0, som_bg_nS=None, som_baseline=None,
                          bap_ca_scale=None, som2dend_cross=0.0,
                          som2vip_nS=0.0, p_som2vip=0.5, som2vip_wiring='uniform', pv2pv_nS=0.0, p_pv2pv=0.5,
-                         vip2som_scale=None, stim_rates=None, plasticity_update='continuous', ca_drive=None):
+                         vip2som_scale=None, stim_rates=None, plasticity_update='continuous', ca_drive='nmda',
+                         aff_active_frac=1.0):
     """Run the analytical-plasticity epoch loop under a context schedule.
 
     schedule : list of ints (0 or 1) -- the active context for each T-second epoch.
@@ -139,10 +170,15 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
                     its own branch with probability p_som2dend_spike*(1-x) and the other branch
                     with p_som2dend_spike*x, so each SOM cell's and each branch's expected
                     synapse count is unchanged; 0 = branch-specific (default), 0.5 = uniform.
-    ca_drive        None (default): synaptic calcium is driven by the NMDA current, (E_NMDA - V) with
-                    E_NMDA = 0 mV (Yang Eq. 13). (rev_mV, ref_mV): calcium-specific driving force
+    aff_active_frac 'patterns' mode: fraction of each pattern's afferents that fire (a fixed random
+                    subset per seed; default 1.0 = all). Sparse readout test, experiments/sparse_readout.py.
+    ca_drive        'nmda' or None (default): Yang Eq. 13, calcium driven by the NMDA current,
+                    (E_NMDA - V) with E_NMDA = 0 mV. 'ghk' (= ('ghk', 1.0)): GHK calcium flux, below;
+                    reproduces Yang Fig. 7b unscaled (step 12), kept as an option (2026-12-08). (rev_mV, ref_mV): calcium-specific driving force
                     (rev_mV - V), scaled by (0 - ref_mV)/(rev_mV - ref_mV) so it equals the default at
                     V = ref_mV (2026-12-08 check of step 10, experiments/ca_driving_check.py).
+                    ('ghk', scale): GHK calcium flux, scale*V/(exp(V/13.36 mV) - 1) (step 12,
+                    experiments/ghk_calcium.py).
     plasticity_update 'continuous' is the default since 2026-12-08; results before that used 'epoch'
                     (archived in results/pre_continuous/). 'epoch' applies Yang Eqs. 32-35 afresh every
                     epoch, which erases slow drift such as inhibited-branch depression. 'continuous'
@@ -162,6 +198,10 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
     pv2pv_nS        PV -> PV GABA weight (nS), probability p_pv2pv, no self-connections.
     md2som_frac     fraction of the OTHER channel's SOM cells that MD_k excites directly
                     (Yang's scheme 2), weight md2som_nS, probability p_md2vip.
+    md2som_cross    x in [0, 0.5] (2026-12-09, experiments/md2som_control.py): of the
+                    round(md2som_frac*n_som) SOM cells MD_k targets, a fraction x lie in its OWN
+                    channel and 1-x in the other; 0 = the original channel-specific targeting
+                    (same random draws), 0.5 = no channel preference.
     Custom wiring draws from a dedicated RNG (default_rng(20000 + seed)).
     SOM baseline (2026-11-10, PLAN_robustness.md 'SOM knife-edge'):
     som_baseline    'noisy' (CANONICAL with synapse='yang'): SOM_NOISY_KW, 6 pA bias +
@@ -204,9 +244,7 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
     Returns dict(traj=[per-epoch records], summary...)."""
     seed(seed_val)
     p = dict(params)
-    if ca_drive is not None:
-        rev, ref = ca_drive
-        p['ca_rev'] = rev * mV; p['ca_df_scale'] = float((float(p['vE_pyr'] / mV) - ref) / (rev - ref))
+    ca_drive_params(p, ca_drive)
     for d in (plasticity_params, pv_params, som_params, vip_params, md_params):
         p.update(d)
     if param_overrides:
@@ -342,7 +380,12 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
         ii, jj = [], []
         for k in (0, 1):
             oth = np.arange((1 - k) * n_som, (2 - k) * n_som)
-            tgt = wrng.choice(oth, int(round(md2som_frac * n_som)), replace=False)
+            n_t = int(round(md2som_frac * n_som))
+            if not md2som_cross:
+                tgt = wrng.choice(oth, n_t, replace=False)
+            else:
+                own = np.arange(k * n_som, (k + 1) * n_som); n_own = int(round(float(md2som_cross) * n_t))
+                tgt = np.concatenate([wrng.choice(oth, n_t - n_own, replace=False), wrng.choice(own, n_own, replace=False)])
             for m in range(k * n_md, (k + 1) * n_md):
                 sel = tgt[wrng.random(len(tgt)) < p['p_md2vip']]
                 ii += [m] * len(sel); jj += sel.tolist()
@@ -390,6 +433,12 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
         n_aff = 2 * n_pattern - n_sh
         idx_A = np.arange(0, n_pattern)
         idx_B = np.arange(n_pattern - n_sh, 2 * n_pattern - n_sh)
+        aff_on = np.ones(2 * n_pattern - n_sh, bool)
+        if aff_active_frac < 1.0:   # sparse input: a fixed random subset of each pattern's afferents fires
+            mrng = np.random.default_rng(50000 + seed_val); aff_on[:] = False
+            k = int(round(aff_active_frac * n_pattern))
+            for ix in (idx_A, idx_B):
+                aff_on[mrng.choice(ix, k, replace=False)] = True
         AFF = PoissonGroup(n_aff, rates=0 * Hz)
         sb0 = Synapses(AFF, Dend, model=_syn_model(eqs_synapse_plasticity, nmda_plastic, ca_drive) + acc_eqs, on_pre=on_pre_plasticity,
                        method='heun', namespace=p)
@@ -455,7 +504,7 @@ def run_context_protocol(schedule, T=3.0, exc_rate=80.0, post_rate=10.0, gcouple
         elif input_mode == 'patterns':
             on = ctx if stim is None else stim[e]
             active = idx_A if on == 0 else (idx_B if on == 1 else np.array([], int))
-            AFF.rates = np.where(np.isin(np.arange(n_aff), active), exc_rate, 0.0) * Hz
+            AFF.rates = np.where(np.isin(np.arange(n_aff), active) & aff_on, exc_rate, 0.0) * Hz
         for sb in (sb0, sb1):
             sb.ad_acc = 0 * second; sb.ap_acc = 0 * second
         n_s0, n_v0, n_p0, n_y0 = m_som.num_spikes, m_vip.num_spikes, m_pv.num_spikes, m_pyr.num_spikes

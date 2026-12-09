@@ -1,5 +1,17 @@
 # Thalamocortical Gating & Cognitive Flexibility Model
 
+> **Status 2026-12-09:** three assumptions tested (`docs/reports/PLAN_robustness.md` steps 13–15).
+> (1) SOM at Yang's 10 Hz gates with twice the inhibition per SOM spike (gGABA 8 nS; 19/20 seeds, S 0.89),
+> but alternation with shared inputs fails there (f = 0.5: 0.11 / 0.08); default stays ~30 Hz. (2) A sparse
+> readout (half of a pattern's synapses, `aff_active_frac=0.5`) widens learned gating from 5–10 to 10–80 Hz
+> per synapse. (3) The literature supports the MD → VIP → SOM → dendrite chain but not channel-specific
+> VIP → SOM wiring (~50% cross-talk; `docs/reports/LIT_md_vip_wiring.md`); with all stages leaking at that
+> level the model does not gate (0/10), and it tolerates only ~6%. This is the main open problem.
+> (4) MD control onto SOM (Yang Fig. 5 scheme, step 16): with random VIP → SOM, gating goes from 0/5 to 18/20
+> (MD → SOM to half the closed channel's SOM, 1 nS), but MD → SOM must itself be channel-specific to < 10%
+> (8/10 gated at 10% cross-talk, 3/10 at 50%). Correction to step 15: from MD → VIP q 0.75 its levels fail
+> because the diluted MD drive leaves VIP silent, not by cross-talk.
+>
 > **Status 2026-12-08:** the plasticity update now carries each synapse's state across epochs
 > (`plasticity_update='continuous'`, default). The old per-epoch closed-form update erased slow
 > depression. With the fix, the inhibited branch weakens with learning time (Yang Fig. 7c; w 0.81 after
@@ -12,8 +24,11 @@
 > inputs depends on the calcium model (steps 10–11): with Yang's NMDA-current calcium both are kept up to
 > f = 0.5, because a fully disinhibited branch sits near 0 mV and weak shared synapses lose driving force.
 > With a calcium-specific driving force (E_Ca = +120 mV) the previous context is half kept at f = 0.25 and
-> lost at f = 0.5. Gating, learning and retention with disjoint inputs hold under both.
-> Details: `docs/reports/PLAN_robustness.md` steps 8–11; old outputs in `results/pre_continuous/`.
+> lost at f = 0.5. Gating, learning and retention with disjoint inputs hold under both. A GHK calcium flux
+> (`ca_drive='ghk'`) reproduces Yang Fig. 7b with his thresholds unchanged and gives the same answer as the
+> linear one (previous context 0.50 at f = 0.25, 0.01 at f = 0.5, single cell and network). The default stays
+> Yang's NMDA-current calcium; GHK results are in `results/ghk_run/` and `results/current/ghk_calcium.json`.
+> Details: `docs/reports/PLAN_robustness.md` steps 8–12; old outputs in `results/pre_continuous/`.
 >
 > **Status 2026-11-19:** every reproducible Yang 2016 figure is reproduced from our model
 > (`notebooks/yang_replication.ipynb`, `docs/reports/Yang2016_replication.pdf`), including Figs. 3–6

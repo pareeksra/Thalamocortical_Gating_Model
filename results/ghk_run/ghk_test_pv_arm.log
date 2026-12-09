@@ -1,0 +1,55 @@
+==========================================================================
+  MD -> PV -> soma inhibitory arm
+==========================================================================
+
+1. PV baseline with no MD drive at all
+  [PASS] PV has a non-zero tonic baseline
+         20.87 Hz with background drive vs 0.00 Hz without it
+  [PASS] the baseline is physiological, not saturated
+         20.87 Hz (fast-spiking cortical interneurons rest around 5-20 Hz)
+
+2. PV response across the MD operating range
+         MD (Hz):      0       5      20      25      40
+         PV (Hz):   20.8    30.3    74.0    92.4   148.7
+  [PASS] PV rate increases monotonically with MD drive
+         no decreasing segment
+  [PASS] the response is graded, not a step
+         20.8 -> 30.3 -> 74.0 Hz over MD 0/5/20
+  [PASS] PV stays below the 200 Hz ceiling across the operating range
+         max 148.7 Hz at MD = 40 Hz
+  [PASS] MD->PV has a measurable effect (>=5x from rest to 40 Hz MD)
+         20.8 Hz at rest -> 148.7 Hz at MD 40
+
+3. Does PV actually suppress the pyramidal cell?
+         PV active at 91.5 Hz
+         pyramidal rate: 420.7 Hz without PV -> 126.3 Hz with PV
+  [PASS] PV inhibition reduces pyramidal firing
+         suppression 70.0%
+  [PASS] the suppression is substantial (>10%)
+         420.7 -> 126.3 Hz
+
+4. The PV/VIP architectural asymmetry must be unchanged
+         p_md2pv    = 0.5    (expected 0.5)
+         p_md2vip   = 0.3    (expected 0.3)
+         gAMPA_pv   = 0.12   (expected 0.12)
+         gAMPA_vip  = 0.5    (expected 0.5)
+         n_md       = 50.0   (expected 50)
+  [PASS] p, n and g are untouched by the PV fix
+         many weak contacts to PV (p=0.5, g=0.12 nS) vs fewer strong to VIP (p=0.3, g=0.5 nS)
+  [PASS] the aggregate p*n*g asymmetry is preserved
+         PV 3.0 nS vs VIP 7.5 nS -- unchanged from before the fix
+
+==========================================================================
+  PASS  PV has a non-zero tonic baseline
+  PASS  the baseline is physiological, not saturated
+  PASS  PV rate increases monotonically with MD drive
+  PASS  the response is graded, not a step
+  PASS  PV stays below the 200 Hz ceiling across the operating range
+  PASS  MD->PV has a measurable effect (>=5x from rest to 40 Hz MD)
+  PASS  PV inhibition reduces pyramidal firing
+  PASS  the suppression is substantial (>10%)
+  PASS  p, n and g are untouched by the PV fix
+  PASS  the aggregate p*n*g asymmetry is preserved
+
+  10/10 assertions passed
+==========================================================================

@@ -1,0 +1,16 @@
+SOM rate (MD-off channel) vs Poisson drive: [(15, np.float64(2.6)), (20, np.float64(4.5)), (25, np.float64(6.8)), (30, np.float64(9.5)), (35, np.float64(12.6)), (40, np.float64(15.9)), (45, np.float64(19.5)), (50, np.float64(23.3))] -> E* = 30.8
+g  4 nS: gated 7/10 free 0.918 inh 0.451 S +0.76 S_learn +0.65 ret 1.000 SOM on/off 0.1/10.1 
+g  6 nS: gated 10/10 free 0.918 inh 0.259 S +0.85 S_learn +0.85 ret 1.000 SOM on/off 0.1/10.1 
+g  8 nS: gated 10/10 free 0.918 inh 0.273 S +0.88 S_learn +0.91 ret 1.000 SOM on/off 0.1/10.1 OK
+g 10 nS: gated 10/10 free 0.918 inh 0.285 S +0.90 S_learn +0.94 ret 1.000 SOM on/off 0.1/10.1 OK
+g 12 nS: gated 10/10 free 0.918 inh 0.295 S +0.90 S_learn +0.94 ret 1.000 SOM on/off 0.1/10.1 OK
+g 16 nS: gated 10/10 free 0.918 inh 0.310 S +0.91 S_learn +0.95 ret 1.000 SOM on/off 0.1/10.1 OK
+chosen g* = 8 (stored: 8 )
+validated at g = [8] nS
+VALIDATE 20 seeds: gated 19/20 free 0.918 inh 0.309 S +0.89 S_learn +0.88 ret 1.000
+Fig 7b disinhibited: {5: np.float64(-0.0), 10: np.float64(-0.38), 15: np.float64(0.59), 20: np.float64(1.49), 30: np.float64(1.65), 40: np.float64(1.7), 60: np.float64(1.73), 80: np.float64(1.75), 150: np.float64(1.75)}
+Fig 7b SOM drive x0.6 (SOM 4.0 Hz): {5: np.float64(0.0), 10: np.float64(-0.0), 15: np.float64(-0.46), 20: np.float64(-0.37), 30: np.float64(0.07), 40: np.float64(0.3), 60: np.float64(0.63), 80: np.float64(0.9), 150: np.float64(1.33)}
+Fig 7b SOM drive x1.0 (SOM 10.1 Hz): {5: np.float64(0.0), 10: np.float64(-0.0), 15: np.float64(-0.0), 20: np.float64(-0.1), 30: np.float64(-0.52), 40: np.float64(-0.58), 60: np.float64(-0.55), 80: np.float64(-0.5), 150: np.float64(-0.33)}
+alternation f 0.0: S cur +0.91 prev +0.92 +- 0.09 kept 10/10
+alternation f 0.25: S cur +0.67 prev +0.71 +- 0.28 kept 8/10
+alternation f 0.5: S cur +0.11 prev +0.08 +- 0.27 kept 1/10

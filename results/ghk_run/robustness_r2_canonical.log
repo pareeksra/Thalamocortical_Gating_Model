@@ -1,0 +1,74 @@
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+('soma', 42, 0.1) {'kind': 'soma', 'seed': 42, 'pyr': np.float64(11.5), 'cv': 1.031, 'pv': np.float64(52.233), 'rho0': 0.91, 'rho1': 0.325, 'wall_s': 23.0}
+('soma', 43, 0.1) {'kind': 'soma', 'seed': 43, 'pyr': np.float64(10.667), 'cv': 1.393, 'pv': np.float64(45.208), 'rho0': 0.909, 'rho1': 0.332, 'wall_s': 26.8}
+('soma', 44, 0.1) {'kind': 'soma', 'seed': 44, 'pyr': np.float64(8.833), 'cv': 0.959, 'pv': np.float64(49.267), 'rho0': 0.91, 'rho1': 0.331, 'wall_s': 29.5}
+('gating', 42, 0.1) {'kind': 'gating', 'seed': 42, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.298, 'wall_s': 76.9}
+('gating', 49, 0.1) {'kind': 'gating', 'seed': 49, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.325, 'wall_s': 77.6}
+('gating', 46, 0.1) {'kind': 'gating', 'seed': 46, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.302, 'wall_s': 78.0}
+('gating', 47, 0.1) {'kind': 'gating', 'seed': 47, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.33, 'wall_s': 78.5}
+('gating', 59, 0.1) {'kind': 'gating', 'seed': 59, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.321, 'wall_s': 78.8}
+('gating', 52, 0.1) {'kind': 'gating', 'seed': 52, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.333, 'wall_s': 80.0}
+('gating', 61, 0.1) {'kind': 'gating', 'seed': 61, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.33, 'wall_s': 81.8}
+('gating', 43, 0.1) {'kind': 'gating', 'seed': 43, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.324, 'wall_s': 82.8}
+('gating', 50, 0.1) {'kind': 'gating', 'seed': 50, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.328, 'wall_s': 83.3}
+('gating', 45, 0.1) {'kind': 'gating', 'seed': 45, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.325, 'wall_s': 83.6}
+('gating', 57, 0.1) {'kind': 'gating', 'seed': 57, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.28, 'wall_s': 83.8}
+('gating', 48, 0.1) {'kind': 'gating', 'seed': 48, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.329, 'wall_s': 86.5}
+('gating', 54, 0.1) {'kind': 'gating', 'seed': 54, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.31, 'wall_s': 87.7}
+('gating', 60, 0.1) {'kind': 'gating', 'seed': 60, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.307, 'wall_s': 90.1}
+('gating', 44, 0.1) {'kind': 'gating', 'seed': 44, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.315, 'wall_s': 89.8}
+('gating', 55, 0.1) {'kind': 'gating', 'seed': 55, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.318, 'wall_s': 90.7}
+('gating', 53, 0.1) {'kind': 'gating', 'seed': 53, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.33, 'wall_s': 98.7}
+('gating', 58, 0.1) {'kind': 'gating', 'seed': 58, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.327, 'wall_s': 99.4}
+('gating', 56, 0.1) {'kind': 'gating', 'seed': 56, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.316, 'wall_s': 100.2}
+('gating', 51, 0.1) {'kind': 'gating', 'seed': 51, 'dt_ms': 0.1, 'rho_free': 0.918, 'rho_inh': 0.324, 'wall_s': 102.5}
+('dt', 43, 0.05) {'kind': 'dt', 'seed': 43, 'dt_ms': 0.05, 'rho_free': 0.918, 'rho_inh': 0.322, 'wall_s': 151.0}
+('dt', 44, 0.05) {'kind': 'dt', 'seed': 44, 'dt_ms': 0.05, 'rho_free': 0.918, 'rho_inh': 0.313, 'wall_s': 154.2}
+('dt', 42, 0.05) {'kind': 'dt', 'seed': 42, 'dt_ms': 0.05, 'rho_free': 0.918, 'rho_inh': 0.299, 'wall_s': 164.4}
+{
+ "gated": "20/20",
+ "gating_pass": true,
+ "dt_max_delta": [
+  0.00030768570020134334,
+  0.0012861602240989423,
+  0.0025274560291858594
+ ],
+ "dt_pass": true,
+ "soma_hz": [
+  11.5,
+  10.666666666666666,
+  8.833333333333334
+ ],
+ "soma_cv": [
+  1.0306885253795606,
+  1.39305269144825,
+  0.9592576896063165
+ ],
+ "soma_pass": true
+}
+rho_free mean 0.918 [0.918, 0.918]  rho_inh mean 0.319 [0.280, 0.333]

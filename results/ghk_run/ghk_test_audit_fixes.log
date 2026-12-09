@@ -1,0 +1,32 @@
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+
+[1] SOM phase initialisation
+  [PASS] analytic period matches ~30 Hz  30.01 Hz
+  [PASS] sync: all 20 cells spike at identical times (legacy lockstep reproduced)  580 spikes / 29 times
+  [PASS] random: spike times are (almost) all distinct  542/602 unique
+  [PASS] even: spike times all distinct  
+  [PASS] steady-state rate preserved (median ISI random vs sync < 0.1 ms apart)  sync ISI 33.20 ms, random ISI 33.20 ms
+  [PASS] random: max population inter-spike gap << sync gap  sync max gap 33.2 ms, random 5.5 ms
+  [PASS] random phases reproducible for the same seed  
+  [PASS] random phases differ across seeds  
+
+[2] Phase init leaves the global RNG stream untouched
+  [PASS] identical connectivity after sync vs random init  
+  [PASS] identical next global numpy draw  
+
+[3] Edge cases
+  [PASS] sub-rheobase: voltages finite and below threshold  
+  [PASS] unknown mode raises ValueError  
+
+[5] Analytical plasticity update (src/v2/plasticity.py)
+  [PASS] silent synapse (alpha=0) holds rho exactly  
+  [PASS] w0=0 matches Yang printed form (ad=0.9751, ap=0.0, rho=0.5)  
+  [PASS] w0=0 matches Yang printed form (ad=2.9693, ap=2.8637, rho=0.5)  
+  [PASS] w0=0 matches Yang printed form (ad=1.5, ap=0.4, rho=0.8)  
+  [PASS] w0=0 matches Yang printed form (ad=3.0, ap=0.0, rho=0.92)  
+  [PASS] rho update invariant to (w0, w1) when w0 != 0  0.776600 vs 0.776600
+  [PASS] w_post = w0 + (w1-w0) rho_new  
+  [PASS] depression-only lowers rho  
+  [PASS] potentiation-dominated raises rho  
+
+ALL PASSED

@@ -68,7 +68,8 @@ def job(seed):
     CC.ContinuousYangUpdate = Probe
     t0 = time.time()
     sch = schedule(L)
-    r = CC.run_context_protocol(sch, T=3.0, input_mode='patterns', overlap=F, inhibition=True, seed_val=seed)
+    r = CC.run_context_protocol(sch, T=3.0, input_mode='patterns', overlap=F, inhibition=True, seed_val=seed,
+                                ca_drive='nmda')   # a study of Yang's calcium (pinned 2026-12-08)
     n = len(sch)
     assert len(log) == 2 * n, len(log)
     br = {b: {k: [log[2 * e + b][k] for e in range(n)] for k in log[0]} for b in (0, 1)}
@@ -99,7 +100,7 @@ def job_test(seed, ao_rho, md_scale):
     A = np.arange(0, n_pat); B = np.arange(n_pat - n_sh, 2 * n_pat - n_sh)
     sh = np.intersect1d(A, B); ao = np.setdiff1d(A, B)
     r0 = np.full(n_aff, 1 / 3); r0[ao] = ao_rho
-    r = CC.run_context_protocol([0], T=3.0, input_mode='patterns', overlap=F, inhibition=True, seed_val=seed,
+    r = CC.run_context_protocol([0], T=3.0, input_mode='patterns', overlap=F, inhibition=True, seed_val=seed, ca_drive='nmda',
                                 md_on_rate=25.0 * md_scale, rho_init_syn=(r0, np.full(n_aff, 1 / 3)), record_dend=True)
     assert list(r['idx_A']) == A.tolist() and list(r['idx_B']) == B.tolist()
     t = r['traj'][0]; g = log[0]

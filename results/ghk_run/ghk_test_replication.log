@@ -1,0 +1,18 @@
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+WARNING    'iBaseline_som' is an internal variable of group 'neurongroup_3', but also exists in the group-specific namespace with the value 21.32 * pamp. The internal variable will be used. [brian2.groups.group.Group.resolve.resolution_conflict]
+
+Fast checks
+  [PASS] F1 SOM baseline 25-40 Hz  (30.2 Hz)
+  [PASS] F1 SOM stays in the 15-112 Hz gating window at +/-25% of bias, input rate, input weight  (16.6-42.1 Hz)
+  [PASS] F2 V1 g_1/2 within 20% of Yang at g_inh=0 nS  (24.9 vs 22.2 nS)
+  [PASS] F2 V1 g_1/2 within 20% of Yang at g_inh=2 nS  (33.6 vs 33.4 nS)
+  [PASS] F2 V1 g_1/2 within 20% of Yang at g_inh=6 nS  (52.9 vs 55.6 nS)
+  [PASS] F3 gating: rho_free > 0.9  (0.918)
+  [PASS] F3 gating: rho_inh 0.25-0.35  (0.298)
+  [PASS] F3 MD-on SOM silenced (< 2 Hz), baseline SOM 25-40 Hz  (0.3 / 30.9 Hz)
+  [PASS] F4 retention with silent inputs >= 0.99  (1.000)
+  [PASS] F5 Fig. 5 gating selectivity S > 0.8 (seed 42)  (1.00)
+  [PASS] F6 tests/test_audit_fixes.py  (ALL PASSED)
+
+11/11 checks passed (139 s)

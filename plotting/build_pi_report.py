@@ -22,6 +22,9 @@ revised for the re-runs on it (docs/reports/PLAN_robustness.md steps 8, 8b, 9). 
 result that uses plasticity was re-run on it the same day (step 9, second round), and the
 seed split at 50% overlap was traced to its mechanism (step 10, section 8), which turned out to
 depend on Yang's calcium model (step 11).
+2026-12-09: three assumptions tested (PLAN_robustness steps 13-15): SOM at Yang's 10 Hz and a sparse
+readout (section 6), combined channel cross-talk against the literature (section 8, step 1); MD control onto
+SOM with random local wiring (step 16, section 8 step 1).
 
 Sources: README.md, docs/reports/PROJECT_STORY.md, REPAIR_LOG.md, AUDIT_2026-11-01.md,
 MODEL_STATUS_2026-11-04.md, PLAN_robustness.md, PAPER_COMPARISON.md and the FINDING_* files.
@@ -38,7 +41,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 PROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(PROOT, 'docs', 'meetings')
 GDRIVE_PATH = r'G:\My Drive\Progress_Report.docx'
-TODAY = '8 December 2026'
+TODAY = '9 December 2026'
 
 doc = Document()
 doc.styles['Normal'].font.name = 'Calibri'
@@ -261,7 +264,8 @@ bullets([
     "at 50%; 32/32 parameter changes at 25%). With a calcium-specific driving force, the previous context is half "
     "kept at 25% (0.45–0.48) and lost at 50% (0.02–0.13). From 75% overlap the latest context wins.",
     "Learning changes behaviour: after learning, the cell responds to a pattern only when that "
-    "pattern’s context gate is open (selectivity 0.86–0.89, from ≈ 0 before) — Yang Fig. 7d,e.",
+    "pattern’s context gate is open (selectivity 0.86–0.89, from ≈ 0 before) — Yang Fig. 7d,e. With half of "
+    "a pattern’s synapses active at readout, as in Yang’s experiments, this holds from 10 to 80 Hz per synapse (§6).",
     "Every reproducible figure of Yang 2016 is reproduced from our model (13 match: Figs. 2–7 and "
     "Supp. Figs. 1–6, including Fig. 3 on a spiking neuron with 10–30 dendrites and Figs. 4–6 with Yang’s "
     "rate model refit to our neuron), plus Zhang’s wiring — §4. With the corrected update the inhibited "
@@ -276,15 +280,21 @@ sp('What we can claim today.', "MD gating decides where learning happens and is 
    "up to 50% shared inputs in alternation; with a calcium-specific driving force, half at 25% and none at 50%. "
    "Protection against forgetting comes from input sparsity, not from "
    "inhibition itself.")
-sp('What we can not claim (yet).', "That MD gating prevents forgetting in general (after a single switch "
+sp('What we can not claim (yet).', "That the circuit works without a channel-specific projection somewhere (local "
+   "VIP→SOM, or MD→SOM; §8 steps 1, 16); "
+   "that MD gating prevents forgetting in general (after a single switch "
    "the old memory is only partly kept at 25% overlap and lost at 50%; from 75% the latest context wins "
    "even with alternation); results with 3-s blocks (they depend on when pending synapses consolidate); "
    "that the network results hold at biological recurrence strength "
    "(our recurrent weights are guesses); the learning results at Yang’s network scale (~3000 neurons; "
    "his network figures are reproduced with a rate model, not with learning spiking cells).")
-sp('Main open points.', "Which calcium model is right for these synapses: it decides how much of an old "
-   "memory with shared inputs survives (§8, steps 10–11); learned gating shows only for readout drive ≤ 15 Hz per synapse; the branch-specific MD→VIP channels are our assumption; SOM "
-   "must fire at ≈ 30 Hz against Yang’s ≈ 10 Hz.")
+sp('Main open points.', "The biggest: the model needs channel specificity that the anatomy does not show. Local "
+   "VIP→SOM wiring is dense and near-random, and with random VIP→SOM the model does not gate (0/5). Adding MD "
+   "input directly onto SOM, as in Yang’s Fig. 5, restores gating (18/20), but only if MD→SOM is itself "
+   "channel-specific to within 10% (§8 step 1). Second: which calcium model "
+   "is right for these synapses, which decides how much of an old memory with shared inputs survives (§8, steps "
+   "10–12). Third: SOM can fire at Yang’s 10 Hz if each SOM spike inhibits the dendrite twice as strongly; "
+   "single-context gating and learning then hold, but alternation with shared inputs fails (§6).")
 sp('Network alternation (§8, step 4a).', NET_ALT_STAND[0].upper() + NET_ALT_STAND[1:] + '.')
 
 # ===========================================================================
@@ -563,6 +573,30 @@ p("Reading: at 25% overlap both contexts are kept under every change. At 50% ove
   "result was the opposite (previous context lost at 50% in 30 of 32 changes); that came from the update "
   "erasing the slow depression of shared synapses (§3.5). This sweep uses Yang’s calcium model; with a "
   "calcium-specific driving force the previous context is lost at 50% at baseline (§8, step 11).")
+sp('SOM at Yang’s 10 Hz (9 December).', "The canonical SOM rate (≈ 30 Hz) is three times Yang’s. We lowered "
+   "SOM’s noisy drive until it fires at 10 Hz (30.8 instead of 60 Hz input) and chose the inhibition per SOM spike "
+   "onto the dendrite by a rule fixed beforehand (smallest value that gates 10/10 seeds with S and learned S ≥ 0.85): "
+   "8 nS, twice the canonical 4 nS, so the mean inhibition is about two-thirds of the canonical one. On 20 seeds "
+   "gating holds in 19 (canonical 20/20; in one seed the inhibited branch potentiated), S 0.89, learned S 0.88. "
+   "Yang Fig. 7b matches for the disinhibited branch and for default inhibition (no potentiation up to 150 Hz, "
+   "Δw ≈ −0.55 at 40–60 Hz against Yang’s −0.46 at 50 Hz); with weaker inhibition (SOM 4 Hz) potentiation starts "
+   "at 30–40 Hz, earlier than in Yang’s medium-inhibition curve. Alternation with shared inputs fails: recall "
+   "current / previous 0.67 / 0.71 at 25% overlap and 0.11 / 0.08 at 50% (canonical 0.90 / 0.95 and 0.92 / 0.83); "
+   "with disjoint inputs both are kept (0.91 / 0.92). We have not found why. The canonical model keeps SOM at ≈ 30 Hz.")
+figure('figures/som10.png', 'SOM at 10 Hz: (a) SOM rate against its noisy drive; (b) gating and selectivity against '
+       'inhibition per SOM spike (seeds 42–51; chosen 8 nS); (c) Yang Fig. 7b protocol (dashed: canonical); '
+       '(d) alternation at 12-s blocks, canonical (black) and SOM 10 Hz (red), current (solid) and previous (dashed).', 6.6)
+sp('A sparse readout (9 December).', "Learned gating showed only for readout drive ≤ 15 Hz per synapse, "
+   "because we drove all 20 synapses of a pattern at once and an open gate then makes any branch plateau. Yang "
+   "activated a subset of a pathway. With a fixed random half of each pattern’s synapses active, on the same "
+   "learned weights, learned S is 0.88–0.94 from 10 to 80 Hz per synapse (all 20 active: 0.90 at 5–10 Hz, 0.06 at "
+   "30 Hz); with a quarter active, 0.89–0.91 from 40 to 80 Hz. Before learning S ≤ 0.43 everywhere. We predicted "
+   "that the window would simply scale with the total drive; it widens more than that (total drive 100–800 Hz "
+   "with half the synapses against 100–200 Hz with all), probably because each synapse’s NMDA conductance "
+   "saturates with its own rate (not tested).")
+figure('figures/sparse_readout.png', 'Sparse readout: learned selectivity against (a) the rate per active synapse '
+       'and (b) the total drive, with all, half or a quarter of each pattern’s 20 synapses active (7 seeds; dotted: '
+       'before learning).', 6.6)
 
 # ===========================================================================
 h1('7. Context experiments (learn A, then B), single cell')
@@ -600,11 +634,56 @@ figure('figures/alternation_experiment_canonical.png',
 h1('8. Towards a network')
 sp('Step 1: how branch-specific must the MD→VIP→SOM→dendrite channels be?', "Each stage was mixed from "
    "specific to uniform. SOM→dendrite tolerates 20% wrong-branch synapses; VIP→SOM tolerates 7.5% at "
-   "the canonical weight ×0.25 (20% at ×0.1); MD→VIP must respect the channel. So the one requirement "
-   "on the anatomy is a channel-specific MD→VIP projection.")
+   "the canonical weight ×0.25 (20% at ×0.1); MD→VIP must respect the channel. Tested one stage at a time, "
+   "the strictest requirement looked like a channel-specific MD→VIP projection; tested together and against the "
+   "anatomy (below), VIP→SOM is the problem.")
 figure('figures/specificity_test_canonical.png', 'Step 1 on the canonical model (VIP→SOM ×0.25; re-run 8 December on the continuous update, unchanged): '
        'gating and learning as each stage of the channel is mixed. SOM→dendrite tolerates 20%, VIP→SOM 7.5%; '
        'MD→VIP spill-over of 25% already loses one seed in five.', 6.4)
+p("What the anatomy says (literature check, 9 December, docs/reports/LIT_md_vip_wiring.md). The cell-type chain "
+  "MD → VIP (layer 1b) → SOM → dendrite is supported in mouse prefrontal cortex. Channel-specific wiring is not: "
+  "MD subpopulations and context-selective MD cells make channels plausible at the MD end, but local VIP→SOM "
+  "connectivity is dense and close to random (62.5% for nearby pairs), so two channels in one neighbourhood "
+  "would cross-talk about 50%.")
+p("All three stages leaking together (10 seeds per level). ‘Cross’ is the share of a SOM cell’s VIP input that "
+  "comes from the other channel; ‘uniform’ is random wiring at the measured density:")
+table(['level', 'MD→VIP q', 'VIP→SOM cross', 'SOM→dendrite cross', 'gated', 'learned S', 'SOM, MD-on / MD-off channel'],
+      [['specific', '0.5', '0%', '0', '10/10', '0.94', '0.4 / 30.9 Hz'],
+       ['low', '0.55', '6%', '0.05', '8/10', '0.79', '1.3 / 15.7 Hz'],
+       ['mid', '0.625', '11%', '0.1', '5/10', '0.59', '4.5 / 14.2 Hz'],
+       ['high', '0.75', '20%', '0.2', '2/10', '0.36', '14.4 / 18.7 Hz'],
+       ['very high', '0.875', '33%', '0.3', '0/10', '0.02', '23.8 / 24.3 Hz'],
+       ['uniform (literature)', '1.0', '50%', '0.5', '0/10', '0.25', '28.3 / 28.3 Hz']])
+p("Reading: two failures are mixed in this table. At the low and mid levels, cross VIP input silences the closed "
+  "channel’s SOM (6% already halves it, 31 → 16 Hz) and both branches learn. From the high level on, the way we "
+  "spread MD→VIP (total drive held constant) leaves each VIP cell below threshold, VIP falls silent, both SOM "
+  "channels stay on and nothing learns; we first misread this as the channels merging. Measured cleanly (below), "
+  "random VIP→SOM alone silences both SOM channels (2.4 Hz) and both branches learn: 0 of 5 seeds gate. Either "
+  "way, at the wiring density measured in slices nothing is gated.")
+figure('figures/crosstalk_combined.png', 'Step 1, all stages together: (a) gating and selectivity against the '
+       'cross-talk level; (b) SOM rate of the open and closed channel.', 6.6)
+sp('Step 16: MD control onto SOM.', "In Yang’s Fig. 5 the control also reaches SOM directly: VIP inhibition is then "
+   "near-uniform and the selectivity comes from which SOM cells the control keeps active. We made the local wiring "
+   "random (VIP→SOM at the measured density; MD drives half the VIP cells, which then has no channel meaning) and "
+   "let each MD channel excite the SOM cells of the other branch, the one to keep closed. The MD→SOM strength was "
+   "chosen by a rule fixed beforehand. Prediction: gating returns once the closed SOM is back at ≈ 30 Hz; MD→SOM "
+   "tolerates at least 20% cross-talk.")
+table(['condition', 'gated', 'S', 'learned S'],
+      [['random VIP→SOM, no MD→SOM', '0/5', '0.15', '0.02'],
+       ['+ MD→SOM (half the closed SOM, 1 nS), 20 seeds', '18/20', '0.90', '0.89'],
+       ['  … and 20% of SOM→dendrite synapses on the wrong branch', '7/10', '0.84', '0.73'],
+       ['  … with 10% / 20% / 30% / 50% of MD→SOM onto the wrong channel', '8 / 6 / 5 / 3 of 10', '0.85 / 0.65 / 0.60 / −0.05', '0.71 / 0.69 / 0.49 / 0.30']])
+p("Reading: the first prediction holds, the second does not. Control onto SOM makes gating independent of the "
+  "local VIP→SOM wiring, as Yang showed, but it moves the need for channel specificity instead of removing it: "
+  "MD→SOM must itself be channel-specific to within about 10%, as VIP→SOM had to be, and the circuit is a little "
+  "less robust (18/20; 20% SOM→dendrite cross-talk 7/10). The gain is where the specificity sits: in a long-range "
+  "thalamic projection, where topographic channels are more plausible than in dense local wiring. But MD→SOM in "
+  "prefrontal cortex is reported as weak (not verified) and Zhang’s model has none. In alternation the previous "
+  "context is kept at 25% overlap (0.82) and lost at 50% (0.08), as with GHK calcium and with SOM at 10 Hz. We do "
+  "not make this the default.")
+figure('figures/md2som_control.png', 'Step 16: (a, b) selectivity against MD→SOM strength with random VIP→SOM, '
+       'SOM→dendrite specific or 20% mixed (dotted: no MD→SOM); (c) cross-talk in MD→SOM itself; (d) alternation, '
+       'canonical (black) and random local wiring with MD→SOM (red).', 6.6)
 sp('Step 2: Zhang’s other connections.', "SOM→VIP is compatible with gating when weak (≲ 0.1 nS, a "
    "quarter of the MD drive), within-channel (any strength tested), or opposed by stronger MD. PV→PV has "
    "no effect on gating or learning.")
@@ -699,12 +778,29 @@ p("Reading: the prediction holds. With a calcium-specific driving force a weak s
   "inputs until that is settled.")
 figure('figures/ca_driving_check.png', 'Step 11: (a) potentiation time of a weak shared synapse on a branch whose own '
        'synapses are strong, by calcium model; (b, c) recall of the previous and current context against overlap.', 6.6)
+sp('Step 12: a GHK calcium flux.', "The physical calcium flux through NMDA receptors (GHK, internal calcium ≈ 0) "
+   "behaves like Yang’s driving force at hyperpolarised voltages and differs only near 0 mV. With one free scale, "
+   "chosen by a rule fixed beforehand, the unscaled flux reproduces Yang Fig. 7b with his thresholds unchanged "
+   "(disinhibited branch: depression at 10 Hz, potentiation from 15 Hz; default inhibition: Δw −0.47 at 50 Hz, "
+   "no potentiation). Recall at 12-s blocks, current / previous context:")
+table(['overlap f', 'single cell, Yang’s calcium', 'single cell, GHK', 'network, Yang’s calcium', 'network, GHK'],
+      [['0', '0.94 / 0.95', '0.94 / 0.95', '—', '—'],
+       ['0.25', '0.90 / 0.95', '0.91 / 0.50', '0.92 / 0.93', '0.91 / 0.45'],
+       ['0.5', '0.92 / 0.83', '0.85 / 0.01', '0.93 / 0.82', '0.92 / 0.01']])
+p("Reading: GHK gives the same answer as the linear calcium driving force, in the single cell and in the network. "
+  "Gating, learning, specificity, the readout window and inhibited-branch weakening are the same with GHK (a "
+  "partial re-run). We keep Yang’s calcium as the model’s default, to stay with his equations, and report GHK as "
+  "the sensitivity result: claims about inputs shared by two contexts depend on the calcium model.")
+figure('figures/ghk_calcium.png', 'Step 12: (a) Yang Fig. 7b with GHK calcium (solid) and Yang’s (dashed); '
+       '(b, c) recall of the previous and current context against overlap, single cell and network.', 6.6)
 
 # ===========================================================================
 h1('9. What we can claim, open points, next steps')
 table(['Claim', 'Status', 'Evidence'],
       [['MD selects which dendritic branch learns', 'supported, robust', '20/20 seeds, ±25% on 16 parameters, regression tests'],
-       ['Learning creates context-specific output gating (Yang Fig. 7d,e)', 'supported, for readout ≤ 15 Hz per synapse', '§4, §6'],
+       ['Learning creates context-specific output gating (Yang Fig. 7d,e)', 'supported: 5–10 Hz per synapse with all of a pattern’s synapses active, 10–80 Hz with half active', '§4, §6'],
+       ['The MD→VIP→SOM→dendrite channels are anatomically plausible', 'not as built: random VIP→SOM abolishes gating (0/5). MD→SOM control restores it (18/20) if MD→SOM is channel-specific to < 10%', '§8 steps 1, 16'],
+       ['Gating works at Yang’s SOM rate (10 Hz)', 'single context: yes, with twice the inhibition per SOM spike (19/20). Alternation with shared inputs: no', '§6'],
        ['The model reproduces Yang’s single-neuron figures and Zhang’s wiring', 'supported, including inhibited-branch weakening with longer learning', '§3.5, §4'],
        ['MD gating is needed for context-specific recall', 'supported', 'no gating: S ≈ 0 at every overlap (§7)'],
        ['MD gating protects an old memory', 'for disjoint inputs, with every calcium model. With shared inputs it depends on the calcium model: Yang’s keeps both up to 50% overlap in alternation; a calcium-specific driving force keeps half at 25% and none at 50%', '§7, §8 steps 10–11'],
@@ -718,26 +814,32 @@ table(['Claim', 'Status', 'Evidence'],
 sp('Open points.', "")
 bullets([
     ('Calcium model.', "Retention with shared inputs depends on whether synaptic calcium follows the NMDA current "
-     "(Yang) or has its own driving force (§8, steps 10–11). The second is closer to biology, but our thresholds were "
-     "calibrated for the first. A proper test needs a calcium flux model (GHK) with thresholds recalibrated to Yang’s "
-     "single-synapse data."),
+     "(Yang, our default) or the physical calcium flux (GHK, which fits Yang Fig. 7b equally well; §8, steps 10–12). "
+     "With GHK the previous context is half kept at 25% overlap and lost at 50%. Data on calcium influx in "
+     "strongly depolarised dendrites would decide it."),
     ('Consolidation rule.', "Synapses whose input never goes silent (shared afferents during alternation) never "
      "consolidate under the continuous rule. Consolidating at each context switch gives the same results for "
      "12–24-s blocks but not for 3-s blocks."),
     ('Older experiments.', "Every result that uses plasticity is now on the continuous update. The ketamine "
      "experiment used the legacy full_circuit model and has not been moved to the canonical model."),
-    ('Readout regime.', "Learned gating shows only for readout drive ≤ 15 Hz per synapse; above that an "
-     "open gate makes any branch plateau."),
-    ('Assumptions.', "Branch-specific MD→VIP channels (needed, not given by either paper); the recurrent "
+    ('Channel wiring.', "Random VIP→SOM abolishes gating; MD→SOM control moves the required specificity to the "
+     "thalamic projection (< 10% cross-talk; §8 steps 1, 16). Whether MD→SOM is strong and topographic in PFC is "
+     "an anatomical question."),
+    ('Readout regime.', "Resolved by a sparse readout (half of a pattern’s synapses: 10–80 Hz per synapse); the "
+     "default readout still drives all synapses, where the window is 5–10 Hz."),
+    ('Assumptions.', "The recurrent "
      "weights (our guesses, so the safe gain has no biological calibration yet); the PFC↔MD loop in rate "
      "units (a spiking version had no working regime)."),
-    ('SOM rate.', "Gating needs SOM at ≈ 30 Hz against Yang’s ≈ 10 Hz, because our dendrite is less "
-     "shunted by inhibition than Yang’s fit."),
+    ('SOM rate.', "At Yang’s 10 Hz, gating needs twice the inhibition per SOM spike (8 nS); single-context "
+     "results hold, alternation with shared inputs fails, for a reason we have not found. The default stays ≈ 30 Hz."),
 ])
 sp('Next steps.', "")
 bullets([
-    "Settle the calcium model: a GHK calcium flux with thresholds recalibrated to Yang’s data; then re-run the "
-    "overlap results, the network and Fig. 7c weakening with it.",
+    "Decide with the PI which calcium model the paper uses; if GHK, finish the re-run with it (partly done, "
+    "results/ghk_run/).",
+    "Make the channels specific without labelled-line wiring: plasticity of VIP→SOM or SOM→dendrite synapses, or "
+    "branch-specific SOM subtypes (control onto SOM is done, step 16: it moves the requirement to MD→SOM).",
+    "Find why alternation with shared inputs fails with SOM at 10 Hz.",
     "Overlap and retention experiments on the network.",
     "A more realistic E/I balance or a larger network, to see whether the stability limit moves.",
     "Re-run the ketamine / MD→VIP block experiment on the canonical model.",

@@ -39,7 +39,7 @@ from parameters import params, plasticity_params, pv_params, som_params, vip_par
 from equations import (attach_rho_clipper, make_eqs_synapse_plasticity, eqs_soma, eqs_dend,
                        eqs_pv, eqs_som, eqs_vip, eqs_synapse_plasticity, on_pre_plasticity)
 from circuit_helpers import som_initial_voltages
-from context_circuit import (_syn_model, BALANCED_SOMA_KW, BALANCED_SOMA_G_PV2SOMA, SOM_NOISY_KW,
+from context_circuit import (_syn_model, ca_drive_params, BALANCED_SOMA_KW, BALANCED_SOMA_G_PV2SOMA, SOM_NOISY_KW,
                              VIP2SOM_SCALE_CANON)
 from src.v2.plasticity import yang_synapse_update, ContinuousYangUpdate
 
@@ -50,19 +50,22 @@ def run_network_protocol(schedule, T=3.0, N_E=20, exc_rate=50.0, overlap=0.0, n_
                          plastic=True, rho_init_syn=None, md_on_rate=25.0, md_off_rate=0.0, gcouple_nS=0.8,
                          seed_val=42, rec_gain=1.0, rec_targets=('E', 'SOM', 'VIP', 'PV'), p_rec=0.2,
                          w_ee_nS=None, w_es_nS=None, w_ev_nS=None, w_ep_nS=None, soma_scale=1.0,
-                         param_overrides=None, md_loop=None, plasticity_update='continuous'):
+                         param_overrides=None, md_loop=None, plasticity_update='continuous', ca_drive='nmda'):
     """schedule: context per T-second epoch. stim: pattern per epoch (0 = A, 1 = B, None = no
     input; default = context). rho_init_syn: (rho_b0, rho_b1), each (N_E, n_aff).
     md_loop: None, or dict(regime='amp'|'persist'|..., loop_cross, w_em, cue_s, + md_loop.LOOP_PRESETS
     overrides); the loop object carries its state across epochs.
     plasticity_update: 'continuous' (default since 2026-12-08) or 'epoch' (results before then;
                     see model/context_circuit.py).
+    ca_drive: calcium driving force, as in model/context_circuit.py ('nmda' = Yang's NMDA current,
+              the default; 'ghk' = GHK calcium flux, step 12).
     Returns dict(traj=[per-epoch records], idx_A, idx_B, n_aff, N_E)."""
     seed(seed_val)
     wrng = np.random.default_rng(30000 + seed_val)
     p = dict(params)
     for d in (plasticity_params, pv_params, som_params, vip_params, md_params):
         p.update(d)
+    ca_drive_params(p, ca_drive)
     for k, v in (param_overrides or {}).items():
         if k not in p:
             raise KeyError(f"param_overrides key '{k}' is not a known model parameter")
@@ -168,7 +171,7 @@ def run_network_protocol(schedule, T=3.0, N_E=20, exc_rate=50.0, overlap=0.0, n_
     AFF = PoissonGroup(n_aff, rates=0 * Hz)
     SB = []
     for b, eqs in ((0, eqs_synapse_plasticity), (1, make_eqs_synapse_plasticity(2))):
-        sb = Synapses(AFF, Dend, model=_syn_model(eqs, True) + acc_eqs, on_pre=on_pre_plasticity,
+        sb = Synapses(AFF, Dend, model=_syn_model(eqs, True, ca_drive) + acc_eqs, on_pre=on_pre_plasticity,
                       method='heun', namespace=p)
         ii = np.tile(np.arange(n_aff), N_E); jj = 2 * np.repeat(np.arange(N_E), n_aff) + b
         sb.connect(i=ii, j=jj)

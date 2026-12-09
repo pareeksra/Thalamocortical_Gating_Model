@@ -23,7 +23,7 @@ def job(mode, seed):
     CC.ContinuousYangUpdate = Probe
     n = 100
     r = CC.run_context_protocol([0] * n + [1] * n, T=3.0, input_mode='patterns', overlap=0.0, exc_rate=50.0,
-                                seed_val=seed, plasticity_update='continuous')
+                                seed_val=seed, plasticity_update='continuous', ca_drive='nmda')
     A = np.array(r['idx_A'])
     b1 = log[1::2]   # calls alternate branch 0, branch 1 each epoch
     ad_inh = [float(np.mean(np.array(x['ad'])[A])) for x in b1[:n]]

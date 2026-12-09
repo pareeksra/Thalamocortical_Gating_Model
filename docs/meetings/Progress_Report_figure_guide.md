@@ -258,6 +258,44 @@ so we do not claim it. The pass counts are the same with the old and the correct
 
 ---
 
+## §6 — SOM at Yang’s 10 Hz (`figures/som10.png`)
+
+**On it.**
+- **(a)** SOM rate of the closed channel against its noisy input; 10 Hz at 30.8 Hz input.
+- **(b)** Gating and selectivity (S, learned S) against the inhibition each SOM spike puts on the
+  dendrite; numbers on top = seeds gated of 10. Red line = the chosen 8 nS.
+- **(c)** Yang Fig. 7b protocol at SOM 10 Hz (solid) and canonical (dashed).
+- **(d)** Alternation at 12-s blocks: canonical (black) vs SOM 10 Hz (red); current context solid,
+  previous dashed.
+
+**Say.** “Our SOM fires at 30 Hz, three times Yang’s. If each SOM spike inhibits the dendrite twice
+as strongly, SOM at 10 Hz gates too: 19 of 20 seeds, selectivity 0.89, learned 0.88, and Fig. 7b
+still shows no potentiation under default inhibition. But alternation with shared inputs breaks:
+at 50% overlap neither context is recalled. So the overlap result depends on the SOM regime as
+well as on the calcium model. We keep 30 Hz as the default.”
+
+**Likely question:** “Why does alternation fail at 10 Hz?”
+**Answer:** “We don’t know yet. Sparser, larger inhibitory events are one candidate; it is a next step.”
+
+---
+
+## §6 — A sparse readout (`figures/sparse_readout.png`)
+
+**On it.** Learned selectivity S against (a) the rate of each active synapse and (b) the total
+drive, with all 20, 10 or 5 of each pattern’s synapses active at readout. Solid = after learning,
+dotted = before.
+
+**Say.** “Learned gating used to show only at 5–10 Hz per synapse, because we drove all 20 synapses
+of a pattern at once. Yang activated a subset. With half the synapses active, learned selectivity is
+about 0.9 from 10 to 80 Hz per synapse. Before learning it stays below 0.45. So the narrow window was
+our readout, not the mechanism.”
+
+**Likely question:** “Isn’t that just less total input?”
+**Answer:** “No: panel (b). At the same total drive, half the synapses give a much wider window than
+all of them; probably because each synapse’s NMDA conductance saturates with its own rate.”
+
+---
+
 ## §6 — Is the alternation claim robust? (`figures/robustness_claims.png`)
 
 **On it.** For each of 16 parameters scaled ×0.75 (blue) and ×1.25 (orange): recall of the previous
@@ -335,11 +373,56 @@ The panels:
 has to be. This is the final model, VIP→SOM at a quarter of the original weight. SOM→dendrite
 tolerates 20% of synapses on the wrong branch (right panel), VIP→SOM 7.5% (middle). MD→VIP is the
 weak point (left): 25% spill-over to the other channel already loses one seed in five, and more
-collapses learning. So the one hard requirement on anatomy is a channel-specific MD→VIP projection.”
+collapses learning. One stage at a time, that looked like the one hard requirement; the next figure
+tests all stages together.”
 
 **Likely question:** “Why does MD→VIP spill-over break it?”
 **Answer:** “It drives the other context’s VIP, which silences the other SOM, so both branches
 open and both learn.”
+
+---
+
+## §8 step 1 — All stages leaking together (`figures/crosstalk_combined.png`)
+
+**On it.**
+- **(a)** Gating (seeds of 10, on top), selectivity S and learned S as all three stages leak at
+  once, from channel-specific to uniform. Under each level: MD→VIP q, then VIP→SOM / SOM→dendrite
+  cross.
+- **(b)** SOM rate of the open (green) and closed (orange) channel.
+
+**Say.** “The literature supports the MD → VIP → SOM → dendrite chain, but not separate channels:
+local VIP→SOM wiring is dense and close to random, about 50% cross-talk for two channels. With
+all stages leaking together, even 6% cross VIP input halves the closed channel’s SOM rate and loses
+two seeds in ten; at the measured density nothing is gated. One caveat on the right half of this
+plot: there the way we spread MD→VIP leaves VIP silent, so both branches stay closed; the clean
+test of random VIP→SOM is in the next figure, and it fails too (0 of 5).”
+
+**Likely question:** “How would you fix it?”
+**Answer:** “Three routes from the literature: let plasticity make the channels specific (Yang’s
+own suggestion), put the two branches in different dendritic domains targeted by different SOM
+subtypes, or have the control signal reach SOM directly. We tested the last one next.”
+
+---
+
+## §8 step 16 — MD control onto SOM (`figures/md2som_control.png`)
+
+**On it.**
+- **(a, b)** Selectivity (S dashed, learned S solid) against the MD→SOM weight, with VIP→SOM
+  random; orange = half of the closed channel’s SOM targeted, blue = all. (a) SOM→dendrite
+  specific; (b) 20% of SOM→dendrite synapses on the wrong branch. Dotted = no MD→SOM.
+- **(c)** At the chosen setting (half, 1 nS), cross-talk in MD→SOM itself; numbers = seeds gated.
+- **(d)** Alternation at 12-s blocks, canonical (black) vs this circuit (red).
+
+**Say.** “Yang’s answer to random VIP→SOM is to let the control reach SOM too. We did that: random
+local wiring, and each MD channel excites the SOM of the branch it wants closed. Gating comes back,
+18 of 20 seeds, selectivity 0.9, as soon as the closed SOM is back near 30 Hz. But panel (c) shows
+the catch: MD→SOM must itself be channel-specific to within about 10%. So the requirement moves
+from local wiring to the thalamic projection; it does not go away. That is more plausible
+anatomically, but MD→SOM in PFC is reported as weak.”
+
+**Likely question:** “So is the model wrong?”
+**Answer:** “It needs one channel-specific projection somewhere, like Yang’s own model. The
+question for anatomy is whether MD→SOM (or MD→VIP→SOM) is topographic in PFC.”
 
 ---
 
@@ -487,6 +570,27 @@ Yang’s data. Until then the solid claim is protection for disjoint inputs.”
 
 ---
 
+## §8 step 12 — GHK calcium flux (`figures/ghk_calcium.png`)
+
+**On it.**
+- **(a)** Yang Fig. 7b with the GHK calcium flux (solid) and Yang’s calcium (dashed): weight change
+  after 300 s against presynaptic rate, for the disinhibited branch and two inhibition levels.
+- **(b, c)** Recall of the previous and current context against overlap, 12-s blocks, for the single
+  cell and the network, each with Yang’s calcium (black) and GHK (blue).
+
+**Say.** “The physical calcium flux through NMDA receptors fits Yang’s Fig. 7b without changing his
+thresholds. With it, separate inputs are protected as before, but inputs shared by two contexts are
+re-learned by the newest one: half the previous context is kept at 25% overlap and none at 50%, in
+the cell and in the network. We keep Yang’s calcium as the default to stay with his equations, and
+state the overlap result for both.”
+
+**Likely question:** “So which do you believe?”
+**Answer:** “GHK is the physics; Yang’s is his simplification. The overlap result is the one place
+they disagree, so that claim needs the calcium model named, or data on calcium influx in strongly
+depolarised dendrites.”
+
+---
+
 ## If you have one minute: the story the figures tell
 
 1. **The mechanism works as in Yang.** NMDA plateaus can be vetoed by inhibition (Supp. 1). An
@@ -506,3 +610,6 @@ Yang’s data. Until then the solid claim is protection for disjoint inputs.”
    did not change.
 5. **It scales to a first network** up to a stability limit, and works with MD from a PFC↔MD loop
    (steps 3a, 3b, 4a).
+6. **What is not solved.** The channels need a channel-specific projection somewhere: random
+   VIP→SOM gives no gating; MD control onto SOM restores it if MD→SOM is specific to < 10%. SOM at Yang’s 10 Hz works for one context but breaks
+   alternation with shared inputs. The narrow readout window is fixed by a sparse readout.
